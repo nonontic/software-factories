@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Factories · A Verification Machine That Happens to Generate</title>
+  <meta name="description" content="A reference architecture, a five-level maturity model and a worked assessment for autonomous software production, with the model, ontology, graph, figures and a runnable sample.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="canonical" href="https://nonontic.github.io/software-factories/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Software Factories: A Verification Machine That Happens to Generate">
+  <meta property="og:description" content="Reference architecture, five-level maturity model and worked assessment for autonomous software production.">
+  <meta property="og:url" content="https://nonontic.github.io/software-factories/">
+  <meta property="og:image" content="https://nonontic.github.io/software-factories/assets/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/github-markdown-light.css">
+  <link rel="stylesheet" href="assets/css/hljs.css">
+  <link rel="stylesheet" href="assets/css/katex.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="26" height="26"> Software Factories</a>
+      <nav aria-label="Sections">
+        <a class="backlink" href="./">&larr; Site home</a>
+        <a href="#levels-section">Levels</a>
+        <a href="#figures">Figures</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#docs">Docs</a>
+        <a href="https://github.com/nonontic/software-factories">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Position paper &amp; reference implementation</p>
+        <h1>Software Factories: A Verification Machine That Happens to Generate</h1>
+        <p class="sub">A reference architecture, a maturity model and a worked assessment for autonomous software production</p>
+        <p class="thesis">A software factory is a pipeline that turns intent into shipped software with machine gates between every stage. Its maturity is measured by where humans sit in that loop: authoring, reviewing, approving, handling exceptions, or nowhere. A level counts only when running evidence demonstrates it, and a single hard human gate caps the whole factory at that level.</p>
+        <div class="buttons">
+          <button class="btn primary" type="button" data-md="paper/software-factories.md">Read the paper</button>
+          <a class="btn" href="https://github.com/nonontic/software-factories">GitHub repo</a>
+          <a class="btn" href="#quickstart">Quickstart</a>
+        </div>
+        <ul class="counters" aria-label="Headline numbers">
+          <li><span class="n" data-counter="levels">5</span><span class="l">Levels</span></li>
+          <li><span class="n" data-counter="groups">9</span><span class="l">Groups</span></li>
+          <li><span class="n" data-counter="components">39</span><span class="l">Components</span></li>
+          <li><span class="n" data-counter="relationships">52</span><span class="l">Relationships</span></li>
+          <li><span class="n" data-counter="overall">2.9</span><span class="l">Overall level</span></li>
+          <li><span class="n">88</span><span class="l">Sample tests</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="page-section" id="levels-section">
+      <div class="wrap">
+        <h2>The five levels</h2>
+        <p class="lede">Levels are defined by the human role in the loop, not by how clever the generator is. A factory is at most the level of its most human-bound required stage.</p>
+        <ol class="levels" id="levels" data-needs-model></ol>
+        <noscript><p>Enable JavaScript to load the levels, explorer and assessment from the model files.</p></noscript>
+      </div>
+    </section>
+
+    <section class="page-section alt" id="figures">
+      <div class="wrap">
+        <h2>Figures</h2>
+        <p class="lede">All twelve figures from the paper. Select one to zoom; each is available as SVG and PNG.</p>
+        <div class="gallery">
+        <figure class="fig"><button type="button" data-full="diagrams/out/01_levels_ladder.svg" data-png="diagrams/out/01_levels_ladder.png" data-title="Figure 1. Levels ladder"><img src="diagrams/out/01_levels_ladder.svg" alt="Figure 1: The five levels L1 to L5 as a staircase: name, human role, summary." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 1. Levels ladder.</b> The five levels L1 to L5 as a staircase: name, human role, summary.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/02_reference_architecture.svg" data-png="diagrams/out/02_reference_architecture.png" data-title="Figure 2. Reference architecture"><img src="diagrams/out/02_reference_architecture.svg" alt="Figure 2: Reference architecture: nine groups holding all 39 components." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 2. Reference architecture.</b> Reference architecture: nine groups holding all 39 components.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/03_spec_to_ship_pipeline.svg" data-png="diagrams/out/03_spec_to_ship_pipeline.png" data-title="Figure 3. Spec-to-ship pipeline"><img src="diagrams/out/03_spec_to_ship_pipeline.svg" alt="Figure 3: Spec-to-ship pipeline: parallel planner and test synthesizer, sandboxed agents, layered gates with a failure feedback loop, then merge, CI, package, deploy, telemetry." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 3. Spec-to-ship pipeline.</b> Spec-to-ship pipeline: parallel planner and test synthesizer, sandboxed agents, layered gates with a failure feedback loop, then merge, CI, package, deploy, telemetry.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/04_component_graph.svg" data-png="diagrams/out/04_component_graph.png" data-title="Figure 4. Component graph"><img src="diagrams/out/04_component_graph.svg" alt="Figure 4: Relationship graph of every component with typed edges." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 4. Component graph.</b> Relationship graph of every component with typed edges.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/05_ontology_four_tier.svg" data-png="diagrams/out/05_ontology_four_tier.png" data-title="Figure 5. Four-tier ontology"><img src="diagrams/out/05_ontology_four_tier.svg" alt="Figure 5: Four-tier ontology: BFO upper, mid-level, domain, and graph/schema binding." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 5. Four-tier ontology.</b> Four-tier ontology: BFO upper, mid-level, domain, and graph/schema binding.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/06_verification_gates.svg" data-png="diagrams/out/06_verification_gates.png" data-title="Figure 6. Verification gates"><img src="diagrams/out/06_verification_gates.svg" alt="Figure 6: Layered gates smoke to security, with the test lock and independent review alongside." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 6. Verification gates.</b> Layered gates smoke to security, with the test lock and independent review alongside.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/07_safety_envelope.svg" data-png="diagrams/out/07_safety_envelope.png" data-title="Figure 7. Safety envelope"><img src="diagrams/out/07_safety_envelope.svg" alt="Figure 7: Nested containment (policy, budget, sandbox, agent) with kill switch and self-modification guard spanning all layers." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 7. Safety envelope.</b> Nested containment (policy, budget, sandbox, agent) with kill switch and self-modification guard spanning all layers.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/08_self_evolution_loop.svg" data-png="diagrams/out/08_self_evolution_loop.png" data-title="Figure 8. Self-evolution loop"><img src="diagrams/out/08_self_evolution_loop.svg" alt="Figure 8: Telemetry drives the evolution engine; the self-modification guard and gates clear every change." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 8. Self-evolution loop.</b> Telemetry drives the evolution engine; the self-modification guard and gates clear every change.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/09_execution_substrate.svg" data-png="diagrams/out/09_execution_substrate.png" data-title="Figure 9. Execution substrate"><img src="diagrams/out/09_execution_substrate.svg" alt="Figure 9: Generic substrate roles (model hosts, workstation, build node, VM runners) and what runs on each." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 9. Execution substrate.</b> Generic substrate roles (model hosts, workstation, build node, VM runners) and what runs on each.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/10_graph_schema.svg" data-png="diagrams/out/10_graph_schema.png" data-title="Figure 10. Graph schema"><img src="diagrams/out/10_graph_schema.svg" alt="Figure 10: Property-graph schema: node labels, key properties, relationship types." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 10. Graph schema.</b> Property-graph schema: node labels, key properties, relationship types.</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/11_human_involvement.svg" data-png="diagrams/out/11_human_involvement.png" data-title="Figure 11. Human involvement"><img src="diagrams/out/11_human_involvement.svg" alt="Figure 11: Human involvement by stage and level (H, A, E, none)." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 11. Human involvement.</b> Human involvement by stage and level (H, A, E, none).</figcaption></figure>
+        <figure class="fig"><button type="button" data-full="diagrams/out/12_assessment.svg" data-png="diagrams/out/12_assessment.png" data-title="Figure 12. Assessment"><img src="diagrams/out/12_assessment.svg" alt="Figure 12: Assessed level per group versus target, from `model/assessment.json` (example data: `model/assessment.example.json`, rendered as `12_assessment.example.*`)." loading="lazy" width="600" height="400"></button><figcaption><b>Figure 12. Assessment.</b> Assessed level per group versus target, from `model/assessment.json` (example data: `model/assessment.example.json`, rendered as `12_assessment.example.*`).</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="explorer">
+      <div class="wrap">
+        <h2>Component explorer</h2>
+        <p class="lede">Search the canonical model, filter by group, and open a component to see its incoming and outgoing typed relationships. Data is read from <a href="model/components.json">model/components.json</a>.</p>
+        <div class="tools">
+          <input id="q" type="search" placeholder="Search components, e.g. sandbox, gate, ledger" aria-label="Search components" autocomplete="off">
+          <span class="count" id="count" aria-live="polite"></span>
+        </div>
+        <div class="pills" id="pills" role="group" aria-label="Filter by group"></div>
+        <div class="comps" id="comps" data-needs-model></div>
+      </div>
+    </section>
+
+    <section class="page-section alt" id="assessment">
+      <div class="wrap">
+        <h2>Assessment</h2>
+        <p class="lede">A surveyed engineering estate of about 130 repositories, scored per group against the level definitions. Data is read from <a href="model/assessment.json">model/assessment.json</a>.</p>
+        <div class="overall"><span class="big" id="overall-num">2.9</span><p id="overall-label"></p></div>
+        <ul class="bars" id="bars" data-needs-model></ul>
+        <div class="scale"><span class="sp"></span><div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>
+        <p class="legend"><i></i>Assessed level <i class="t"></i>Target</p>
+      </div>
+    </section>
+
+    <section class="page-section" id="quickstart">
+      <div class="wrap">
+        <h2>Quickstart</h2>
+        <div class="steps">
+        <div class="step"><h3>1. Get the repository</h3><p>Python 3.11+ is required; the ontology and sample steps fetch rdflib, pyshacl and pytest through uv.</p><div class="cmd"><pre><code>git clone https://github.com/nonontic/software-factories.git
+cd software-factories</code></pre><button type="button" aria-label="Copy command">Copy</button></div></div>
+        <div class="step"><h3>2. Run every check</h3><p>Model integrity, generated files in sync, ontology and SHACL, sample tests, diagram render if available.</p><div class="cmd"><pre><code>scripts/verify.sh</code></pre><button type="button" aria-label="Copy command">Copy</button></div></div>
+        <div class="step"><h3>3. Run the sample factory</h3><p>A deterministic mock model, no API key and no network. The first attempt is deliberately buggy, so a gate fails and the repair loop fixes it. Expected: SHIPPED level=L4 attempts=2 escalations=0.</p><div class="cmd"><pre><code>cd sample &amp;&amp; PYTHONPATH=src python3 -m minifactory run examples/fizzbuzz.json --level L4 --out build/ --buggy-attempts 1</code></pre><button type="button" aria-label="Copy command">Copy</button></div></div>
+        <div class="step"><h3>4. Load the graph into Neo4j 5</h3><p>53 nodes and 95 relationships; ten example queries are in graph/queries.cypher.</p><div class="cmd"><pre><code>cat graph/schema.cypher graph/model.cypher | cypher-shell -u neo4j -p &lt;password&gt;</code></pre><button type="button" aria-label="Copy command">Copy</button></div></div>
+        <div class="step"><h3>5. Validate the ontology</h3><p>Expected: SHACL conforms: True.</p><div class="cmd"><pre><code>uv run --with rdflib --with pyshacl python scripts/validate_ontology.py</code></pre><button type="button" aria-label="Copy command">Copy</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alt" id="docs">
+      <div class="wrap">
+        <h2>Documentation</h2>
+        <p class="lede">Every document opens in the in-site viewer, which renders tables, alerts, math, diagrams and highlighted code as GitHub does. Each document offers View raw, Download, View on GitHub and Copy Markdown.</p>
+        <div class="hub">
+        <article class="card"><h3>The paper</h3><p>Software Factories: A Verification Machine That Happens to Generate. The full position paper with all twelve figures.</p><div class="row"><button class="open" type="button" data-md="paper/software-factories.md" aria-label="Open The paper in the viewer">Read here</button><a href="paper/software-factories.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/paper/software-factories.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Purpose</h3><p>What the repository is for, who it serves, and what it deliberately does not claim.</p><div class="row"><button class="open" type="button" data-md="PURPOSE.md" aria-label="Open Purpose in the viewer">Read here</button><a href="PURPOSE.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/docs/PURPOSE.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Architecture</h3><p>How the model, generators, ontology, graph and sample fit together.</p><div class="row"><button class="open" type="button" data-md="ARCHITECTURE.md" aria-label="Open Architecture in the viewer">Read here</button><a href="ARCHITECTURE.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>How-to</h3><p>Run the checks, the sample factory, the Neo4j load and the ontology validation.</p><div class="row"><button class="open" type="button" data-md="HOWTO.md" aria-label="Open How-to in the viewer">Read here</button><a href="HOWTO.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/docs/HOWTO.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Levels</h3><p>The five-level maturity scale with evidence rules and the weakest-gate rule.</p><div class="row"><button class="open" type="button" data-md="LEVELS.md" aria-label="Open Levels in the viewer">Read here</button><a href="LEVELS.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/docs/LEVELS.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Model</h3><p>components.json and assessment.json: the single source of truth.</p><div class="row"><button class="open" type="button" data-md="model/README.md" aria-label="Open Model in the viewer">Read here</button><a href="model/README.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/model/README.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Ontology</h3><p>Four-tier Turtle ontology with SHACL shapes and instances.</p><div class="row"><button class="open" type="button" data-md="ontology/README.md" aria-label="Open Ontology in the viewer">Read here</button><a href="ontology/README.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/ontology/README.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Graph</h3><p>Neo4j schema, load script and the ten example queries.</p><div class="row"><button class="open" type="button" data-md="graph/README.md" aria-label="Open Graph in the viewer">Read here</button><a href="graph/README.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/graph/README.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Contributing</h3><p>How to propose changes and keep derived files in sync.</p><div class="row"><button class="open" type="button" data-md="CONTRIBUTING.md" aria-label="Open Contributing in the viewer">Read here</button><a href="CONTRIBUTING.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/CONTRIBUTING.md" target="_blank" rel="noopener">raw</a></div></article>
+        <article class="card"><h3>Repository README</h3><p>The repository map and quick start.</p><div class="row"><button class="open" type="button" data-md="README.md" aria-label="Open Repository README in the viewer">Read here</button><a href="README.md" download>Download .md</a><a href="https://raw.githubusercontent.com/nonontic/software-factories/main/README.md" target="_blank" rel="noopener">raw</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="md-viewer" hidden data-repo="nonontic/software-factories" data-branch="main" data-docs-root="docs/" data-outside-docs="paper,model,ontology,graph,diagrams,README.md,CONTRIBUTING.md" aria-label="Document viewer">
+      <header class="md-toolbar">
+        <span id="md-title"></span>
+        <a id="md-raw" target="_blank" rel="noopener">View raw</a>
+        <a id="md-download" download>Download .md</a>
+        <a id="md-github" target="_blank" rel="noopener">View on GitHub</a>
+        <button id="md-copy" type="button">Copy Markdown</button>
+      </header>
+      <nav id="md-toc" aria-label="On this page"></nav>
+      <article id="md-body" class="markdown-body"></article>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure viewer" hidden>
+    <div class="bar">
+      <span id="lb-title"></span>
+      <button class="btn mini" id="lb-zoom" type="button">Zoom</button>
+      <a class="btn mini" id="lb-svg" href="#" target="_blank" rel="noopener">SVG</a>
+      <a class="btn mini" id="lb-png" href="#" target="_blank" rel="noopener">PNG</a>
+      <button class="btn mini" id="lb-close" type="button">Close</button>
+    </div>
+    <div class="stage"><img alt=""></div>
+  </div>
+
+  <footer>
+    <div class="wrap">Software Factories &middot; <a href="https://github.com/nonontic/software-factories">source on GitHub</a> &middot; <a href="https://github.com/nonontic/software-factories/blob/main/LICENSE">License</a></div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script type="module" src="assets/js/md-viewer.js"></script>
+</body>
+</html>

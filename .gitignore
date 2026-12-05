@@ -5,3 +5,4 @@ build/
 .pytest_cache/
 *.egg-info/
 .planning/
+site-src/node_modules/

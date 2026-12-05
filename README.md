@@ -2,6 +2,8 @@
 
 A position paper on software factories, with the model, ontology, graph, diagrams and sample code that support it.
 
+**Site:** <https://nonontic.github.io/software-factories/> (paper reader, figure gallery, component explorer, quickstart).
+
 **Thesis.** A software factory is a pipeline that turns intent into shipped software with machine gates between every stage, and its maturity is measured by where humans sit in that loop: authoring (L1), reviewing (L2), approving (L3), handling exceptions (L4), or nowhere (L5). Component strength is not enough: a level counts only when running evidence demonstrates it, and a single hard human gate caps the whole factory at that level. Everything here derives from one canonical model (`model/components.json`), so the paper, diagrams, ontology and graph cannot drift apart.
 
 **Headline result.** A surveyed engineering estate (anonymized, about 130 repositories) assesses at **2.9: late Level 2 / early Level 3**. Level 3 mechanisms exist and pass their tests, Level 3 operation is partial, and Level 4 is not demonstrated. See `model/assessment.json`.
