@@ -1,0 +1,8 @@
+{"title": "Roman Numerals", "description": "Convert 1..3999 to Roman numerals.",
+ "criteria": [
+  {"function": "to_roman", "inputs": [1], "expected": "I"},
+  {"function": "to_roman", "inputs": [4], "expected": "IV"},
+  {"function": "to_roman", "inputs": [9], "expected": "IX"},
+  {"function": "to_roman", "inputs": [58], "expected": "LVIII"},
+  {"function": "to_roman", "inputs": [1994], "expected": "MCMXCIV"}
+ ]}

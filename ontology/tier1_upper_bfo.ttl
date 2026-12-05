@@ -1,0 +1,162 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix bfo:  <http://purl.obolibrary.org/obo/BFO_> .
+@prefix mid:  <https://w3id.org/software-factory/mid#> .
+
+<http://purl.obolibrary.org/obo/bfo/software-factory-subset> a owl:Ontology ;
+    rdfs:label "BFO 2020 subset (tier 1)" ;
+    skos:definition "A faithful subset of Basic Formal Ontology 2020 using the official BFO identifiers; only the classes and relations needed by the upper tiers are included." ;
+    rdfs:comment "Class labels and informal definitions paraphrase BFO 2020; the authoritative axioms live in the published BFO release." ;
+    owl:versionInfo "BFO 2020 subset 1.0.0" .
+
+bfo:0000001 a owl:Class ;
+    rdfs:label "Entity" ;
+    skos:definition "Anything that exists, has existed or will exist." .
+
+bfo:0000002 a owl:Class ;
+    rdfs:label "Continuant" ;
+    skos:definition "An entity that persists through time while maintaining its identity and may gain or lose parts." ;
+    rdfs:subClassOf bfo:0000001 ;
+    owl:disjointWith bfo:0000003 .
+
+bfo:0000003 a owl:Class ;
+    rdfs:label "Occurrent" ;
+    skos:definition "An entity that unfolds itself in time or is the start or end of such an unfolding." ;
+    rdfs:subClassOf bfo:0000001 .
+
+bfo:0000004 a owl:Class ;
+    rdfs:label "Independent continuant" ;
+    skos:definition "A continuant that is a bearer of qualities and does not depend on another entity for its existence." ;
+    rdfs:subClassOf bfo:0000002 .
+
+bfo:0000020 a owl:Class ;
+    rdfs:label "Specifically dependent continuant" ;
+    skos:definition "A continuant that depends on one or more specific independent continuants as bearers." ;
+    rdfs:subClassOf bfo:0000002 .
+
+bfo:0000031 a owl:Class ;
+    rdfs:label "Generically dependent continuant" ;
+    skos:definition "A continuant that depends on some bearer but can migrate between bearers by copying." ;
+    rdfs:subClassOf bfo:0000002 .
+
+bfo:0000040 a owl:Class ;
+    rdfs:label "Material entity" ;
+    skos:definition "An independent continuant that is spatially extended, has some portion of matter as part, and persists through time." ;
+    rdfs:subClassOf bfo:0000004 .
+
+bfo:0000141 a owl:Class ;
+    rdfs:label "Immaterial entity" ;
+    skos:definition "An independent continuant that contains no material entities as parts." ;
+    rdfs:subClassOf bfo:0000004 .
+
+bfo:0000030 a owl:Class ;
+    rdfs:label "Object" ;
+    skos:definition "A material entity that is maximally causally unified and self-connected." ;
+    rdfs:subClassOf bfo:0000040 .
+
+bfo:0000027 a owl:Class ;
+    rdfs:label "Object aggregate" ;
+    skos:definition "A material entity consisting exactly of a plurality of objects as member parts." ;
+    rdfs:subClassOf bfo:0000040 .
+
+bfo:0000029 a owl:Class ;
+    rdfs:label "Site" ;
+    skos:definition "A three-dimensional immaterial entity whose boundaries coincide with those of a material entity or a hole in one." ;
+    rdfs:subClassOf bfo:0000141 .
+
+bfo:0000017 a owl:Class ;
+    rdfs:label "Realizable entity" ;
+    skos:definition "A specifically dependent continuant that inheres in a bearer and is realized in a process of a corresponding type." ;
+    rdfs:subClassOf bfo:0000020 .
+
+bfo:0000019 a owl:Class ;
+    rdfs:label "Quality" ;
+    skos:definition "A specifically dependent continuant that is fully exhibited or realized in every instance of its bearer." ;
+    rdfs:subClassOf bfo:0000020 .
+
+bfo:0000023 a owl:Class ;
+    rdfs:label "Role" ;
+    skos:definition "A realizable entity that exists because its bearer is in some special natural, social or institutional circumstance and is not essential to the bearer." ;
+    rdfs:subClassOf bfo:0000017 .
+
+bfo:0000016 a owl:Class ;
+    rdfs:label "Disposition" ;
+    skos:definition "A realizable entity that exists because of the physical makeup of its bearer and is realized in processes of a given kind." ;
+    rdfs:subClassOf bfo:0000017 .
+
+bfo:0000034 a owl:Class ;
+    rdfs:label "Function" ;
+    skos:definition "A disposition that exists in virtue of the bearer's physical makeup, where that makeup came about through evolution or intentional design." ;
+    rdfs:subClassOf bfo:0000016 .
+
+bfo:0000015 a owl:Class ;
+    rdfs:label "Process" ;
+    skos:definition "An occurrent that has temporal proper parts and depends on material entities as participants." ;
+    rdfs:subClassOf bfo:0000003 .
+
+bfo:0000035 a owl:Class ;
+    rdfs:label "Process boundary" ;
+    skos:definition "A temporal instantaneous occurrent that marks the beginning or end of a process." ;
+    rdfs:subClassOf bfo:0000003 .
+
+bfo:0000008 a owl:Class ;
+    rdfs:label "Temporal region" ;
+    skos:definition "An occurrent that is a part of time." ;
+    rdfs:subClassOf bfo:0000003 .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( bfo:0000004 bfo:0000020 bfo:0000031 ) .
+
+bfo:0000050 a owl:ObjectProperty ;
+    rdfs:label "part of" ;
+    skos:definition "Relates a part to the whole it is a part of." ;
+    owl:inverseOf bfo:0000051 .
+
+bfo:0000051 a owl:ObjectProperty ;
+    rdfs:label "has part" ;
+    skos:definition "Inverse of part of." .
+
+bfo:0000056 a owl:ObjectProperty ;
+    rdfs:label "participates in" ;
+    skos:definition "Relates a continuant to a process in which it participates." ;
+    owl:inverseOf bfo:0000057 .
+
+bfo:0000057 a owl:ObjectProperty ;
+    rdfs:label "has participant" ;
+    skos:definition "Inverse of participates in." .
+
+bfo:0000055 a owl:ObjectProperty ;
+    rdfs:label "realizes" ;
+    skos:definition "Relates a process to the realizable entity (role, disposition, function) it realizes." .
+
+bfo:0000054 a owl:ObjectProperty ;
+    rdfs:label "realized in" ;
+    skos:definition "Inverse of realizes." .
+
+bfo:0000196 a owl:ObjectProperty ;
+    rdfs:label "bearer of" ;
+    skos:definition "Relates an independent continuant to a specifically dependent continuant it bears." ;
+    owl:inverseOf bfo:0000197 .
+
+bfo:0000197 a owl:ObjectProperty ;
+    rdfs:label "inheres in" ;
+    skos:definition "Relates a specifically dependent continuant to its bearer." .
+
+bfo:0000066 a owl:ObjectProperty ;
+    rdfs:label "occurs in" ;
+    skos:definition "Relates a process to the material entity or site in which it occurs." .
+
+bfo:0000059 a owl:ObjectProperty ;
+    rdfs:label "concretizes" ;
+    skos:definition "Relates a specifically dependent continuant to the generically dependent continuant it concretizes." .
+
+bfo:0000058 a owl:ObjectProperty ;
+    rdfs:label "is concretized by" ;
+    skos:definition "Inverse of concretizes." .
+
+bfo:0000084 a owl:ObjectProperty ;
+    rdfs:label "generically depends on" ;
+    skos:definition "Relates a generically dependent continuant to an independent continuant that can bear it." .

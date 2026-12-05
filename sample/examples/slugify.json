@@ -1,0 +1,7 @@
+{"title": "Slugify", "description": "Make URL slugs from text.",
+ "criteria": [
+  {"function": "slugify", "inputs": ["Hello, World!"], "expected": "hello-world"},
+  {"function": "slugify", "inputs": ["  Multiple   spaces "], "expected": "multiple-spaces"},
+  {"function": "slugify", "inputs": ["Already-slugged"], "expected": "already-slugged"},
+  {"function": "slugify", "inputs": [""], "expected": ""}
+ ]}

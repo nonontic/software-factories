@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# One command that checks everything in this repository.
+# Usage: scripts/verify.sh [--only model|ontology|graph|sample|diagrams]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ONLY="${2:-}"; [[ "${1:-}" == "--only" ]] || ONLY=""
+run() { [[ -z "$ONLY" || "$ONLY" == "$1" ]]; }
+pass=0; fail=0
+step() { local name="$1"; shift; echo "== $name"; if "$@"; then echo "   PASS $name"; pass=$((pass+1)); else echo "   FAIL $name"; fail=$((fail+1)); fi; }
+
+if run model; then
+  step "model integrity" python3 scripts/check_model.py
+fi
+if run graph; then
+  step "cypher in sync with model" bash -c 'python3 scripts/gen_cypher.py --check'
+  step "instances in sync with model" bash -c 'python3 scripts/gen_instances.py --check'
+fi
+if run ontology; then
+  step "ontology parse + reasoning path + SHACL" uv run --quiet --with rdflib --with pyshacl python scripts/validate_ontology.py
+fi
+if run sample; then
+  step "sample tests" bash -c 'cd sample && PYTHONPATH=src uv run --quiet --no-project --with pytest python -m pytest -q'
+fi
+if run diagrams; then
+  if python3 -c 'import diagrams_as_code' 2>/dev/null; then
+    step "diagrams render" python3 diagrams/render_all.py
+  else
+    echo "== diagrams render: SKIP (pip install git+https://github.com/bsommers/diagrams-as-code)"
+  fi
+fi
+echo "verify: $pass passed, $fail failed"
+[[ $fail -eq 0 ]]

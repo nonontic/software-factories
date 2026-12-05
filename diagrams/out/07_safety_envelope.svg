@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1408 751" width="2112" height="1126.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="shape_2">
+    <rect x="275.74" y="130" width="760" height="440" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+  </g>
+  <g id="shape_3">
+    <rect x="315.74" y="220" width="680" height="330" rx="0" fill="#F9F9F9" stroke="#000000" stroke-width="1" />
+  </g>
+  <g id="shape_4">
+    <rect x="355.74" y="315" width="600" height="215" rx="0" fill="#F1F1F1" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+  </g>
+  <path d="M 435.74 74 L 435.74 122.8" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 435.74 130 L 432.14 121 L 439.34 121 Z" fill="#000000" />
+  <path d="M 435.74 630 L 435.74 577.2" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 435.74 570 L 439.34 579 L 432.14 579 Z" fill="#000000" />
+  <path d="M 655.74 74 L 655.74 122.8" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 655.74 130 L 652.14 121 L 659.34 121 Z" fill="#000000" />
+  <path d="M 655.74 630 L 655.74 577.2" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 655.74 570 L 659.34 579 L 652.14 579 Z" fill="#000000" />
+  <path d="M 875.74 74 L 875.74 122.8" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 875.74 130 L 872.14 121 L 879.34 121 Z" fill="#000000" />
+  <path d="M 875.74 630 L 875.74 577.2" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 875.74 570 L 879.34 579 L 872.14 579 Z" fill="#000000" />
+  <g id="shape_1">
+    <rect x="275.74" y="30" width="760" height="44" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="489.32" y="56.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" textLength="60.67" lengthAdjust="spacingAndGlyphs">Kill Switch</text>
+    <text x="549.99" y="56.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" textLength="272.17" lengthAdjust="spacingAndGlyphs">: halts the orchestrator and every agent on demand</text>
+  </g>
+  <g id="shape_5">
+    <rect x="505.74" y="442" width="300" height="64" rx="0" fill="#E4E4E4" stroke="#000000" stroke-width="1" />
+    <text x="655.74" y="470.67" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Agent Runtime</text>
+    <text x="655.74" y="486.27" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="middle">generates and edits code</text>
+  </g>
+  <g id="shape_6">
+    <rect x="355.74" y="138" width="600" height="24" rx="0" fill="none" stroke="#000000" stroke-width="0" />
+    <text x="478.67" y="154.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" textLength="158.71" lengthAdjust="spacingAndGlyphs">Permission &amp; Policy Engine</text>
+    <text x="637.39" y="154.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" textLength="195.41" lengthAdjust="spacingAndGlyphs">  (outermost: what any actor may do)</text>
+  </g>
+  <g id="shape_7">
+    <rect x="375.74" y="228" width="560" height="24" rx="0" fill="none" stroke="#000000" stroke-width="0" />
+    <text x="516.37" y="244.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" textLength="98.67" lengthAdjust="spacingAndGlyphs">Budget Governor</text>
+    <text x="615.04" y="244.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" textLength="180.06" lengthAdjust="spacingAndGlyphs">  (tokens, time, cost, concurrency)</text>
+  </g>
+  <g id="shape_8">
+    <rect x="385.74" y="323" width="540" height="24" rx="0" fill="none" stroke="#000000" stroke-width="0" />
+    <text x="493.69" y="339.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" textLength="111.35" lengthAdjust="spacingAndGlyphs">Execution Sandbox</text>
+    <text x="605.04" y="339.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" textLength="212.74" lengthAdjust="spacingAndGlyphs">  (filesystem, network, process isolation)</text>
+  </g>
+  <g id="shape_9">
+    <rect x="275.74" y="630" width="760" height="44" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="457.35" y="656.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" textLength="135.33" lengthAdjust="spacingAndGlyphs">Self-Modification Guard</text>
+    <text x="592.68" y="656.13" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" textLength="261.45" lengthAdjust="spacingAndGlyphs">: blocks edits to policy, gates, kill switch and itself</text>
+  </g>
+  <g id="text_22">
+    <text x="1045.74" y="55.78" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="11" font-style="italic" textLength="86.21" lengthAdjust="spacingAndGlyphs">spans every layer</text>
+  </g>
+  <g id="text_23">
+    <text x="1045.74" y="655.78" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="11" font-style="italic" textLength="86.21" lengthAdjust="spacingAndGlyphs">spans every layer</text>
+  </g>
+  <g id="caption_24">
+    <text x="60" y="716.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 7:</text>
+    <text x="134.17" y="716.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="1213.51" lengthAdjust="spacingAndGlyphs"> NESTED CONTAINMENT: POLICY CONTAINS BUDGET CONTAINS SANDBOX CONTAINS AGENT; THE KILL SWITCH AND SELF-MODIFICATION GUARD SPAN ALL LAYERS</text>
+  </g>
+</svg>

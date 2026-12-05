@@ -1,0 +1,50 @@
+{
+  "overall_level": 2.8,
+  "per_group": [
+    {
+      "group": "G-INT",
+      "level": 2.5,
+      "target": 5
+    },
+    {
+      "group": "G-PLN",
+      "level": 2.0,
+      "target": 5
+    },
+    {
+      "group": "G-GEN",
+      "level": 3.0,
+      "target": 5
+    },
+    {
+      "group": "G-VER",
+      "level": 2.5,
+      "target": 5
+    },
+    {
+      "group": "G-SAF",
+      "level": 3.0,
+      "target": 5
+    },
+    {
+      "group": "G-REL",
+      "level": 2.0,
+      "target": 5
+    },
+    {
+      "group": "G-KNW",
+      "level": 2.5,
+      "target": 5
+    },
+    {
+      "group": "G-GOV",
+      "level": 1.5,
+      "target": 5
+    },
+    {
+      "group": "G-SUB",
+      "level": 3.5,
+      "target": 5
+    }
+  ]
+}

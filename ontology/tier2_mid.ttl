@@ -1,0 +1,153 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix bfo:  <http://purl.obolibrary.org/obo/BFO_> .
+@prefix mid:  <https://w3id.org/software-factory/mid#> .
+
+<https://w3id.org/software-factory/mid> a owl:Ontology ;
+    rdfs:label "Software Factory Mid-level Ontology (tier 2)" ;
+    skos:definition "Mid-level classes for information, artifacts, agents, organizations, acts and capabilities, in the style of the Information Artifact Ontology and Common Core Ontologies, aligned to BFO." ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo/software-factory-subset> ;
+    owl:versionInfo "1.0.0" .
+
+mid:InformationContentEntity a owl:Class ;
+    rdfs:label "Information content entity" ;
+    skos:definition "A generically dependent continuant that is about something and can be concretized in many carriers, such as a document, file or message." ;
+    rdfs:comment "Rationale: IAO-style: information survives copying between carriers, which is the defining trait of a generically dependent continuant." ;
+    rdfs:subClassOf bfo:0000031 .
+
+mid:DirectiveICE a owl:Class ;
+    rdfs:label "Directive information content entity" ;
+    skos:definition "An information content entity that prescribes what should be or be done." ;
+    rdfs:comment "Rationale: Prescriptive information is still information, so it stays under the ICE branch." ;
+    rdfs:subClassOf mid:InformationContentEntity .
+
+mid:DescriptiveICE a owl:Class ;
+    rdfs:label "Descriptive information content entity" ;
+    skos:definition "An information content entity that describes what is or was the case." ;
+    rdfs:comment "Rationale: Descriptive information is a copyable content entity, hence a generically dependent continuant." ;
+    rdfs:subClassOf mid:InformationContentEntity .
+
+mid:Specification a owl:Class ;
+    rdfs:label "Specification" ;
+    skos:definition "A directive information content entity that states required properties of a thing to be built or a process to be run." ;
+    rdfs:comment "Rationale: Requirements prescribe; they do not describe existing state." ;
+    rdfs:subClassOf mid:DirectiveICE .
+
+mid:Plan a owl:Class ;
+    rdfs:label "Plan" ;
+    skos:definition "A directive information content entity that prescribes steps and their order to reach an objective." ;
+    rdfs:comment "Rationale: A plan is prescriptive content, not the process that executes it." ;
+    rdfs:subClassOf mid:DirectiveICE .
+
+mid:Policy a owl:Class ;
+    rdfs:label "Policy" ;
+    skos:definition "A directive information content entity that constrains which actions are permitted, required or forbidden." ;
+    rdfs:comment "Rationale: Policies direct behaviour as copyable content." ;
+    rdfs:subClassOf mid:DirectiveICE .
+
+mid:Standard a owl:Class ;
+    rdfs:label "Standard" ;
+    skos:definition "A directive information content entity that sets a shared, reusable norm or quality bar." ;
+    rdfs:comment "Rationale: Standards are normative content reused across projects." ;
+    rdfs:subClassOf mid:DirectiveICE .
+
+mid:Measurement a owl:Class ;
+    rdfs:label "Measurement" ;
+    skos:definition "A descriptive information content entity that records the value of a quality of some entity." ;
+    rdfs:comment "Rationale: The measured value is information about a quality, not the quality itself." ;
+    rdfs:subClassOf mid:DescriptiveICE .
+
+mid:LogRecord a owl:Class ;
+    rdfs:label "Log record" ;
+    skos:definition "A descriptive information content entity that records that an event or process step happened." ;
+    rdfs:comment "Rationale: A log line describes occurrents but is itself a continuant content entity." ;
+    rdfs:subClassOf mid:DescriptiveICE .
+
+mid:Software a owl:Class ;
+    rdfs:label "Software" ;
+    skos:definition "A directive information content entity made of instructions a computer can execute; it is concretized in files and memory." ;
+    rdfs:comment "Rationale: Source and binaries are copyable content: the same program can live on many disks, so it is an ICE, not a material artifact." ;
+    rdfs:subClassOf mid:DirectiveICE .
+
+mid:Artifact a owl:Class ;
+    rdfs:label "Artifact" ;
+    skos:definition "A material entity that was intentionally made or selected by an agent to serve a purpose." ;
+    rdfs:comment "Rationale: Physical devices such as build machines are material; the intent to serve a purpose is captured by an artifact function." ;
+    rdfs:subClassOf bfo:0000040 .
+
+mid:Agent a owl:Class ;
+    rdfs:label "Agent" ;
+    skos:definition "A material entity that can bear an agent role and perform acts intentionally or under delegated control." ;
+    rdfs:comment "Rationale: Agents are material entities (a person, a computer running software); agency itself is a role." ;
+    rdfs:subClassOf bfo:0000040 .
+
+mid:MaterialAgent a owl:Class ;
+    rdfs:label "Material agent" ;
+    skos:definition "An agent whose body is biological or physical, such as a human being." ;
+    rdfs:comment "Rationale: Specialises Agent to biological or physical bearers." ;
+    rdfs:subClassOf mid:Agent .
+
+mid:SoftwareAgent a owl:Class ;
+    rdfs:label "Software agent" ;
+    skos:definition "An agent that is a computer system executing software that acts on behalf of a person or organization." ;
+    rdfs:comment "Rationale: The bearer is the executing computer system (material); the software it runs is an ICE it concretizes." ;
+    rdfs:subClassOf mid:Agent .
+
+mid:Role a owl:Class ;
+    rdfs:label "Role" ;
+    skos:definition "A realizable entity that a bearer has by virtue of circumstance and that is realized in acts of a corresponding kind." ;
+    rdfs:comment "Rationale: Direct BFO role; roles are contingent, which fits agents and humans moving between duties." ;
+    rdfs:subClassOf bfo:0000023 .
+
+mid:AgentRole a owl:Class ;
+    rdfs:label "Agent role" ;
+    skos:definition "A role borne by an agent that is realized when it performs an act." ;
+    rdfs:comment "Rationale: Makes agency contingent: the same computer can be a tool in one process and an agent in another." ;
+    rdfs:subClassOf mid:Role .
+
+mid:Act a owl:Class ;
+    rdfs:label "Act" ;
+    skos:definition "A process in which an agent participates intentionally." ;
+    rdfs:comment "Rationale: Acts are processes, hence occurrents." ;
+    rdfs:subClassOf bfo:0000015 .
+
+mid:PlannedProcess a owl:Class ;
+    rdfs:label "Planned process" ;
+    skos:definition "An act that realizes a plan to achieve an objective." ;
+    rdfs:comment "Rationale: A planned process realizes a plan (an ICE) but is itself a BFO process." ;
+    rdfs:subClassOf mid:Act .
+
+mid:Organization a owl:Class ;
+    rdfs:label "Organization" ;
+    skos:definition "An object aggregate of agents with a shared charter and defined membership." ;
+    rdfs:comment "Rationale: Organizations are aggregates of member agents, not single objects." ;
+    rdfs:subClassOf bfo:0000027 .
+
+mid:Capability a owl:Class ;
+    rdfs:label "Capability" ;
+    skos:definition "A disposition of a bearer to take part in a process of a given kind, whether or not it is currently being exercised." ;
+    rdfs:comment "Rationale: A capability exists whenever the bearer could act, so it is a disposition." ;
+    rdfs:subClassOf bfo:0000016 .
+
+mid:ArtifactFunction a owl:Class ;
+    rdfs:label "Artifact function" ;
+    skos:definition "A function that an artifact has because it was designed or selected for a purpose." ;
+    rdfs:comment "Rationale: Directly aligned with BFO function (disposition arising from intentional design)." ;
+    rdfs:subClassOf bfo:0000034 .
+
+mid:DirectiveICE owl:disjointWith mid:DescriptiveICE .
+
+mid:bearsAgentRole a owl:ObjectProperty ;
+    rdfs:label "bears agent role" ;
+    skos:definition "Relates an agent to an agent role it bears." ;
+    rdfs:domain mid:Agent ;
+    rdfs:range mid:AgentRole .
+
+mid:concretizesSoftware a owl:ObjectProperty ;
+    rdfs:label "concretizes software" ;
+    skos:definition "Relates a material agent or artifact to software that is stored on or executed by it." ;
+    rdfs:domain bfo:0000040 ;
+    rdfs:range mid:Software .

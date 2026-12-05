@@ -1,0 +1,473 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 2431" width="3240" height="3646.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 770 100 L 855 100 L 855 260 L 1005 260" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1104 280 L 1104 489 L 906 489 L 906 879 L 869 879 L 869 2305 L 955 2305 L 955 2320" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1104 280 L 1104 382 L 955 382 L 955 400" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1104 280 L 1104 382 L 1225 382 L 1225 400" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 969 440 L 969 879 L 869 879 L 869 2305 L 955 2305 L 955 2320" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 955 440 L 955 500 L 1090 500 L 1090 560" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1175 580 L 1239 580 L 1239 733.33 L 1275 733.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1005 580 L 955 580 L 955 740 L 905 740" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 600 L 1090 720" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 735 740 L 245 740 L 245 893.33 L 230 893.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1275 746.67 L 1176 746.67 L 1176 851 L 245 851 L 245 893.33 L 230 893.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1360 760 L 1360 1394 L 1495 1394 L 1495 2000" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1275 746.67 L 1176 746.67 L 1176 851 L 799 851 L 799 900 L 770 900" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1445 740 L 1935 740 L 1935 893.33 L 1950 893.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1360 760 L 1360 862 L 1225 862 L 1225 880" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1275 746.67 L 1176 746.67 L 1176 851 L 515 851 L 515 900 L 500 900" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1360 760 L 1360 862 L 1495 862 L 1495 880" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 230 906.67 L 280 906.67 L 280 1060 L 330 1060" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1225 440 L 1225 837 L 771 837 L 771 1039 L 685 1039 L 685 1040" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 870 900 L 820 900 L 820 1060 L 770 1060" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 926.67 920 L 926.67 980 L 955 980 L 955 1040" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1040 906.67 L 1090 906.67 L 1090 1060 L 1140 1060" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 926.67 920 L 926.67 1039 L 841 1039 L 841 1985 L 1225 1985 L 1225 2000" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1275 746.67 L 1190 746.67 L 1190 879 L 1069 879 L 1069 893.33 L 1040 893.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1225 120 L 1225 371 L 1446 371 L 1446 879 L 1395 879 L 1395 1025 L 1495 1025 L 1495 1040" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1040 906.67 L 1125 906.67 L 1125 1039 L 1395 1039 L 1395 1053.33 L 1410 1053.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1410 1066.67 L 1339 1066.67 L 1339 1220 L 1175 1220" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 1240 L 1090 1300 L 1225 1300 L 1225 1360" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 1240 L 1090 1300 L 955 1300 L 955 1360" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 955 1400 L 955 1520" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1225 1560 L 1225 1943 L 1339 1943 L 1339 2305 L 1253.33 2305 L 1253.33 2320" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1040 1380 L 1104 1380 L 1104 1540 L 1140 1540" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 955 1560 L 955 1620 L 1090 1620 L 1090 1680" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 600 L 1090 705 L 990 705 L 990 865 L 1055 865 L 1055 1185 L 990 1185 L 990 1345 L 1090 1345 L 1090 1680" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 1720 L 1090 1840" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1175 1860 L 1395 1860 L 1395 2020 L 1410 2020" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 1880 L 1090 1940 L 1225 1940 L 1225 2000" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1005 1860 L 785 1860 L 785 2013.33 L 770 2013.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 1880 L 1090 1940 L 955 1940 L 955 2000" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1495 120 L 1495 865 L 1311 865 L 1311 2305 L 1253.33 2305 L 1253.33 2320" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1495 120 L 1495 865 L 1595 865 L 1595 1985 L 1495 1985 L 1495 2000" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 770 2026.67 L 841 2026.67 L 841 2180 L 1005 2180" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 2200 L 1090 2260 L 955 2260 L 955 2320" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1090 2200 L 1090 2260 L 1253.33 2260 L 1253.33 2320" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 415 920 L 415 1025 L 827 1025 L 827 2145 L 1090 2145 L 1090 2160" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 955 120 L 955 340 L 1090 340 L 1090 560" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 955 120 L 955 385 L 1360 385 L 1360 720" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1950 906.67 L 1900 906.67 L 1900 1060 L 1850 1060" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1950 906.67 L 1865 906.67 L 1865 1380 L 1310 1380" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1445 740 L 1665 740 L 1665 900 L 1680 900" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1196.67 2320 L 1196.67 2055 L 855 2055 L 855 935 L 983.33 935 L 983.33 920" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1225 920 L 1225 1025 L 1325 1025 L 1325 1985 L 1225 1985 L 1225 2000" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="834.77" y="171" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="855" y="183.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="877.43" y="829" width="57.14" height="18" rx="9" fill="#FFFFFF" />
+  <text x="906" y="841.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">produces</text>
+</g>
+  <g class="badge">
+  <rect x="1011.77" y="360" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1032" y="372.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="1143.77" y="360" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1164" y="372.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="938.21" y="557" width="61.58" height="18" rx="9" fill="#FFFFFF" />
+  <text x="969" y="569.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">consumes</text>
+</g>
+  <g class="badge">
+  <rect x="1000.77" y="504" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1021" y="516.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="1243" y="645" width="49.91" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1267.95" y="657.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">invokes</text>
+</g>
+  <g class="badge">
+  <rect x="910.66" y="731" width="52.68" height="18" rx="9" fill="#FFFFFF" />
+  <text x="937" y="743.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">consults</text>
+</g>
+  <g class="badge">
+  <rect x="1094" y="651" width="71.04" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1129.52" y="663.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">governed by</text>
+</g>
+  <g class="badge">
+  <rect x="221.44" y="807.67" width="47.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="245" y="820.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">selects</text>
+</g>
+  <g class="badge">
+  <rect x="449.33" y="842" width="36" height="18" rx="9" fill="#FFFFFF" />
+  <text x="467.33" y="854.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">calls</text>
+</g>
+  <g class="badge">
+  <rect x="1407.55" y="1385" width="39.91" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1427.5" y="1397.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">loads</text>
+</g>
+  <g class="badge">
+  <rect x="774.05" y="855.67" width="49.91" height="18" rx="9" fill="#FFFFFF" />
+  <text x="799" y="868.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">invokes</text>
+</g>
+  <g class="badge">
+  <rect x="1911.99" y="807.67" width="46.01" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1935" y="820.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">runs in</text>
+</g>
+  <g class="badge">
+  <rect x="1234.48" y="853" width="71.04" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1270" y="865.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">governed by</text>
+</g>
+  <g class="badge">
+  <rect x="490.6" y="859.67" width="48.8" height="18" rx="9" fill="#FFFFFF" />
+  <text x="515" y="872.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">queries</text>
+</g>
+  <g class="badge">
+  <rect x="1389.6" y="840" width="48.8" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1414" y="852.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">queries</text>
+</g>
+  <g class="badge">
+  <rect x="255.32" y="974.33" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="280" y="986.77" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">runs on</text>
+</g>
+  <g class="badge">
+  <rect x="742.43" y="929" width="57.14" height="18" rx="9" fill="#FFFFFF" />
+  <text x="771" y="941.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">produces</text>
+</g>
+  <g class="badge">
+  <rect x="796.44" y="971" width="47.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="820" y="983.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">checks</text>
+</g>
+  <g class="badge">
+  <rect x="930.05" y="972.67" width="49.91" height="18" rx="9" fill="#FFFFFF" />
+  <text x="955" y="985.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">invokes</text>
+</g>
+  <g class="badge">
+  <rect x="1065.05" y="974.33" width="49.91" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1090" y="986.77" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">invokes</text>
+</g>
+  <g class="badge">
+  <rect x="875.16" y="1976" width="54.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="902.33" y="1988.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">enforces</text>
+</g>
+  <g class="badge">
+  <rect x="1076.55" y="870" width="61.57" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1107.33" y="882.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">submits to</text>
+</g>
+  <g class="badge">
+  <rect x="1371.44" y="925" width="47.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1395" y="937.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">checks</text>
+</g>
+  <g class="badge">
+  <rect x="1367.44" y="1030" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1387.67" y="1042.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="1365.77" y="1057.67" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1386" y="1070.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="1132.82" y="1291" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1157.5" y="1303.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">runs on</text>
+</g>
+  <g class="badge">
+  <rect x="1002.27" y="1291" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1022.5" y="1303.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="934.77" y="1451" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="955" y="1463.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="1243.21" y="1934" width="61.58" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1274" y="1946.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">consumes</text>
+</g>
+  <g class="badge">
+  <rect x="1108" y="1451" width="49.91" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1132.95" y="1463.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">invokes</text>
+</g>
+  <g class="badge">
+  <rect x="993.38" y="1611" width="58.24" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1022.5" y="1623.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">reports to</text>
+</g>
+  <g class="badge">
+  <rect x="1025.88" y="1016" width="58.24" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1055" y="1028.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">reports to</text>
+</g>
+  <g class="badge">
+  <rect x="1069.77" y="1771" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1090" y="1783.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="1369.21" y="1931" width="51.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1395" y="1943.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">updates</text>
+</g>
+  <g class="badge">
+  <rect x="1131.71" y="1931" width="51.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1157.5" y="1943.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">updates</text>
+</g>
+  <g class="badge">
+  <rect x="759.21" y="1927.67" width="51.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="785" y="1940.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">updates</text>
+</g>
+  <g class="badge">
+  <rect x="986.98" y="1931" width="71.04" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1022.5" y="1943.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">governed by</text>
+</g>
+  <g class="badge">
+  <rect x="1285.21" y="1001" width="51.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1311" y="1013.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">updates</text>
+</g>
+  <g class="badge">
+  <rect x="1569.21" y="1416" width="51.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1595" y="1428.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">updates</text>
+</g>
+  <g class="badge">
+  <rect x="821.05" y="2150.67" width="39.9" height="18" rx="9" fill="#FFFFFF" />
+  <text x="841" y="2163.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">types</text>
+</g>
+  <g class="badge">
+  <rect x="997.27" y="2251" width="50.47" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1022.5" y="2263.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">indexes</text>
+</g>
+  <g class="badge">
+  <rect x="1142.77" y="2251" width="50.47" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1168" y="2263.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">indexes</text>
+</g>
+  <g class="badge">
+  <rect x="806.77" y="1993" width="40.46" height="18" rx="9" fill="#FFFFFF" />
+  <text x="827" y="2005.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">feeds</text>
+</g>
+  <g class="badge">
+  <rect x="1003.94" y="331" width="37.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1022.5" y="343.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">halts</text>
+</g>
+  <g class="badge">
+  <rect x="1229.44" y="376" width="37.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1248" y="388.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">halts</text>
+</g>
+  <g class="badge">
+  <rect x="1875.32" y="974.33" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1900" y="986.77" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">runs on</text>
+</g>
+  <g class="badge">
+  <rect x="1840.32" y="1134.33" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1865" y="1146.77" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">runs on</text>
+</g>
+  <g class="badge">
+  <rect x="1640.32" y="811" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1665" y="823.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">runs on</text>
+</g>
+  <g class="badge">
+  <rect x="872.88" y="2046" width="61.58" height="18" rx="9" fill="#FFFFFF" />
+  <text x="903.67" y="2058.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">verified by</text>
+</g>
+  <g class="badge">
+  <rect x="1250.82" y="1976" width="54.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1278" y="1988.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">enforces</text>
+</g>
+  <g id="C-INTAKE">
+    <rect x="600" y="80" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="685" y="97.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Intent Intake</text>
+    <text x="685" y="110.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">INT</text>
+  </g>
+  <g id="C-SPECGATE">
+    <rect x="1005" y="240" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1090" y="257.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Specification Gate</text>
+    <text x="1090" y="270.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">INT</text>
+  </g>
+  <g id="C-CONTRACT">
+    <rect x="870" y="2320" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="955" y="2337.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Contract &amp; Schema Registry</text>
+    <text x="955" y="2350.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">INT</text>
+  </g>
+  <g id="C-PLANNER">
+    <rect x="870" y="400" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="955" y="417.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Planner</text>
+    <text x="955" y="430.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">PLN</text>
+  </g>
+  <g id="C-ORCH">
+    <rect x="1005" y="560" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1090" y="577.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Swarm Orchestrator</text>
+    <text x="1090" y="590.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">PLN</text>
+  </g>
+  <g id="C-ROUTER">
+    <rect x="735" y="720" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="820" y="737.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Model Router</text>
+    <text x="820" y="750.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">PLN</text>
+  </g>
+  <g id="C-BUDGET">
+    <rect x="1005" y="720" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1090" y="737.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Budget Governor</text>
+    <text x="1090" y="750.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">PLN</text>
+  </g>
+  <g id="C-AGENT">
+    <rect x="1275" y="720" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1360" y="737.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Agent Runtime</text>
+    <text x="1360" y="750.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GEN</text>
+  </g>
+  <g id="C-LLM">
+    <rect x="60" y="880" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="145" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Model Provider Adapter</text>
+    <text x="145" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GEN</text>
+  </g>
+  <g id="C-SKILLS">
+    <rect x="1410" y="2000" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1495" y="2017.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Skill Library</text>
+    <text x="1495" y="2030.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GEN</text>
+  </g>
+  <g id="C-CODEGEN">
+    <rect x="600" y="880" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="685" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Deterministic Generators</text>
+    <text x="685" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GEN</text>
+  </g>
+  <g id="C-TESTSYN">
+    <rect x="1140" y="400" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="417.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Test Synthesizer</text>
+    <text x="1225" y="430.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">VER</text>
+  </g>
+  <g id="C-TESTLOCK">
+    <rect x="600" y="1040" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="685" y="1057.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Test Lock Manifest</text>
+    <text x="685" y="1070.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">VER</text>
+  </g>
+  <g id="C-GATES">
+    <rect x="870" y="880" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="955" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Layered Verification Gates</text>
+    <text x="955" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">VER</text>
+  </g>
+  <g id="C-STATIC">
+    <rect x="870" y="1040" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="955" y="1057.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Static &amp; Security Analysis</text>
+    <text x="955" y="1070.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">VER</text>
+  </g>
+  <g id="C-REVIEW">
+    <rect x="1140" y="80" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="97.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Independent Review Agents</text>
+    <text x="1225" y="110.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">VER</text>
+  </g>
+  <g id="C-EVAL">
+    <rect x="1140" y="1040" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="1057.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Evaluation Harness</text>
+    <text x="1225" y="1070.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">VER</text>
+  </g>
+  <g id="C-SANDBOX">
+    <rect x="1950" y="880" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="2035" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Execution Sandbox</text>
+    <text x="2035" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SAF</text>
+  </g>
+  <g id="C-KILL">
+    <rect x="870" y="80" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="955" y="97.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Kill Switch</text>
+    <text x="955" y="110.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SAF</text>
+  </g>
+  <g id="C-SELFGUARD">
+    <rect x="870" y="2000" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="955" y="2017.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Self-Modification Guard</text>
+    <text x="955" y="2030.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SAF</text>
+  </g>
+  <g id="C-POLICY">
+    <rect x="1140" y="880" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Permission &amp; Policy Engine</text>
+    <text x="1225" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SAF</text>
+  </g>
+  <g id="C-MERGER">
+    <rect x="1410" y="1040" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1495" y="1057.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Worktree Merger</text>
+    <text x="1495" y="1070.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">REL</text>
+  </g>
+  <g id="C-CI">
+    <rect x="1005" y="1200" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1090" y="1217.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">CI Runners</text>
+    <text x="1090" y="1230.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">REL</text>
+  </g>
+  <g id="C-PACKAGER">
+    <rect x="870" y="1360" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="955" y="1377.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Release Packager</text>
+    <text x="955" y="1390.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">REL</text>
+  </g>
+  <g id="C-DOCSYNC">
+    <rect x="1140" y="1520" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="1537.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Documentation Sync</text>
+    <text x="1225" y="1550.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">REL</text>
+  </g>
+  <g id="C-DEPLOY">
+    <rect x="870" y="1520" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="955" y="1537.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Deployment &amp; Operations</text>
+    <text x="955" y="1550.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">REL</text>
+  </g>
+  <g id="C-ONTO">
+    <rect x="600" y="2000" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="685" y="2017.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Ontology Stack</text>
+    <text x="685" y="2030.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">KNW</text>
+  </g>
+  <g id="C-KG">
+    <rect x="1005" y="2160" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1090" y="2177.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Knowledge Graph</text>
+    <text x="1090" y="2190.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">KNW</text>
+  </g>
+  <g id="C-CODEIDX">
+    <rect x="330" y="880" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="415" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Code Graph Index</text>
+    <text x="415" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">KNW</text>
+  </g>
+  <g id="C-MEMORY">
+    <rect x="1410" y="880" width="170" height="40" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1495" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Session Memory &amp; Handoff</text>
+    <text x="1495" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">KNW</text>
+  </g>
+  <g id="C-STANDARDS">
+    <rect x="1140" y="2000" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="2017.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Standards &amp; Tenets</text>
+    <text x="1225" y="2030.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GOV</text>
+  </g>
+  <g id="C-CAPREG">
+    <rect x="1140" y="2320" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="2337.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Capability Registry</text>
+    <text x="1225" y="2350.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GOV</text>
+  </g>
+  <g id="C-TELEMETRY">
+    <rect x="1005" y="1680" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1090" y="1697.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Telemetry &amp; Ledger</text>
+    <text x="1090" y="1710.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GOV</text>
+  </g>
+  <g id="C-EVOLVE">
+    <rect x="1005" y="1840" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1090" y="1857.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Self-Evolution Engine</text>
+    <text x="1090" y="1870.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GOV</text>
+  </g>
+  <g id="C-ASSIM">
+    <rect x="1410" y="80" width="170" height="40" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1495" y="97.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Assimilation Pipeline</text>
+    <text x="1495" y="110.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">GOV</text>
+  </g>
+  <g id="C-WORKSTN">
+    <rect x="1680" y="880" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1765" y="897.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Developer Workstation</text>
+    <text x="1765" y="910.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SUB</text>
+  </g>
+  <g id="C-BUILDNODE">
+    <rect x="1680" y="1040" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1765" y="1057.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Remote Build Node</text>
+    <text x="1765" y="1070.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SUB</text>
+  </g>
+  <g id="C-VMRUN">
+    <rect x="1140" y="1360" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="1377.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Ephemeral VM Runners</text>
+    <text x="1225" y="1390.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SUB</text>
+  </g>
+  <g id="C-MODELHOST">
+    <rect x="330" y="1040" width="170" height="40" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="415" y="1057.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Model Hosts</text>
+    <text x="415" y="1070.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">SUB</text>
+  </g>
+  <g id="text_40">
+    <text x="40" y="20.66" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="11" textLength="1303.23" lengthAdjust="spacingAndGlyphs">INT = Intent &amp; Specification   PLN = Planning &amp; Orchestration   GEN = Generation   VER = Verification &amp; Assurance   SAF = Isolation &amp; Safety   REL = Integration &amp; Release   KNW = Knowledge &amp; Memory   GOV = Governance &amp; Evolution   SUB = Execution Substrate</text>
+  </g>
+  <g id="caption_41">
+    <text x="733.28" y="2402.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 4:</text>
+    <text x="807.45" y="2402.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="619.28" lengthAdjust="spacingAndGlyphs"> COMPONENT RELATIONSHIP GRAPH (39 COMPONENTS, 52 TYPED RELATIONSHIPS)</text>
+  </g>
+</svg>

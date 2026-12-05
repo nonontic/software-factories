@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 685" width="1299" height="1027.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="polyline_1">
+    <path d="M 290 82 L 290 558" fill="none" stroke="#000000" stroke-width="0.6" stroke-dasharray="4,3" stroke-linejoin="round" />
+  </g>
+  <g id="text_2">
+    <text x="290" y="59.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">L1</text>
+    <text x="290" y="72.91" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">Assisted</text>
+  </g>
+  <g id="polyline_3">
+    <path d="M 420 82 L 420 558" fill="none" stroke="#000000" stroke-width="0.6" stroke-dasharray="4,3" stroke-linejoin="round" />
+  </g>
+  <g id="text_4">
+    <text x="420" y="59.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">L2</text>
+    <text x="420" y="72.91" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">Delegated</text>
+  </g>
+  <g id="polyline_5">
+    <path d="M 550 82 L 550 558" fill="none" stroke="#000000" stroke-width="0.6" stroke-dasharray="4,3" stroke-linejoin="round" />
+  </g>
+  <g id="text_6">
+    <text x="550" y="59.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">L3</text>
+    <text x="550" y="72.91" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">Supervised Pipeline</text>
+  </g>
+  <g id="polyline_7">
+    <path d="M 680 82 L 680 558" fill="none" stroke="#000000" stroke-width="0.6" stroke-dasharray="4,3" stroke-linejoin="round" />
+  </g>
+  <g id="text_8">
+    <text x="680" y="59.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">L4</text>
+    <text x="680" y="72.91" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">Exception-Based</text>
+  </g>
+  <g id="polyline_9">
+    <path d="M 810 82 L 810 558" fill="none" stroke="#000000" stroke-width="0.6" stroke-dasharray="4,3" stroke-linejoin="round" />
+  </g>
+  <g id="text_10">
+    <text x="810" y="59.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">L5</text>
+    <text x="810" y="72.91" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">Dark Factory</text>
+  </g>
+  <g id="text_11">
+    <text x="156" y="116.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Intent &amp; Specification</text>
+  </g>
+  <g id="shape_12">
+    <rect x="290" y="98" width="390" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_13">
+    <rect x="290" y="116" width="208" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="394" y="128.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">2.6</text>
+  </g>
+  <g id="text_14">
+    <text x="156" y="168.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Planning &amp; Orchestration</text>
+  </g>
+  <g id="shape_15">
+    <rect x="290" y="150" width="390" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_16">
+    <rect x="290" y="168" width="247" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="413.5" y="180.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">2.9</text>
+  </g>
+  <g id="text_17">
+    <text x="156" y="220.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Generation</text>
+  </g>
+  <g id="shape_18">
+    <rect x="290" y="202" width="390" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_19">
+    <rect x="290" y="220" width="260" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="420" y="232.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">3.0</text>
+  </g>
+  <g id="text_20">
+    <text x="156" y="272.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Verification &amp; Assurance</text>
+  </g>
+  <g id="shape_21">
+    <rect x="290" y="254" width="455" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_22">
+    <rect x="290" y="272" width="273" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="426.5" y="284.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">3.1</text>
+  </g>
+  <g id="text_23">
+    <text x="156" y="324.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Isolation &amp; Safety</text>
+  </g>
+  <g id="shape_24">
+    <rect x="290" y="306" width="455" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_25">
+    <rect x="290" y="324" width="299" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="439.5" y="336.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">3.3</text>
+  </g>
+  <g id="text_26">
+    <text x="156" y="376.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Integration &amp; Release</text>
+  </g>
+  <g id="shape_27">
+    <rect x="290" y="358" width="390" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_28">
+    <rect x="290" y="376" width="182" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="381" y="388.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">2.4</text>
+  </g>
+  <g id="text_29">
+    <text x="156" y="428.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Knowledge &amp; Memory</text>
+  </g>
+  <g id="shape_30">
+    <rect x="290" y="410" width="390" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_31">
+    <rect x="290" y="428" width="260" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="420" y="440.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">3.0</text>
+  </g>
+  <g id="text_32">
+    <text x="156" y="480.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Governance &amp; Evolution</text>
+  </g>
+  <g id="shape_33">
+    <rect x="290" y="462" width="390" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_34">
+    <rect x="290" y="480" width="234" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="407" y="492.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">2.8</text>
+  </g>
+  <g id="text_35">
+    <text x="156" y="532.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">Execution Substrate</text>
+  </g>
+  <g id="shape_36">
+    <rect x="290" y="514" width="390" height="14" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  </g>
+  <g id="shape_37">
+    <rect x="290" y="532" width="260" height="18" rx="0" fill="#BDBDBD" stroke="#000000" stroke-width="1" />
+    <text x="420" y="544.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="middle">3.0</text>
+  </g>
+  <g id="text_38">
+    <text x="40" y="585.63" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" textLength="94.73" lengthAdjust="spacingAndGlyphs">Overall level: 2.9</text>
+    <text x="134.73" y="585.63" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" textLength="237.46" lengthAdjust="spacingAndGlyphs">    solid grey: current    dashed outline: target</text>
+  </g>
+  <g id="caption_39">
+    <text x="78.23" y="631.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="82.51" lengthAdjust="spacingAndGlyphs">FIGURE 12:</text>
+    <text x="160.74" y="631.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="625.1" lengthAdjust="spacingAndGlyphs"> ASSESSED MATURITY PER COMPONENT GROUP, CURRENT VERSUS TARGET LEVEL</text>
+  </g>
+</svg>

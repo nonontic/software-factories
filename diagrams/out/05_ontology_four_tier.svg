@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1554 826" width="2331" height="1239">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 655 248 L 655 118" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 658.6 127 L 655 118 L 651.4 127" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 845 248 L 940 118" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 937.6 127.39 L 940 118 L 931.78 123.14" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 1035 248 L 940 118" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 948.22 123.14 L 940 118 L 942.4 127.39" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 1415 248 L 1415 118" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 1418.6 127 L 1415 118 L 1411.4 127" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 1225 426 L 1225 296" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 1228.6 305 L 1225 296 L 1221.4 305" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 1415 426 L 1415 296" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 1418.6 305 L 1415 296 L 1411.4 305" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 1150 272 L 1110 272" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 1119 268.4 L 1110 272 L 1119 275.6" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 465 474 L 465 599.05" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,5" />
+  <path d="M 465 604 L 461.4 595 L 465 598.15 L 468.6 595 Z" fill="#000000" />
+  <path d="M 655 474 L 655 599.05" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,5" />
+  <path d="M 655 604 L 651.4 595 L 655 598.15 L 658.6 595 Z" fill="#000000" />
+  <path d="M 845 474 L 845 599.05" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,5" />
+  <path d="M 845 604 L 841.4 595 L 845 598.15 L 848.6 595 Z" fill="#000000" />
+  <path d="M 1035 474 L 1035 599.05" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,5" />
+  <path d="M 1035 604 L 1031.4 595 L 1035 598.15 L 1038.6 595 Z" fill="#000000" />
+  <path d="M 1225 474 L 1225 599.05" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,5" />
+  <path d="M 1225 604 L 1221.4 595 L 1225 598.15 L 1228.6 595 Z" fill="#000000" />
+  <path d="M 1415 474 L 1415 599.05" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,5" />
+  <path d="M 1415 604 L 1411.4 595 L 1415 598.15 L 1418.6 595 Z" fill="#000000" />
+  <g id="text_1">
+    <text x="20" y="90.35" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Tier 1:</text>
+    <text x="20" y="106.6" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">BFO upper</text>
+  </g>
+  <g id="shape_2">
+    <rect x="200" y="70" width="150" height="48" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="275" y="98.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Entity</text>
+  </g>
+  <g id="shape_3">
+    <rect x="390" y="70" width="150" height="48" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="465" y="98.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Continuant</text>
+  </g>
+  <g id="shape_4">
+    <rect x="580" y="70" width="150" height="48" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="655" y="90.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="655" dy="0">Independent</tspan> <tspan x="655" dy="14.4">Continuant</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="865" y="70" width="150" height="48" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="940" y="90.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="940" dy="0">Dependent</tspan> <tspan x="940" dy="14.4">Continuant</tspan></text>
+  </g>
+  <g id="shape_6">
+    <rect x="1150" y="70" width="150" height="48" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="98.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Occurrent</text>
+  </g>
+  <g id="shape_7">
+    <rect x="1340" y="70" width="150" height="48" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="1415" y="98.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Process</text>
+  </g>
+  <g id="text_8">
+    <text x="20" y="268.35" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Tier 2:</text>
+    <text x="20" y="284.6" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">mid-level</text>
+  </g>
+  <g id="shape_9">
+    <rect x="580" y="248" width="150" height="48" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="655" y="276.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Agent</text>
+  </g>
+  <g id="shape_10">
+    <rect x="770" y="248" width="150" height="48" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="845" y="276.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Capability</text>
+  </g>
+  <g id="shape_11">
+    <rect x="960" y="248" width="150" height="48" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1035" y="268.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="1035" dy="0">Information Content</tspan> <tspan x="1035" dy="14.4">Entity (ICE)</tspan></text>
+  </g>
+  <g id="shape_12">
+    <rect x="1150" y="248" width="150" height="48" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="276.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Directive ICE</text>
+  </g>
+  <g id="shape_13">
+    <rect x="1340" y="248" width="150" height="48" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="1415" y="276.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Planned Process</text>
+  </g>
+  <g id="polyline_14">
+    <path d="M 20 179 L 1530 179" fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,4" stroke-linejoin="round" />
+  </g>
+  <g id="text_15">
+    <text x="20" y="446.35" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Tier 3:</text>
+    <text x="20" y="462.6" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">domain</text>
+  </g>
+  <g id="shape_16">
+    <rect x="390" y="426" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="465" y="446.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="465" dy="0">Component Group</tspan> <tspan x="465" dy="14.4">(9 groups)</tspan></text>
+  </g>
+  <g id="shape_17">
+    <rect x="580" y="426" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="655" y="446.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="655" dy="0">Factory Component</tspan> <tspan x="655" dy="14.4">(39 classes)</tspan></text>
+  </g>
+  <g id="shape_18">
+    <rect x="770" y="426" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="845" y="446.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="845" dy="0">Autonomy Level</tspan> <tspan x="845" dy="14.4">(L1..L5)</tspan></text>
+  </g>
+  <g id="shape_19">
+    <rect x="960" y="426" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1035" y="454.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Human Role</text>
+  </g>
+  <g id="shape_20">
+    <rect x="1150" y="426" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="454.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Specification</text>
+  </g>
+  <g id="shape_21">
+    <rect x="1340" y="426" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1415" y="446.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="1415" dy="0">Task / Pipeline</tspan> <tspan x="1415" dy="14.4">Stage</tspan></text>
+  </g>
+  <g id="polyline_22">
+    <path d="M 20 357 L 1530 357" fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,4" stroke-linejoin="round" />
+  </g>
+  <g id="text_23">
+    <text x="20" y="616.22" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Tier 4:</text>
+    <text x="20" y="632.47" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">graph and</text>
+    <text x="20" y="648.72" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">schema binding</text>
+  </g>
+  <g id="shape_24">
+    <rect x="390" y="604" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="465" y="632.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">:Group label</text>
+  </g>
+  <g id="shape_25">
+    <rect x="580" y="604" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="655" y="624.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="655" dy="0">:Component +</tspan> <tspan x="655" dy="14.4">9 group labels</tspan></text>
+  </g>
+  <g id="shape_26">
+    <rect x="770" y="604" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="845" y="632.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">:Level label</text>
+  </g>
+  <g id="shape_27">
+    <rect x="960" y="604" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1035" y="632.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Relationship types (21)</text>
+  </g>
+  <g id="shape_28">
+    <rect x="1150" y="604" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1225" y="632.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">SHACL shapes</text>
+  </g>
+  <g id="shape_29">
+    <rect x="1340" y="604" width="150" height="48" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1415" y="632.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Cypher constraints</text>
+  </g>
+  <g id="polyline_30">
+    <path d="M 20 535 L 1530 535" fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,4" stroke-linejoin="round" />
+  </g>
+  <g id="text_31">
+    <text x="200" y="683.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="94.72" lengthAdjust="spacingAndGlyphs">solid open arrow: </text>
+    <text x="294.72" y="683.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-style="italic" textLength="60.03" lengthAdjust="spacingAndGlyphs">subclass of</text>
+    <text x="354.75" y="683.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="186.76" lengthAdjust="spacingAndGlyphs"> (to the tier above);  dashed arrow: </text>
+    <text x="541.51" y="683.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-style="italic" textLength="42.03" lengthAdjust="spacingAndGlyphs">binds to</text>
+    <text x="583.54" y="683.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="196.1" lengthAdjust="spacingAndGlyphs"> (domain class to its graph encoding)</text>
+  </g>
+  <g id="text_32">
+    <text x="200" y="705.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="618.28" lengthAdjust="spacingAndGlyphs">Group, Component and Level subclass BFO classes directly (no tier-2 parent); Autonomy Role subclasses mid:Role.</text>
+  </g>
+  <g id="caption_33">
+    <text x="345.36" y="751.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 5:</text>
+    <text x="419.53" y="751.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="785.11" lengthAdjust="spacingAndGlyphs"> FOUR-TIER ONTOLOGY: BFO UPPER, MID-LEVEL, DOMAIN CLASSES, AND THE PROPERTY-GRAPH BINDING</text>
+  </g>
+</svg>

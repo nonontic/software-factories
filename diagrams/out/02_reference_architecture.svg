@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 874 1011" width="1311" height="1516.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="band_1">
+    <rect x="42" y="34" width="244" height="232" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="58" y="58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-INT  Intent &amp; Specification</text>
+  </g>
+  <g id="band_5">
+    <rect x="311.93" y="34" width="252.13" height="234" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="327.93" y="58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-PLN  Planning &amp; Orchestration</text>
+  </g>
+  <g id="band_10">
+    <rect x="590" y="34" width="244" height="234" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="606" y="58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-GEN  Generation</text>
+  </g>
+  <g id="band_15">
+    <rect x="39.08" y="302" width="249.84" height="318" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="55.08" y="326" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-VER  Verification &amp; Assurance</text>
+  </g>
+  <g id="band_22">
+    <rect x="316" y="302" width="244" height="316" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="332" y="326" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-SAF  Isolation &amp; Safety</text>
+  </g>
+  <g id="band_27">
+    <rect x="590" y="302" width="244" height="316" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="606" y="326" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-REL  Integration &amp; Release</text>
+  </g>
+  <g id="band_33">
+    <rect x="42" y="654" width="244" height="274" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="58" y="678" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-KNW  Knowledge &amp; Memory</text>
+  </g>
+  <g id="band_38">
+    <rect x="313.48" y="654" width="249.03" height="276" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="329.48" y="678" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-GOV  Governance &amp; Evolution</text>
+  </g>
+  <g id="band_44">
+    <rect x="590" y="654" width="244" height="274" rx="0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="606" y="678" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">G-SUB  Execution Substrate</text>
+  </g>
+  <g id="shape_2">
+    <rect x="62" y="88" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="109.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Intent Intake</text>
+  </g>
+  <g id="shape_3">
+    <rect x="62" y="130" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="151.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Specification Gate</text>
+  </g>
+  <g id="shape_4">
+    <rect x="62" y="172" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="193.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Contract &amp; Schema Registry</text>
+  </g>
+  <g id="shape_6">
+    <rect x="336" y="88" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="109.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Planner</text>
+  </g>
+  <g id="shape_7">
+    <rect x="336" y="130" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="151.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Swarm Orchestrator</text>
+  </g>
+  <g id="shape_8">
+    <rect x="336" y="172" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="193.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Model Router</text>
+  </g>
+  <g id="shape_9">
+    <rect x="336" y="214" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="235.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Budget Governor</text>
+  </g>
+  <g id="shape_11">
+    <rect x="610" y="88" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="109.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Agent Runtime</text>
+  </g>
+  <g id="shape_12">
+    <rect x="610" y="130" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="151.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Model Provider Adapter</text>
+  </g>
+  <g id="shape_13">
+    <rect x="610" y="172" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="193.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Skill Library</text>
+  </g>
+  <g id="shape_14">
+    <rect x="610" y="214" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="235.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Deterministic Generators</text>
+  </g>
+  <g id="shape_16">
+    <rect x="62" y="356" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="377.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Test Synthesizer</text>
+  </g>
+  <g id="shape_17">
+    <rect x="62" y="398" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="419.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Test Lock Manifest</text>
+  </g>
+  <g id="shape_18">
+    <rect x="62" y="440" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="461.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Layered Verification Gates</text>
+  </g>
+  <g id="shape_19">
+    <rect x="62" y="482" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="503.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Static &amp; Security Analysis</text>
+  </g>
+  <g id="shape_20">
+    <rect x="62" y="524" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="545.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Independent Review Agents</text>
+  </g>
+  <g id="shape_21">
+    <rect x="62" y="566" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="587.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Evaluation Harness</text>
+  </g>
+  <g id="shape_23">
+    <rect x="336" y="356" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="377.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Execution Sandbox</text>
+  </g>
+  <g id="shape_24">
+    <rect x="336" y="398" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="419.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Kill Switch</text>
+  </g>
+  <g id="shape_25">
+    <rect x="336" y="440" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="461.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Self-Modification Guard</text>
+  </g>
+  <g id="shape_26">
+    <rect x="336" y="482" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="503.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Permission &amp; Policy Engine</text>
+  </g>
+  <g id="shape_28">
+    <rect x="610" y="356" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="377.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Worktree Merger</text>
+  </g>
+  <g id="shape_29">
+    <rect x="610" y="398" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="419.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">CI Runners</text>
+  </g>
+  <g id="shape_30">
+    <rect x="610" y="440" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="461.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Release Packager</text>
+  </g>
+  <g id="shape_31">
+    <rect x="610" y="482" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="503.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Documentation Sync</text>
+  </g>
+  <g id="shape_32">
+    <rect x="610" y="524" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="545.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Deployment &amp; Operations</text>
+  </g>
+  <g id="shape_34">
+    <rect x="62" y="708" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="729.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Ontology Stack</text>
+  </g>
+  <g id="shape_35">
+    <rect x="62" y="750" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="771.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Knowledge Graph</text>
+  </g>
+  <g id="shape_36">
+    <rect x="62" y="792" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="813.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Code Graph Index</text>
+  </g>
+  <g id="shape_37">
+    <rect x="62" y="834" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="162" y="855.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Session Memory &amp; Handoff</text>
+  </g>
+  <g id="shape_39">
+    <rect x="336" y="708" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="729.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Standards &amp; Tenets</text>
+  </g>
+  <g id="shape_40">
+    <rect x="336" y="750" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="771.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Capability Registry</text>
+  </g>
+  <g id="shape_41">
+    <rect x="336" y="792" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="813.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Telemetry &amp; Ledger</text>
+  </g>
+  <g id="shape_42">
+    <rect x="336" y="834" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="855.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Self-Evolution Engine</text>
+  </g>
+  <g id="shape_43">
+    <rect x="336" y="876" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="436" y="897.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Assimilation Pipeline</text>
+  </g>
+  <g id="shape_45">
+    <rect x="610" y="708" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="729.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Developer Workstation</text>
+  </g>
+  <g id="shape_46">
+    <rect x="610" y="750" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="771.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Remote Build Node</text>
+  </g>
+  <g id="shape_47">
+    <rect x="610" y="792" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="813.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Ephemeral VM Runners</text>
+  </g>
+  <g id="shape_48">
+    <rect x="610" y="834" width="200" height="34" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="710" y="855.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Model Hosts</text>
+  </g>
+  <g id="caption_49">
+    <text x="78.57" y="972.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 2:</text>
+    <text x="152.74" y="972.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="641.76" lengthAdjust="spacingAndGlyphs"> REFERENCE ARCHITECTURE: 9 COMPONENT GROUPS HOLDING ALL 39 COMPONENTS</text>
+  </g>
+</svg>

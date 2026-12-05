@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1259 648" width="1888.5" height="972">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="shape_1">
+    <rect x="169.19" y="440" width="600" height="86" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="469.19" y="465.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L1  Assisted</text>
+    <text x="469.19" y="479.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" font-style="italic" text-anchor="middle">Human role: Author</text>
+    <text x="469.19" y="494.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">AI suggests (completion, chat); humans write, review, test and ship every</text>
+    <text x="469.19" y="508.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">change.</text>
+  </g>
+  <g id="shape_2">
+    <rect x="249.19" y="340" width="600" height="86" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="549.19" y="365.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L2  Delegated</text>
+    <text x="549.19" y="379.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" font-style="italic" text-anchor="middle">Human role: Reviewer</text>
+    <text x="549.19" y="394.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Agents execute bounded tasks end to end in a workspace; a human reviews and</text>
+    <text x="549.19" y="408.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">merges every change.</text>
+  </g>
+  <g id="shape_3">
+    <rect x="329.19" y="240" width="600" height="86" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="629.19" y="265.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L3  Supervised Pipeline</text>
+    <text x="629.19" y="279.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" font-style="italic" text-anchor="middle">Human role: Approver</text>
+    <text x="629.19" y="294.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">A spec-to-ship pipeline with machine gates runs multi-step work; humans</text>
+    <text x="629.19" y="308.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">approve at defined gates (spec, merge, release).</text>
+  </g>
+  <g id="shape_4">
+    <rect x="409.19" y="140" width="600" height="86" rx="0" fill="#DEDEDE" stroke="#000000" stroke-width="1" />
+    <text x="709.19" y="165.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L4  Exception-Based</text>
+    <text x="709.19" y="179.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" font-style="italic" text-anchor="middle">Human role: Exception handler</text>
+    <text x="709.19" y="194.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">The factory runs unattended under policy; humans set intent, own policy, and</text>
+    <text x="709.19" y="208.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">handle escalations only.</text>
+  </g>
+  <g id="shape_5">
+    <rect x="489.19" y="40" width="600" height="86" rx="0" fill="#D3D3D3" stroke="#000000" stroke-width="1" />
+    <text x="789.19" y="65.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L5  Dark Factory</text>
+    <text x="789.19" y="79.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" font-style="italic" text-anchor="middle">Human role: None in the loop</text>
+    <text x="789.19" y="94.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Lights-out: intent intake through deployment, operation and self-improvement</text>
+    <text x="789.19" y="108.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">with no human in the loop; humans only set charter and can halt.</text>
+  </g>
+  <g id="text_6">
+    <text x="169.19" y="557.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-style="italic" textLength="283.49" lengthAdjust="spacingAndGlyphs">increasing autonomy, decreasing human involvement</text>
+  </g>
+  <g id="caption_7">
+    <text x="60" y="603.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 1:</text>
+    <text x="134.17" y="603.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="1064.21" lengthAdjust="spacingAndGlyphs"> THE FIVE LEVELS OF SOFTWARE-FACTORY MATURITY; EACH STEP MOVES HUMAN EFFORT FROM DOING THE WORK TOWARD SETTING INTENT</text>
+  </g>
+</svg>

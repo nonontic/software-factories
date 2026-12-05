@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="d0" for="node" attr.name="labels" attr.type="string"/>
+  <key id="d1" for="node" attr.name="name" attr.type="string"/>
+  <key id="d2" for="node" attr.name="description" attr.type="string"/>
+  <key id="d3" for="node" attr.name="group" attr.type="string"/>
+  <key id="d4" for="edge" attr.name="type" attr.type="string"/>
+  <graph id="software-factory" edgedefault="directed">
+    <node id="L1">
+      <data key="d0">Level</data>
+      <data key="d1">Assisted</data>
+      <data key="d2">AI suggests (completion, chat); humans write, review, test and ship every change.</data>
+      <data key="d3"></data>
+    </node>
+    <node id="L2">
+      <data key="d0">Level</data>
+      <data key="d1">Delegated</data>
+      <data key="d2">Agents execute bounded tasks end to end in a workspace; a human reviews and merges every change.</data>
+      <data key="d3"></data>
+    </node>
+    <node id="L3">
+      <data key="d0">Level</data>
+      <data key="d1">Supervised Pipeline</data>
+      <data key="d2">A spec-to-ship pipeline with machine gates runs multi-step work; humans approve at defined gates (spec, merge, release).</data>
+      <data key="d3"></data>
+    </node>
+    <node id="L4">
+      <data key="d0">Level</data>
+      <data key="d1">Exception-Based</data>
+      <data key="d2">The factory runs unattended under policy; humans set intent, own policy, and handle escalations only.</data>
+      <data key="d3"></data>
+    </node>
+    <node id="L5">
+      <data key="d0">Level</data>
+      <data key="d1">Dark Factory</data>
+      <data key="d2">Lights-out: intent intake through deployment, operation and self-improvement with no human in the loop; humans only set charter and can halt.</data>
+      <data key="d3"></data>
+    </node>
+    <node id="G-INT">
+      <data key="d0">Group</data>
+      <data key="d1">Intent &amp; Specification</data>
+      <data key="d2">Turn intent into machine-checkable specifications and acceptance criteria.</data>
+      <data key="d3">G-INT</data>
+    </node>
+    <node id="G-PLN">
+      <data key="d0">Group</data>
+      <data key="d1">Planning &amp; Orchestration</data>
+      <data key="d2">Decompose specs into dependency-ordered work and schedule agents under budgets.</data>
+      <data key="d3">G-PLN</data>
+    </node>
+    <node id="G-GEN">
+      <data key="d0">Group</data>
+      <data key="d1">Generation</data>
+      <data key="d2">Produce code, tests, docs, diagrams and configuration from plans.</data>
+      <data key="d3">G-GEN</data>
+    </node>
+    <node id="G-VER">
+      <data key="d0">Group</data>
+      <data key="d1">Verification &amp; Assurance</data>
+      <data key="d2">Prove generated artifacts meet the spec, the standards and the security bar.</data>
+      <data key="d3">G-VER</data>
+    </node>
+    <node id="G-SAF">
+      <data key="d0">Group</data>
+      <data key="d1">Isolation &amp; Safety</data>
+      <data key="d2">Contain execution, bound resources, and stop the factory on demand.</data>
+      <data key="d3">G-SAF</data>
+    </node>
+    <node id="G-REL">
+      <data key="d0">Group</data>
+      <data key="d1">Integration &amp; Release</data>
+      <data key="d2">Merge, package, publish and deploy verified work.</data>
+      <data key="d3">G-REL</data>
+    </node>
+    <node id="G-KNW">
+      <data key="d0">Group</data>
+      <data key="d1">Knowledge &amp; Memory</data>
+      <data key="d2">Persist what the factory knows: ontology, knowledge graph, code index, session memory.</data>
+      <data key="d3">G-KNW</data>
+    </node>
+    <node id="G-GOV">
+      <data key="d0">Group</data>
+      <data key="d1">Governance &amp; Evolution</data>
+      <data key="d2">Standards, capability truth, telemetry, and controlled self-improvement.</data>
+      <data key="d3">G-GOV</data>
+    </node>
+    <node id="G-SUB">
+      <data key="d0">Group</data>
+      <data key="d1">Execution Substrate</data>
+      <data key="d2">Compute where the factory runs: workstations, remote build nodes, VM runners, model hosts.</data>
+      <data key="d3">G-SUB</data>
+    </node>
+    <node id="C-INTAKE">
+      <data key="d0">Component:IntentSpecification</data>
+      <data key="d1">Intent Intake</data>
+      <data key="d2">Accepts goals as issues, briefs or prompts and normalizes them.</data>
+      <data key="d3">G-INT</data>
+    </node>
+    <node id="C-SPECGATE">
+      <data key="d0">Component:IntentSpecification</data>
+      <data key="d1">Specification Gate</data>
+      <data key="d2">Rejects ambiguous specs; scores ambiguity and demands acceptance criteria.</data>
+      <data key="d3">G-INT</data>
+    </node>
+    <node id="C-CONTRACT">
+      <data key="d0">Component:IntentSpecification</data>
+      <data key="d1">Contract &amp; Schema Registry</data>
+      <data key="d2">Versioned interface contracts, schemas and API shapes that tasks produce and consume.</data>
+      <data key="d3">G-INT</data>
+    </node>
+    <node id="C-PLANNER">
+      <data key="d0">Component:PlanningOrchestration</data>
+      <data key="d1">Planner</data>
+      <data key="d2">Builds a task DAG with interfaces, failing tests and verify commands per task.</data>
+      <data key="d3">G-PLN</data>
+    </node>
+    <node id="C-ORCH">
+      <data key="d0">Component:PlanningOrchestration</data>
+      <data key="d1">Swarm Orchestrator</data>
+      <data key="d2">Dispatches tasks to parallel agents, races candidates, collects winners.</data>
+      <data key="d3">G-PLN</data>
+    </node>
+    <node id="C-ROUTER">
+      <data key="d0">Component:PlanningOrchestration</data>
+      <data key="d1">Model Router</data>
+      <data key="d2">Chooses model tier and reasoning effort per task to balance cost and quality.</data>
+      <data key="d3">G-PLN</data>
+    </node>
+    <node id="C-BUDGET">
+      <data key="d0">Component:PlanningOrchestration</data>
+      <data key="d1">Budget Governor</data>
+      <data key="d2">Enforces token, time, call and money budgets per task and run.</data>
+      <data key="d3">G-PLN</data>
+    </node>
+    <node id="C-AGENT">
+      <data key="d0">Component:Generation</data>
+      <data key="d1">Agent Runtime</data>
+      <data key="d2">Tool-using LLM agent loop that edits files and runs commands.</data>
+      <data key="d3">G-GEN</data>
+    </node>
+    <node id="C-LLM">
+      <data key="d0">Component:Generation</data>
+      <data key="d1">Model Provider Adapter</data>
+      <data key="d2">Uniform interface over hosted and local model providers, with a deterministic mock.</data>
+      <data key="d3">G-GEN</data>
+    </node>
+    <node id="C-SKILLS">
+      <data key="d0">Component:Generation</data>
+      <data key="d1">Skill Library</data>
+      <data key="d2">Packaged procedures (how to plan, test, release, review) loaded into agent context on demand.</data>
+      <data key="d3">G-GEN</data>
+    </node>
+    <node id="C-CODEGEN">
+      <data key="d0">Component:Generation</data>
+      <data key="d1">Deterministic Generators</data>
+      <data key="d2">Non-LLM emitters: scaffolders, diagram renderers, schema and doc generators.</data>
+      <data key="d3">G-GEN</data>
+    </node>
+    <node id="C-TESTSYN">
+      <data key="d0">Component:VerificationAssurance</data>
+      <data key="d1">Test Synthesizer</data>
+      <data key="d2">Derives tests from acceptance criteria before implementation exists.</data>
+      <data key="d3">G-VER</data>
+    </node>
+    <node id="C-TESTLOCK">
+      <data key="d0">Component:VerificationAssurance</data>
+      <data key="d1">Test Lock Manifest</data>
+      <data key="d2">Content hashes of the oracle tests so generators cannot weaken them.</data>
+      <data key="d3">G-VER</data>
+    </node>
+    <node id="C-GATES">
+      <data key="d0">Component:VerificationAssurance</data>
+      <data key="d1">Layered Verification Gates</data>
+      <data key="d2">Smoke, unit, integration, system, perf, security tiers behind one verify command.</data>
+      <data key="d3">G-VER</data>
+    </node>
+    <node id="C-STATIC">
+      <data key="d0">Component:VerificationAssurance</data>
+      <data key="d1">Static &amp; Security Analysis</data>
+      <data key="d2">AST policy checks, secret scanning, dependency audit, SBOM, lint.</data>
+      <data key="d3">G-VER</data>
+    </node>
+    <node id="C-REVIEW">
+      <data key="d0">Component:VerificationAssurance</data>
+      <data key="d1">Independent Review Agents</data>
+      <data key="d2">Fresh-context reviewers and multi-lens audits that do not share the author's assumptions.</data>
+      <data key="d3">G-VER</data>
+    </node>
+    <node id="C-EVAL">
+      <data key="d0">Component:VerificationAssurance</data>
+      <data key="d1">Evaluation Harness</data>
+      <data key="d2">Benchmarks and scored evals with trustworthy ground truth.</data>
+      <data key="d3">G-VER</data>
+    </node>
+    <node id="C-SANDBOX">
+      <data key="d0">Component:IsolationSafety</data>
+      <data key="d1">Execution Sandbox</data>
+      <data key="d2">Offline-by-default containers or VMs for generated code.</data>
+      <data key="d3">G-SAF</data>
+    </node>
+    <node id="C-KILL">
+      <data key="d0">Component:IsolationSafety</data>
+      <data key="d1">Kill Switch</data>
+      <data key="d2">Cross-process sentinel that halts every agent and pipeline.</data>
+      <data key="d3">G-SAF</data>
+    </node>
+    <node id="C-SELFGUARD">
+      <data key="d0">Component:IsolationSafety</data>
+      <data key="d1">Self-Modification Guard</data>
+      <data key="d2">Sealed gates the factory may not edit when it modifies itself.</data>
+      <data key="d3">G-SAF</data>
+    </node>
+    <node id="C-POLICY">
+      <data key="d0">Component:IsolationSafety</data>
+      <data key="d1">Permission &amp; Policy Engine</data>
+      <data key="d2">Tool permissions, hooks, approval policies and trust boundaries.</data>
+      <data key="d3">G-SAF</data>
+    </node>
+    <node id="C-MERGER">
+      <data key="d0">Component:IntegrationRelease</data>
+      <data key="d1">Worktree Merger</data>
+      <data key="d2">Integrates parallel candidate branches; resolves or rejects conflicts.</data>
+      <data key="d3">G-REL</data>
+    </node>
+    <node id="C-CI">
+      <data key="d0">Component:IntegrationRelease</data>
+      <data key="d1">CI Runners</data>
+      <data key="d2">Hosted and self-hosted runners that replay the verify gates on every change.</data>
+      <data key="d3">G-REL</data>
+    </node>
+    <node id="C-PACKAGER">
+      <data key="d0">Component:IntegrationRelease</data>
+      <data key="d1">Release Packager</data>
+      <data key="d2">Builds versioned artifacts, binaries, changelogs and release notes.</data>
+      <data key="d3">G-REL</data>
+    </node>
+    <node id="C-DOCSYNC">
+      <data key="d0">Component:IntegrationRelease</data>
+      <data key="d1">Documentation Sync</data>
+      <data key="d2">Regenerates facts, docs and diagrams from the code so they cannot drift.</data>
+      <data key="d3">G-REL</data>
+    </node>
+    <node id="C-DEPLOY">
+      <data key="d0">Component:IntegrationRelease</data>
+      <data key="d1">Deployment &amp; Operations</data>
+      <data key="d2">Rollout, monitoring of running software, rollback.</data>
+      <data key="d3">G-REL</data>
+    </node>
+    <node id="C-ONTO">
+      <data key="d0">Component:KnowledgeMemory</data>
+      <data key="d1">Ontology Stack</data>
+      <data key="d2">Four-tier ontology: upper (BFO), mid-level, domain, and graph/schema bindings.</data>
+      <data key="d3">G-KNW</data>
+    </node>
+    <node id="C-KG">
+      <data key="d0">Component:KnowledgeMemory</data>
+      <data key="d1">Knowledge Graph</data>
+      <data key="d2">Property graph of artifacts, components, requirements and their relations.</data>
+      <data key="d3">G-KNW</data>
+    </node>
+    <node id="C-CODEIDX">
+      <data key="d0">Component:KnowledgeMemory</data>
+      <data key="d1">Code Graph Index</data>
+      <data key="d2">Symbol and call graph of repositories for retrieval before reading files.</data>
+      <data key="d3">G-KNW</data>
+    </node>
+    <node id="C-MEMORY">
+      <data key="d0">Component:KnowledgeMemory</data>
+      <data key="d1">Session Memory &amp; Handoff</data>
+      <data key="d2">Durable memory, journals and handoff records across sessions and agents.</data>
+      <data key="d3">G-KNW</data>
+    </node>
+    <node id="C-STANDARDS">
+      <data key="d0">Component:GovernanceEvolution</data>
+      <data key="d1">Standards &amp; Tenets</data>
+      <data key="d2">Numbered engineering standards and principles that gates enforce.</data>
+      <data key="d3">G-GOV</data>
+    </node>
+    <node id="C-CAPREG">
+      <data key="d0">Component:GovernanceEvolution</data>
+      <data key="d1">Capability Registry</data>
+      <data key="d2">Machine-readable truth of what the factory can do, each claim with a proof command.</data>
+      <data key="d3">G-GOV</data>
+    </node>
+    <node id="C-TELEMETRY">
+      <data key="d0">Component:GovernanceEvolution</data>
+      <data key="d1">Telemetry &amp; Ledger</data>
+      <data key="d2">Run records, costs, outcomes, and audit trail.</data>
+      <data key="d3">G-GOV</data>
+    </node>
+    <node id="C-EVOLVE">
+      <data key="d0">Component:GovernanceEvolution</data>
+      <data key="d1">Self-Evolution Engine</data>
+      <data key="d2">Adapts prompts, standards, skills and ontology from telemetry within guards.</data>
+      <data key="d3">G-GOV</data>
+    </node>
+    <node id="C-ASSIM">
+      <data key="d0">Component:GovernanceEvolution</data>
+      <data key="d1">Assimilation Pipeline</data>
+      <data key="d2">Scans, triages and absorbs external repositories and capabilities.</data>
+      <data key="d3">G-GOV</data>
+    </node>
+    <node id="C-WORKSTN">
+      <data key="d0">Component:ExecutionSubstrate</data>
+      <data key="d1">Developer Workstation</data>
+      <data key="d2">Interactive host for supervised sessions and local models.</data>
+      <data key="d3">G-SUB</data>
+    </node>
+    <node id="C-BUILDNODE">
+      <data key="d0">Component:ExecutionSubstrate</data>
+      <data key="d1">Remote Build Node</data>
+      <data key="d2">High-core Linux node to which builds, tests and renders are offloaded.</data>
+      <data key="d3">G-SUB</data>
+    </node>
+    <node id="C-VMRUN">
+      <data key="d0">Component:ExecutionSubstrate</data>
+      <data key="d1">Ephemeral VM Runners</data>
+      <data key="d2">Disposable VMs for CI and untrusted execution.</data>
+      <data key="d3">G-SUB</data>
+    </node>
+    <node id="C-MODELHOST">
+      <data key="d0">Component:ExecutionSubstrate</data>
+      <data key="d1">Model Hosts</data>
+      <data key="d2">Hosted APIs and local inference servers.</data>
+      <data key="d3">G-SUB</data>
+    </node>
+    <edge id="e1" source="L1" target="L2"><data key="d4">NEXT_LEVEL</data></edge>
+    <edge id="e2" source="L2" target="L3"><data key="d4">NEXT_LEVEL</data></edge>
+    <edge id="e3" source="L3" target="L4"><data key="d4">NEXT_LEVEL</data></edge>
+    <edge id="e4" source="L4" target="L5"><data key="d4">NEXT_LEVEL</data></edge>
+    <edge id="e5" source="C-INTAKE" target="G-INT"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e6" source="C-SPECGATE" target="G-INT"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e7" source="C-CONTRACT" target="G-INT"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e8" source="C-PLANNER" target="G-PLN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e9" source="C-ORCH" target="G-PLN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e10" source="C-ROUTER" target="G-PLN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e11" source="C-BUDGET" target="G-PLN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e12" source="C-AGENT" target="G-GEN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e13" source="C-LLM" target="G-GEN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e14" source="C-SKILLS" target="G-GEN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e15" source="C-CODEGEN" target="G-GEN"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e16" source="C-TESTSYN" target="G-VER"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e17" source="C-TESTLOCK" target="G-VER"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e18" source="C-GATES" target="G-VER"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e19" source="C-STATIC" target="G-VER"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e20" source="C-REVIEW" target="G-VER"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e21" source="C-EVAL" target="G-VER"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e22" source="C-SANDBOX" target="G-SAF"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e23" source="C-KILL" target="G-SAF"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e24" source="C-SELFGUARD" target="G-SAF"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e25" source="C-POLICY" target="G-SAF"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e26" source="C-MERGER" target="G-REL"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e27" source="C-CI" target="G-REL"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e28" source="C-PACKAGER" target="G-REL"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e29" source="C-DOCSYNC" target="G-REL"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e30" source="C-DEPLOY" target="G-REL"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e31" source="C-ONTO" target="G-KNW"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e32" source="C-KG" target="G-KNW"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e33" source="C-CODEIDX" target="G-KNW"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e34" source="C-MEMORY" target="G-KNW"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e35" source="C-STANDARDS" target="G-GOV"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e36" source="C-CAPREG" target="G-GOV"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e37" source="C-TELEMETRY" target="G-GOV"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e38" source="C-EVOLVE" target="G-GOV"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e39" source="C-ASSIM" target="G-GOV"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e40" source="C-WORKSTN" target="G-SUB"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e41" source="C-BUILDNODE" target="G-SUB"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e42" source="C-VMRUN" target="G-SUB"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e43" source="C-MODELHOST" target="G-SUB"><data key="d4">MEMBER_OF</data></edge>
+    <edge id="e44" source="C-INTAKE" target="C-SPECGATE"><data key="d4">FEEDS</data></edge>
+    <edge id="e45" source="C-SPECGATE" target="C-CONTRACT"><data key="d4">PRODUCES</data></edge>
+    <edge id="e46" source="C-SPECGATE" target="C-PLANNER"><data key="d4">FEEDS</data></edge>
+    <edge id="e47" source="C-SPECGATE" target="C-TESTSYN"><data key="d4">FEEDS</data></edge>
+    <edge id="e48" source="C-PLANNER" target="C-CONTRACT"><data key="d4">CONSUMES</data></edge>
+    <edge id="e49" source="C-PLANNER" target="C-ORCH"><data key="d4">FEEDS</data></edge>
+    <edge id="e50" source="C-ORCH" target="C-AGENT"><data key="d4">INVOKES</data></edge>
+    <edge id="e51" source="C-ORCH" target="C-ROUTER"><data key="d4">CONSULTS</data></edge>
+    <edge id="e52" source="C-ORCH" target="C-BUDGET"><data key="d4">GOVERNED_BY</data></edge>
+    <edge id="e53" source="C-ROUTER" target="C-LLM"><data key="d4">SELECTS</data></edge>
+    <edge id="e54" source="C-AGENT" target="C-LLM"><data key="d4">CALLS</data></edge>
+    <edge id="e55" source="C-AGENT" target="C-SKILLS"><data key="d4">LOADS</data></edge>
+    <edge id="e56" source="C-AGENT" target="C-CODEGEN"><data key="d4">INVOKES</data></edge>
+    <edge id="e57" source="C-AGENT" target="C-SANDBOX"><data key="d4">RUNS_IN</data></edge>
+    <edge id="e58" source="C-AGENT" target="C-POLICY"><data key="d4">GOVERNED_BY</data></edge>
+    <edge id="e59" source="C-AGENT" target="C-CODEIDX"><data key="d4">QUERIES</data></edge>
+    <edge id="e60" source="C-AGENT" target="C-MEMORY"><data key="d4">QUERIES</data></edge>
+    <edge id="e61" source="C-LLM" target="C-MODELHOST"><data key="d4">RUNS_ON</data></edge>
+    <edge id="e62" source="C-TESTSYN" target="C-TESTLOCK"><data key="d4">PRODUCES</data></edge>
+    <edge id="e63" source="C-GATES" target="C-TESTLOCK"><data key="d4">CHECKS</data></edge>
+    <edge id="e64" source="C-GATES" target="C-STATIC"><data key="d4">INVOKES</data></edge>
+    <edge id="e65" source="C-GATES" target="C-EVAL"><data key="d4">INVOKES</data></edge>
+    <edge id="e66" source="C-GATES" target="C-STANDARDS"><data key="d4">ENFORCES</data></edge>
+    <edge id="e67" source="C-AGENT" target="C-GATES"><data key="d4">SUBMITS_TO</data></edge>
+    <edge id="e68" source="C-REVIEW" target="C-MERGER"><data key="d4">CHECKS</data></edge>
+    <edge id="e69" source="C-GATES" target="C-MERGER"><data key="d4">FEEDS</data></edge>
+    <edge id="e70" source="C-MERGER" target="C-CI"><data key="d4">FEEDS</data></edge>
+    <edge id="e71" source="C-CI" target="C-VMRUN"><data key="d4">RUNS_ON</data></edge>
+    <edge id="e72" source="C-CI" target="C-PACKAGER"><data key="d4">FEEDS</data></edge>
+    <edge id="e73" source="C-PACKAGER" target="C-DEPLOY"><data key="d4">FEEDS</data></edge>
+    <edge id="e74" source="C-DOCSYNC" target="C-CAPREG"><data key="d4">CONSUMES</data></edge>
+    <edge id="e75" source="C-PACKAGER" target="C-DOCSYNC"><data key="d4">INVOKES</data></edge>
+    <edge id="e76" source="C-DEPLOY" target="C-TELEMETRY"><data key="d4">REPORTS_TO</data></edge>
+    <edge id="e77" source="C-ORCH" target="C-TELEMETRY"><data key="d4">REPORTS_TO</data></edge>
+    <edge id="e78" source="C-TELEMETRY" target="C-EVOLVE"><data key="d4">FEEDS</data></edge>
+    <edge id="e79" source="C-EVOLVE" target="C-SKILLS"><data key="d4">UPDATES</data></edge>
+    <edge id="e80" source="C-EVOLVE" target="C-STANDARDS"><data key="d4">UPDATES</data></edge>
+    <edge id="e81" source="C-EVOLVE" target="C-ONTO"><data key="d4">UPDATES</data></edge>
+    <edge id="e82" source="C-EVOLVE" target="C-SELFGUARD"><data key="d4">GOVERNED_BY</data></edge>
+    <edge id="e83" source="C-ASSIM" target="C-CAPREG"><data key="d4">UPDATES</data></edge>
+    <edge id="e84" source="C-ASSIM" target="C-SKILLS"><data key="d4">UPDATES</data></edge>
+    <edge id="e85" source="C-ONTO" target="C-KG"><data key="d4">TYPES</data></edge>
+    <edge id="e86" source="C-KG" target="C-CONTRACT"><data key="d4">INDEXES</data></edge>
+    <edge id="e87" source="C-KG" target="C-CAPREG"><data key="d4">INDEXES</data></edge>
+    <edge id="e88" source="C-CODEIDX" target="C-KG"><data key="d4">FEEDS</data></edge>
+    <edge id="e89" source="C-KILL" target="C-ORCH"><data key="d4">HALTS</data></edge>
+    <edge id="e90" source="C-KILL" target="C-AGENT"><data key="d4">HALTS</data></edge>
+    <edge id="e91" source="C-SANDBOX" target="C-BUILDNODE"><data key="d4">RUNS_ON</data></edge>
+    <edge id="e92" source="C-SANDBOX" target="C-VMRUN"><data key="d4">RUNS_ON</data></edge>
+    <edge id="e93" source="C-AGENT" target="C-WORKSTN"><data key="d4">RUNS_ON</data></edge>
+    <edge id="e94" source="C-CAPREG" target="C-GATES"><data key="d4">VERIFIED_BY</data></edge>
+    <edge id="e95" source="C-POLICY" target="C-STANDARDS"><data key="d4">ENFORCES</data></edge>
+  </graph>
+</graphml>

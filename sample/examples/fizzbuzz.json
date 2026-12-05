@@ -1,0 +1,8 @@
+{"title": "FizzBuzz", "description": "Classic fizzbuzz for a single integer.",
+ "criteria": [
+  {"function": "fizzbuzz", "inputs": [1], "expected": "1"},
+  {"function": "fizzbuzz", "inputs": [3], "expected": "Fizz"},
+  {"function": "fizzbuzz", "inputs": [5], "expected": "Buzz"},
+  {"function": "fizzbuzz", "inputs": [15], "expected": "FizzBuzz"},
+  {"function": "fizzbuzz", "inputs": [14], "expected": "14"}
+ ]}
