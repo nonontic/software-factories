@@ -6,3 +6,4 @@ build/
 *.egg-info/
 .planning/
 site-src/node_modules/
+.claude/
