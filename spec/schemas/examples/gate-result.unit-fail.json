@@ -1,0 +1,35 @@
+{
+  "gate_result_id": "GATE-01JEX6D4",
+  "schema_version": "0.1.0",
+  "gate": "unit",
+  "tier": "unit",
+  "order": 4,
+  "verdict": "fail",
+  "blocking": true,
+  "run_id": "RUN-01JEX6D0",
+  "task_id": "generate:fizzbuzz",
+  "attempt": 1,
+  "inputs": {
+    "commit": "4f2a9c1e7b3d",
+    "lock_digest": "sha256:3de4ec6d5e4c94ccc7266cb1deb45d433f2c96000f63c395a301c1b75ab037fc",
+    "spec_version": "1.2.0",
+    "gate_config_digest": "sha256:37a3472b599efe0c527fd643a09f4797e0997f390cb5d09be4669842df274cb7"
+  },
+  "executor": {
+    "component": "C-CI",
+    "runner_id": "ephemeral-runner-5521",
+    "image_digest": "sha256:535b738bbafef6658a5590d0ad66e66e9ff11782f916eb8ec1f4e9d435d16b45"
+  },
+  "findings": [
+    {
+      "rule": "AC-004",
+      "severity": "high",
+      "location": "tests/test_fizzbuzz_examples.py::test_004",
+      "message": "fizzbuzz(15) returned 'Fizz', expected 'FizzBuzz'",
+      "confirmed_by_execution": true
+    }
+  ],
+  "feedback": "1 of 5 locked tests failed: criterion AC-004 (multiples of 15).",
+  "started_at": "2026-12-01T10:09:01Z",
+  "duration_ms": 11873
+}

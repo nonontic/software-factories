@@ -1,0 +1,34 @@
+{
+  "action_id": "CPA-01JEX8R1",
+  "schema_version": "0.1.0",
+  "action": "revoke_credentials",
+  "parent_action_id": "CPA-01JEX8H0",
+  "scope": {
+    "kind": "global",
+    "id": "factory"
+  },
+  "initiated_by": {
+    "kind": "drill",
+    "principal": "principal-0007",
+    "role": "governance-owner"
+  },
+  "reason": "unannounced halt drill, round 4",
+  "enforcement_point": "identity provider (workload identity federation)",
+  "requested_at": "2026-12-03T15:00:00Z",
+  "completed_at": "2026-12-03T15:00:21Z",
+  "slo_ms": 60000,
+  "elapsed_ms": 21412,
+  "outcome": "succeeded",
+  "affected": {
+    "credentials_revoked": 37,
+    "processes_terminated": 0,
+    "queues_frozen": [],
+    "releases_rolled_back": []
+  },
+  "verification": {
+    "probe": "attempt a repository write with a token issued before the halt",
+    "result": "blocked",
+    "at": "2026-12-03T15:00:40Z"
+  },
+  "drill": true
+}

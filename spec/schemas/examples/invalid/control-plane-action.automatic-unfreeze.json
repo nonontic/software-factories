@@ -1,0 +1,19 @@
+{
+  "action_id": "CPA-BAD",
+  "schema_version": "0.1.0",
+  "action": "unfreeze",
+  "scope": {
+    "kind": "global",
+    "id": "factory"
+  },
+  "initiated_by": {
+    "kind": "policy",
+    "principal": "merge-policy-1"
+  },
+  "reason": "error budget recovered",
+  "enforcement_point": "source host branch protection",
+  "requested_at": "2026-12-03T15:00:00Z",
+  "slo_ms": 30000,
+  "outcome": "pending",
+  "drill": false
+}

@@ -509,3 +509,118 @@ sf:levelNumber a owl:DatatypeProperty ;
     rdfs:domain sf:FactoryLevel ;
     rdfs:range xsd:integer .
 
+sf:architecturalNature a owl:DatatypeProperty ;
+    rdfs:label "architectural nature" ;
+    skos:definition "Coarse architectural kind of a component: service, module, artifact, policy or role." ;
+    rdfs:domain sf:FactoryComponent ;
+    rdfs:range xsd:string .
+
+sf:AcceptanceCriterion a owl:Class ;
+    rdfs:label "Acceptance criterion" ;
+    skos:definition "A specification that states a condition a component must meet to be accepted; it prescribes and does not report." ;
+    rdfs:subClassOf mid:Specification .
+
+sf:VerificationTest a owl:Class ;
+    rdfs:label "Verification test" ;
+    skos:definition "A specification of a check whose expected outcome is derived from an acceptance criterion (its oracle)." ;
+    rdfs:subClassOf mid:Specification .
+
+sf:GateExecution a owl:Class ;
+    rdfs:label "Gate execution" ;
+    skos:definition "A planned process in which a verification gate runs once against a component at a point in time." ;
+    rdfs:subClassOf mid:PlannedProcess .
+
+sf:EvidenceRecord a owl:Class ;
+    rdfs:label "Evidence record" ;
+    skos:definition "A descriptive record of the outcome of one gate execution, about an acceptance criterion." ;
+    rdfs:subClassOf mid:LogRecord .
+
+sf:AssuranceClaim a owl:Class ;
+    rdfs:label "Assurance claim" ;
+    skos:definition "A descriptive statement that a component conforms to a policy, to be supported by evidence records." ;
+    rdfs:subClassOf mid:DescriptiveICE .
+
+sf:governs a owl:ObjectProperty ;
+    rdfs:label "governs" ;
+    skos:definition "Relates a policy to a component whose behaviour it constrains." ;
+    rdfs:domain mid:Policy ;
+    rdfs:range sf:FactoryComponent .
+
+sf:hasOracleProvenance a owl:ObjectProperty ;
+    rdfs:label "has oracle provenance" ;
+    skos:definition "Relates a verification test to the acceptance criterion from which its expected outcome derives." ;
+    rdfs:domain sf:VerificationTest ;
+    rdfs:range sf:AcceptanceCriterion .
+
+sf:executesGate a owl:ObjectProperty ;
+    rdfs:label "executes gate" ;
+    skos:definition "Relates a gate execution to the gate component it runs." ;
+    rdfs:domain sf:GateExecution ;
+    rdfs:range sf:FactoryComponent .
+
+sf:executesTest a owl:ObjectProperty ;
+    rdfs:label "executes test" ;
+    skos:definition "Relates a gate execution to the verification test it applies." ;
+    rdfs:domain sf:GateExecution ;
+    rdfs:range sf:VerificationTest .
+
+sf:verifiesComponent a owl:ObjectProperty ;
+    rdfs:label "verifies component" ;
+    skos:definition "Relates a gate execution to the component under test." ;
+    rdfs:domain sf:GateExecution ;
+    rdfs:range sf:FactoryComponent .
+
+sf:producedByExecution a owl:ObjectProperty ;
+    rdfs:label "produced by execution" ;
+    skos:definition "Relates an evidence record to the gate execution that generated it." ;
+    rdfs:domain sf:EvidenceRecord ;
+    rdfs:range sf:GateExecution .
+
+sf:evidenceAbout a owl:ObjectProperty ;
+    rdfs:label "evidence about" ;
+    skos:definition "Relates an evidence record to the acceptance criterion it reports on." ;
+    rdfs:domain sf:EvidenceRecord ;
+    rdfs:range sf:AcceptanceCriterion .
+
+sf:claimsConformanceOf a owl:ObjectProperty ;
+    rdfs:label "claims conformance of" ;
+    skos:definition "Relates an assurance claim to the component whose conformance it asserts." ;
+    rdfs:domain sf:AssuranceClaim ;
+    rdfs:range sf:FactoryComponent .
+
+sf:claimsConformanceTo a owl:ObjectProperty ;
+    rdfs:label "claims conformance to" ;
+    skos:definition "Relates an assurance claim to the policy the component is claimed to meet." ;
+    rdfs:domain sf:AssuranceClaim ;
+    rdfs:range mid:Policy .
+
+sf:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supported by" ;
+    skos:definition "Relates an assurance claim to an evidence record offered in support." ;
+    rdfs:domain sf:AssuranceClaim ;
+    rdfs:range sf:EvidenceRecord .
+
+sf:derivedFromCriterion a owl:ObjectProperty ;
+    rdfs:label "derived from criterion" ;
+    skos:definition "Relates an acceptance criterion to the policy it operationalizes." ;
+    rdfs:domain sf:AcceptanceCriterion ;
+    rdfs:range mid:Policy .
+
+sf:outcome a owl:DatatypeProperty ;
+    rdfs:label "outcome" ;
+    skos:definition "Result recorded by an evidence record: pass or fail." ;
+    rdfs:domain sf:EvidenceRecord ;
+    rdfs:range xsd:string .
+
+sf:expectedOutcome a owl:DatatypeProperty ;
+    rdfs:label "expected outcome" ;
+    skos:definition "Outcome a verification test is designed to produce; prescriptive, unlike sf:outcome which reports what happened." ;
+    rdfs:domain sf:VerificationTest ;
+    rdfs:range xsd:string .
+
+sf:startedAt a owl:DatatypeProperty ;
+    rdfs:label "started at" ;
+    skos:definition "Start time of a gate execution." ;
+    rdfs:domain sf:GateExecution ;
+    rdfs:range xsd:dateTime .
+

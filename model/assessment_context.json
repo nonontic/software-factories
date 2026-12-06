@@ -1,0 +1,77 @@
+{
+  "subject": "A private single-operator engineering estate: roughly 130 git repositories across agent tooling, verification, ontology, infrastructure and one integrated factory core (about 95k lines, 314 commits over 11 weeks).",
+  "note": "Hand-maintained context for scripts/consolidate_assessment.py. Scores come only from model/raters/.",
+  "horizon_target": 5,
+  "targets": {
+    "G-INT": 4,
+    "G-PLN": 4,
+    "G-GEN": 4,
+    "G-VER": 4.5,
+    "G-SAF": 4.5,
+    "G-REL": 4,
+    "G-KNW": 4,
+    "G-GOV": 4,
+    "G-SUB": 4
+  },
+  "group_gaps": {
+    "G-INT": [
+      "Specs and intents are written by humans",
+      "No automated intake from issue trackers or briefs",
+      "No intent-drift detection in operation"
+    ],
+    "G-PLN": [
+      "Router is not wired into the main factory loop",
+      "Swarm coordinator not exercised on real workloads",
+      "No cost/quality feedback into routing"
+    ],
+    "G-GEN": [
+      "Factory core repairs by whole-file patches only",
+      "Default verification runs against a mock model",
+      "Skills are loaded by convention, not selected by evidence of outcome"
+    ],
+    "G-VER": [
+      "Independent fresh-context review is a habit, not a mandatory gate",
+      "No evaluation harness with trusted ground truth for factory output",
+      "Test suites depend on native binaries that are not always built"
+    ],
+    "G-SAF": [
+      "Safety never proven under long unattended load",
+      "Policy is spread across hooks and per-repo config rather than one engine"
+    ],
+    "G-REL": [
+      "Every merge passes an interactive human approval",
+      "Hosted CI largely disabled in favour of local scripts",
+      "No canary, monitoring-driven rollback or deployment of factory output"
+    ],
+    "G-KNW": [
+      "Agents rarely query the ontology when deciding",
+      "Knowledge graph and code index are separate stores",
+      "No closed loop from run outcomes back into the graph"
+    ],
+    "G-GOV": [
+      "Capability verification checks the manifest but does not execute proofs",
+      "Claim drift between documents and test results",
+      "Self-evolution has no measured improvement"
+    ],
+    "G-SUB": [
+      "Remote node reachability is intermittent",
+      "No scheduler or queue: work is pushed by hand",
+      "No multi-node failover"
+    ]
+  },
+  "cross_cutting": [
+    "Components are strong in isolation but spread across many repositories; integration into one factory loop is the main deficit.",
+    "Breadth outruns depth: many mechanisms are verified in tests but have no history of unattended production runs.",
+    "The one hard human gate (merge approval) caps the estate at Level 3 regardless of other scores.",
+    "The operational level is capped by the weakest mandatory stages (intent and specification, generation, release and deployment); a high maturity mean does not lift it."
+  ],
+  "blockers_to_next_level": [
+    "Intent and specification: automated intake from trackers and briefs, specification synthesis, human sign-off only on exceptions",
+    "Generation: model routing and budgets wired into the main loop with cost and quality feedback; swarm racing exercised on real workloads; default runs against a real model rather than a mock",
+    "Release and deployment: deployment, canary and automated rollback for factory output; hosted CI replay alongside local scripts",
+    "Merge: policy-based auto-merge with risk scoring in place of interactive approval",
+    "Verification: mandatory independent review and a ground-truth evaluation harness as gates",
+    "All stages: unattended run history with measured success, escape and intervention rates, and an escalation queue with service levels",
+    "Capability proofs executed in CI so claims cannot drift from reality"
+  ]
+}

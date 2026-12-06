@@ -1,52 +1,540 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": 2,
   "subject": "A private single-operator engineering estate: roughly 130 git repositories across agent tooling, verification, ontology, infrastructure and one integrated factory core (about 95k lines, 314 commits over 11 weeks).",
-  "method": "Three parallel survey agents mapped each repository to the canonical components in components.json, scored each group 1.0-5.0 against the level definitions, and re-ran the factory core's test suite (about 1,830 tests: 1,800 passed, 25 failed, 7 skipped; failures from unbuilt native binaries and fire-drill tests). A level counts only when it is demonstrated by running evidence, not by documentation.",
-  "overall_level": 2.9,
-  "overall_label": "Late Level 2 / early Level 3: Level 3 mechanisms exist and pass their tests; Level 3 operation is partial; Level 4 is not demonstrated.",
-  "horizon_target": 5,
-  "per_group": [
-    {"group": "G-INT", "level": 2.6, "target": 4,
-     "evidence": ["Specification gate with ambiguity scoring and acceptance-criteria checks", "Contract-first planning procedures codified as agent skills"],
-     "gaps": ["Specs and intents are written by humans", "No automated intake from issue trackers or briefs", "No intent-drift detection in operation"]},
-    {"group": "G-PLN", "level": 2.9, "target": 4,
-     "evidence": ["Task DAG planner with budgets for tokens, time and calls", "Standalone multi-provider model router", "Swarm race coordinator verified as a mechanism"],
-     "gaps": ["Router is not wired into the main factory loop", "Swarm coordinator not exercised on real workloads", "No cost/quality feedback into routing"]},
-    {"group": "G-GEN", "level": 3.0, "target": 4,
-     "evidence": ["Several agent runtimes in daily use", "About 160 packaged skills (planning, testing, release, review)", "Deterministic generators for diagrams, scaffolds and schemas"],
-     "gaps": ["Factory core repairs by whole-file patches only", "Default verification runs against a mock model", "Skills are loaded by convention, not selected by evidence of outcome"]},
-    {"group": "G-VER", "level": 3.1, "target": 4.5,
-     "evidence": ["Hash-locked oracle tests", "AST policy and secret scanning gates", "Single-command layered verify scripts in many repositories", "SBOM generation and dependency audit"],
-     "gaps": ["Independent fresh-context review is a habit, not a mandatory gate", "No evaluation harness with trusted ground truth for factory output", "Test suites depend on native binaries that are not always built"]},
-    {"group": "G-SAF", "level": 3.3, "target": 4.5,
-     "evidence": ["Offline-by-default container sandbox, KVM and copy-on-write sandboxes", "Cross-process kill switch with tests", "Sealed self-modification gates", "About fifteen pre-tool-use hooks enforcing secret, write, injection and isolation policy"],
-     "gaps": ["Safety never proven under long unattended load", "Policy is spread across hooks and per-repo config rather than one engine"]},
-    {"group": "G-REL", "level": 2.4, "target": 4,
-     "evidence": ["Worktree merger and release packager in the factory core", "Self-hosted VM runners and local CI scripts", "Infrastructure-as-code for target environments"],
-     "gaps": ["Every merge passes an interactive human approval", "Hosted CI largely disabled in favour of local scripts", "No canary, monitoring-driven rollback or deployment of factory output"]},
-    {"group": "G-KNW", "level": 3.0, "target": 4,
-     "evidence": ["Upper/mid/domain ontology tiers with a logic language and linter", "Code-graph indexes and a knowledge-graph pipeline", "Durable session memory and hand-off records"],
-     "gaps": ["Agents rarely query the ontology when deciding", "Knowledge graph and code index are separate stores", "No closed loop from run outcomes back into the graph"]},
-    {"group": "G-GOV", "level": 2.8, "target": 4,
-     "evidence": ["About 50 numbered standards and 49 tenets", "Machine-readable capability registry with documentation generated from it", "Run ledgers and telemetry"],
-     "gaps": ["Capability verification checks the manifest but does not execute proofs", "Claim drift between documents and test results", "Self-evolution has no measured improvement"]},
-    {"group": "G-SUB", "level": 3.0, "target": 4,
-     "evidence": ["High-core remote build node used to offload builds and tests", "Disposable VM runners", "Hosted and local model inference"],
-     "gaps": ["Remote node reachability is intermittent", "No scheduler or queue: work is pushed by hand", "No multi-node failover"]}
+  "method": {
+    "raters": [
+      {
+        "id": "R1",
+        "method": "survey-notes",
+        "model_family": "sonnet"
+      },
+      {
+        "id": "R2",
+        "method": "code-inspection",
+        "model_family": "opus"
+      },
+      {
+        "id": "R3",
+        "method": "run-records",
+        "model_family": "sonnet"
+      }
+    ],
+    "rubric": "model/RUBRIC.md",
+    "consolidation": "median of blind raters; generated by scripts/consolidate_assessment.py",
+    "agreement": {
+      "stages": {
+        "all_agree_share": 0.286,
+        "max_spread": 1,
+        "krippendorff_alpha_interval": 0.091
+      },
+      "groups": {
+        "mean_abs_pairwise_diff": 0.437,
+        "max_spread": 1.0,
+        "krippendorff_alpha_interval": 0.249
+      }
+    },
+    "human_adjudication": "pending: no disagreement has been resolved by a person; see adjudication"
+  },
+  "operational_autonomy": {
+    "level": 2,
+    "limiting_stages": [
+      "intent-spec",
+      "generation",
+      "release-deploy"
+    ],
+    "rule": "minimum over mandatory stages"
+  },
+  "stages": [
+    {
+      "stage": "intent-spec",
+      "label": "intent and specification",
+      "mandatory": true,
+      "level": 2,
+      "raters": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 2
+      },
+      "all_agree": false,
+      "spread": 1,
+      "confidence": "high",
+      "evidence": [
+        "Specification gate scoring ambiguity and demanding acceptance criteria is built and tested; spec-phase workflow with ambiguity scoring used in routine supervised work",
+        "Intent is human-written as briefs and phase context documents across dozens of repositories; agents then execute bounded work from it",
+        "Specs, briefs and plans are human-written and agent-assisted across ~dozens of milestones; planning docs and intent files exist with dated records",
+        "Intake from issue trackers/briefs is manual or prototype; humans author intent",
+        "A specification gate with ambiguity scoring, an intent anchor and an intent refiner exist in the factory platform with passing unit suites, but no record shows them on the normal path for real work"
+      ]
+    },
+    {
+      "stage": "planning",
+      "label": "planning",
+      "mandatory": true,
+      "level": 3,
+      "raters": {
+        "R1": 3,
+        "R2": 3,
+        "R3": 2
+      },
+      "all_agree": false,
+      "spread": 1,
+      "confidence": "high",
+      "evidence": [
+        "Planner builds task DAG with test binding (built, tested); planner and plan-checker agents used routinely, human approves plans",
+        "Planner agents produce dependency-ordered phase plans (hundreds of plan records across about thirty repositories) checked by a plan-checker agent before a human accepts them",
+        "Agent-drafted phase plans, task DAG and tracker plan files, each accepted by a human before execution (dated plan/checkpoint records)",
+        "Budget governor at token/time/call level built and tested",
+        "Platform planner builds a disjoint task DAG with wave validation and budget limits; exercised only in unit tests"
+      ]
+    },
+    {
+      "stage": "generation",
+      "label": "generation",
+      "mandatory": true,
+      "level": 2,
+      "raters": {
+        "R1": 2,
+        "R2": 3,
+        "R3": 2
+      },
+      "all_agree": false,
+      "spread": 1,
+      "confidence": "high",
+      "evidence": [
+        "Agent runtime and test-driven repair loop with whole-file patches exercised on real work in isolated workspace/branches",
+        "Orchestrator dispatches parallel executor and hardener agents in waves under supervised sessions, with per-task progress events and completion summaries",
+        "Roughly a quarter to a half of commits in agent-heavy repos carry an agent co-author trailer; agents edit in isolated worktrees on bounded tasks",
+        "Swarm orchestrator and candidate racing only mechanism-verified; model router not shown driving the main loop",
+        "Platform repair loop ran a real self-build twice through a CLI agent provider: one halted by anti-spinning, one produced a passing patch on a factory branch"
+      ]
+    },
+    {
+      "stage": "verification",
+      "label": "verification",
+      "mandatory": true,
+      "level": 3,
+      "raters": {
+        "R1": 3,
+        "R2": 3,
+        "R3": 3
+      },
+      "all_agree": true,
+      "spread": 0,
+      "confidence": "high",
+      "evidence": [
+        "Layered local verification gates, test-lock manifest, AST/secret scan, SBOM, static taint analysis built and used routinely; pre-tool hooks hard-block unsafe actions",
+        "Verifier agents grade each phase against must-haves; several phases returned human-needed rather than passed",
+        "Machine gates (large unit suite, lint/type ratchet, import contracts, coverage floor, security scans) run on every change locally and in hosted CI in several repos; hosted CI runs show ~94% pass of conclusive runs",
+        "Independent review agents and trusted-ground-truth eval not enforced as a gate",
+        "Fresh-context code review agents report findings by severity; most reviews found issues, many with critical findings, which shows the gates discriminate"
+      ]
+    },
+    {
+      "stage": "merge",
+      "label": "merge",
+      "mandatory": true,
+      "level": 3,
+      "raters": {
+        "R1": 3,
+        "R2": 3,
+        "R3": 2
+      },
+      "all_agree": false,
+      "spread": 1,
+      "confidence": "high",
+      "evidence": [
+        "Worktree merger integrates candidate branches; trunk merge requires interactive human approval after gates pass",
+        "Agent changes reach mainline only after machine verification and an interactive human approval in the session or a human-merged pull request",
+        "Essentially all commits authored under the human identity; merges are local branch merges by the human; pull requests where present have no review decision recorded; no policy or risk-score merge",
+        "Platform approval command merged a factory branch after the self-modification guard refused an over-broad diff",
+        "Only two commits are attributed to an autonomous committer identity, both inside experiment runs"
+      ]
+    },
+    {
+      "stage": "release-deploy",
+      "label": "release and deployment",
+      "mandatory": true,
+      "level": 2,
+      "raters": {
+        "R1": 2,
+        "R2": 3,
+        "R3": 2
+      },
+      "all_agree": false,
+      "spread": 1,
+      "confidence": "medium",
+      "evidence": [
+        "Release packager and image/artifact builders exist and are used with a human running release",
+        "Release skills and packaging scripts run gates, version, tag and build artifacts on human request; many tagged releases across active repositories",
+        "Dozens of version tags and changelogs exist, cut by the human; no hosted workflow in the main factory repo and no release or deployment run records",
+        "Hosted CI disabled in favour of local CI; no canary, monitoring or automatic rollback of shipped software",
+        "Platform release packager and cluster operator exist with unit suites only; no canary or automatic rollback is operated"
+      ]
+    },
+    {
+      "stage": "learning-evolution",
+      "label": "learning and evolution",
+      "mandatory": false,
+      "level": 2,
+      "raters": {
+        "R1": 2,
+        "R2": 2,
+        "R3": 2
+      },
+      "all_agree": true,
+      "spread": 0,
+      "confidence": "medium",
+      "evidence": [
+        "Humans edit prompts, skills and standards; learning-extraction skill used by humans",
+        "Humans edit skills, standards and agent instructions directly; one skill update folded review-derived bug classes back into the library",
+        "Run journals from failed experiments were curated by a human into fixes that the next run exercised (human edits driven by telemetry)",
+        "Self-evolution engine behind sealed guards built but unattended effectiveness unproven",
+        "Telemetry miner, policy adapter, standards and ontology evolvers and gate lock exist with passing tests, but no run-telemetry log or adaptive policy file exists in operation"
+      ]
+    }
   ],
+  "maturity_profile": [
+    {
+      "group": "G-INT",
+      "score": 2.5,
+      "raters": {
+        "R1": 2.5,
+        "R2": 2.7,
+        "R3": 2.4
+      },
+      "min": 2.4,
+      "max": 2.7,
+      "spread": 0.3,
+      "mean_abs_pairwise_diff": 0.2,
+      "confidence": "high",
+      "evidence": [
+        "Intent intake prototypes plus built specification gate; contract registry partial.",
+        "Human-written intent drives delegated agent work across many repositories",
+        "Intake via briefs, intent files and plans used repeatedly",
+        "Specification gate, intent anchor and refiner with tests",
+        "Specification gate, anchor sealing and contract registry built with tests"
+      ],
+      "gaps": [
+        "Specs and intents are written by humans",
+        "automated intake from trackers",
+        "ambiguity gate wired into the normal path with rejection records",
+        "ambiguity gate in a real run record",
+        "No automated intake from issue trackers or briefs"
+      ]
+    },
+    {
+      "group": "G-PLN",
+      "score": 2.6,
+      "raters": {
+        "R1": 2.6,
+        "R2": 3.5,
+        "R3": 2.5
+      },
+      "min": 2.5,
+      "max": 3.5,
+      "spread": 1.0,
+      "mean_abs_pairwise_diff": 0.667,
+      "confidence": "high",
+      "evidence": [
+        "Planner and budget governor built; routing and swarm weak.",
+        "Planner and plan-checker agents with wave orchestration in routine use",
+        "Agent-drafted plans accepted by human, repeated",
+        "Budget governor halted real runs on iteration and call limits",
+        "Budget governor and halt exercised in real runs"
+      ],
+      "gaps": [
+        "Router is not wired into the main factory loop",
+        "evidence-routed model selection in main loop",
+        "routing decisions driven by recorded outcomes",
+        "orchestrator under unattended runs",
+        "Swarm coordinator not exercised on real workloads"
+      ]
+    },
+    {
+      "group": "G-GEN",
+      "score": 3.3,
+      "raters": {
+        "R1": 2.5,
+        "R2": 3.5,
+        "R3": 3.3
+      },
+      "min": 2.5,
+      "max": 3.5,
+      "spread": 1.0,
+      "mean_abs_pairwise_diff": 0.667,
+      "confidence": "high",
+      "evidence": [
+        "Agent runtime, provider adapters with mock, deterministic generators used on real work; thin tool-using agent.",
+        "Parallel executor agents under an orchestrator, skill library loaded on demand, deterministic generators",
+        "Agent runtime, skills, deterministic generators and provider adapter used constantly",
+        "Provider adapter with CLI agent provider and deterministic mock",
+        "Parallel agent dispatch on multi-step work recorded in tracker logs"
+      ],
+      "gaps": [
+        "Factory core repairs by whole-file patches only",
+        "agent swarm exercised under orchestrator",
+        "generator or model selection by measured outcome in operation",
+        "routing by evidence",
+        "Default verification runs against a mock model"
+      ]
+    },
+    {
+      "group": "G-VER",
+      "score": 3.4,
+      "raters": {
+        "R1": 3.2,
+        "R2": 3.7,
+        "R3": 3.4
+      },
+      "min": 3.2,
+      "max": 3.7,
+      "spread": 0.5,
+      "mean_abs_pairwise_diff": 0.333,
+      "confidence": "high",
+      "evidence": [
+        "Machine gates, test lock, test synthesis and static analysis operated; review and eval weaker.",
+        "Verifier and fresh-context review agents reject or flag defective work",
+        "Layered gates and static/security analysis run per change, repeated",
+        "Red baseline and test lock enforced in a real self-build run",
+        "Independent review agents found real defects"
+      ],
+      "gaps": [
+        "Independent fresh-context review is a habit, not a mandatory gate",
+        "mandatory independent review gate",
+        "independent review mandatory on every change",
+        "mandatory independent review enforced",
+        "No evaluation harness with trusted ground truth for factory output"
+      ]
+    },
+    {
+      "group": "G-SAF",
+      "score": 2.9,
+      "raters": {
+        "R1": 3.5,
+        "R2": 2.9,
+        "R3": 2.5
+      },
+      "min": 2.5,
+      "max": 3.5,
+      "spread": 1.0,
+      "mean_abs_pairwise_diff": 0.667,
+      "confidence": "high",
+      "evidence": [
+        "Sandbox, kill switch, sealed self-modification guard and policy engine built and tested; not proven under unattended load.",
+        "Permission and policy hooks run on every agent tool call",
+        "Worktree/subprocess isolation and budget halts exercised in real runs",
+        "Self-modification guard refused a merge in a real run",
+        "Permission hooks and approval policies used daily"
+      ],
+      "gaps": [
+        "Safety never proven under long unattended load",
+        "operation under real unattended load",
+        "sandboxed execution on the normal path (real runs used host execution)",
+        "sealed gates exercised against a self-modifying run",
+        "Policy is spread across hooks and per-repo config rather than one engine"
+      ]
+    },
+    {
+      "group": "G-REL",
+      "score": 2.5,
+      "raters": {
+        "R1": 2.5,
+        "R2": 2.8,
+        "R3": 2.3
+      },
+      "min": 2.3,
+      "max": 2.8,
+      "spread": 0.5,
+      "mean_abs_pairwise_diff": 0.333,
+      "confidence": "high",
+      "evidence": [
+        "Merger, packager and doc sync built; CI local only; deployment and rollback absent.",
+        "Worktree-based parallel integration and scripted release packaging in routine use",
+        "Hosted CI runs recorded in several repos; tags and changelogs repeated",
+        "Local CI and documentation verification gates run before pushing",
+        "Worktree merger and packager built, not run unattended; no deployment operations record"
+      ],
+      "gaps": [
+        "Every merge passes an interactive human approval",
+        "hosted CI replay",
+        "CI replaying gates on every change",
+        "policy-based merge",
+        "Hosted CI largely disabled in favour of local scripts"
+      ]
+    },
+    {
+      "group": "G-KNW",
+      "score": 3.2,
+      "raters": {
+        "R1": 3.1,
+        "R2": 3.4,
+        "R3": 3.2
+      },
+      "min": 3.1,
+      "max": 3.4,
+      "spread": 0.3,
+      "mean_abs_pairwise_diff": 0.2,
+      "confidence": "high",
+      "evidence": [
+        "Ontology, knowledge graph, code index and session memory operated; agent consumption of graph partly unproven.",
+        "Code graph index consulted before file reads via instructions and hooks in indexed repositories",
+        "Session memory, journals and handoff records written and read every session",
+        "Durable session memory, checkpoints and handoff records",
+        "Code graph index and knowledge graph consulted in agent work"
+      ],
+      "gaps": [
+        "Agents rarely query the ontology when deciding",
+        "retrieval wired as gating step for all agents",
+        "knowledge graph indexing contracts and capabilities consulted automatically by the pipeline",
+        "knowledge feeding automatic decisions",
+        "Knowledge graph and code index are separate stores"
+      ]
+    },
+    {
+      "group": "G-GOV",
+      "score": 2.8,
+      "raters": {
+        "R1": 3.0,
+        "R2": 2.8,
+        "R3": 2.4
+      },
+      "min": 2.4,
+      "max": 3.0,
+      "spread": 0.6,
+      "mean_abs_pairwise_diff": 0.4,
+      "confidence": "medium",
+      "evidence": [
+        "Standards, capability registry and telemetry operated; claim drift and unproven evolution limit progress.",
+        "Numbered standards enforced by a compliance script",
+        "Numbered standards enforced by gates, repeated",
+        "Capability registry verified by proof commands",
+        "Journals and tracker events as run records, not a queryable ledger with costs and outcomes"
+      ],
+      "gaps": [
+        "Capability verification checks the manifest but does not execute proofs",
+        "proposals from telemetry accepted by exception",
+        "run telemetry recorded in operation and used for human curation",
+        "telemetry ledger with rates",
+        "Claim drift between documents and test results"
+      ]
+    },
+    {
+      "group": "G-SUB",
+      "score": 3.2,
+      "raters": {
+        "R1": 2.7,
+        "R2": 3.4,
+        "R3": 3.2
+      },
+      "min": 2.7,
+      "max": 3.4,
+      "spread": 0.7,
+      "mean_abs_pairwise_diff": 0.467,
+      "confidence": "high",
+      "evidence": [
+        "Workstation, remote build node, VM runners, model hosts present; local-centric and build offload not first class.",
+        "Builds and tests routinely offloaded to a remote high-core build node",
+        "Workstation, hosted and local model hosts used continuously",
+        "Hosted model APIs used daily; local inference servers exercised",
+        "Remote build node and VM runners used in some runs"
+      ],
+      "gaps": [
+        "Remote node reachability is intermittent",
+        "first-class remote build offload in pipeline",
+        "VM runners operated for CI and untrusted execution",
+        "unattended runner fleet with records",
+        "No scheduler or queue: work is pushed by hand"
+      ]
+    }
+  ],
+  "maturity_mean": {
+    "value": 2.93,
+    "note": "a maturity statistic, not an autonomy level"
+  },
+  "targets": {
+    "horizon_target": 5,
+    "per_group": {
+      "G-INT": 4,
+      "G-PLN": 4,
+      "G-GEN": 4,
+      "G-VER": 4.5,
+      "G-SAF": 4.5,
+      "G-REL": 4,
+      "G-KNW": 4,
+      "G-GOV": 4,
+      "G-SUB": 4
+    }
+  },
   "cross_cutting": [
     "Components are strong in isolation but spread across many repositories; integration into one factory loop is the main deficit.",
     "Breadth outruns depth: many mechanisms are verified in tests but have no history of unattended production runs.",
-    "The one hard human gate (merge approval) caps the estate at Level 3 regardless of other scores."
+    "The one hard human gate (merge approval) caps the estate at Level 3 regardless of other scores.",
+    "The operational level is capped by the weakest mandatory stages (intent and specification, generation, release and deployment); a high maturity mean does not lift it."
   ],
   "blockers_to_next_level": [
-    "Policy-based auto-merge with risk scoring in place of interactive approval",
-    "Unattended run history with measured success, escape and intervention rates",
-    "Automated intent intake and specification synthesis with human sign-off only on exceptions",
-    "Capability proofs executed in CI so claims cannot drift from reality",
-    "Mandatory independent review and a ground-truth evaluation harness as gates",
-    "Escalation workflow: a queue that routes failures to humans as exceptions, with service levels",
-    "Deployment, canary and automated rollback for factory output",
-    "Model routing and budgets wired into the main loop with cost/quality feedback"
+    "Intent and specification: automated intake from trackers and briefs, specification synthesis, human sign-off only on exceptions",
+    "Generation: model routing and budgets wired into the main loop with cost and quality feedback; swarm racing exercised on real workloads; default runs against a real model rather than a mock",
+    "Release and deployment: deployment, canary and automated rollback for factory output; hosted CI replay alongside local scripts",
+    "Merge: policy-based auto-merge with risk scoring in place of interactive approval",
+    "Verification: mandatory independent review and a ground-truth evaluation harness as gates",
+    "All stages: unattended run history with measured success, escape and intervention rates, and an escalation queue with service levels",
+    "Capability proofs executed in CI so claims cannot drift from reality"
+  ],
+  "adjudication": [
+    {
+      "item": "intent-spec",
+      "kind": "stage",
+      "reason": "raters disagree",
+      "values": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 2
+      },
+      "status": "pending"
+    },
+    {
+      "item": "planning",
+      "kind": "stage",
+      "reason": "raters disagree",
+      "values": {
+        "R1": 3,
+        "R2": 3,
+        "R3": 2
+      },
+      "status": "pending"
+    },
+    {
+      "item": "generation",
+      "kind": "stage",
+      "reason": "raters disagree",
+      "values": {
+        "R1": 2,
+        "R2": 3,
+        "R3": 2
+      },
+      "status": "pending"
+    },
+    {
+      "item": "merge",
+      "kind": "stage",
+      "reason": "raters disagree",
+      "values": {
+        "R1": 3,
+        "R2": 3,
+        "R3": 2
+      },
+      "status": "pending"
+    },
+    {
+      "item": "release-deploy",
+      "kind": "stage",
+      "reason": "raters disagree",
+      "values": {
+        "R1": 2,
+        "R2": 3,
+        "R3": 2
+      },
+      "status": "pending"
+    }
   ]
 }

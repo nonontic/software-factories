@@ -1,0 +1,120 @@
+{
+  "spec_id": "SPEC-01JEX6A1B2",
+  "schema_version": "0.1.0",
+  "version": "1.2.0",
+  "intent_id": "INT-01JEX5Q8Z3K4",
+  "domain": "text-utils.fixes",
+  "title": "FizzBuzz for a single integer",
+  "description": "Return the FizzBuzz word for n >= 1.",
+  "author": {
+    "kind": "component",
+    "id": "specgate-1",
+    "component": "C-SPECGATE"
+  },
+  "criteria": [
+    {
+      "id": "AC-001",
+      "statement": "1 maps to '1'",
+      "kind": "example",
+      "function": "fizzbuzz",
+      "inputs": [
+        1
+      ],
+      "expected": "1",
+      "priority": "must"
+    },
+    {
+      "id": "AC-002",
+      "statement": "multiples of 3 only map to 'Fizz'",
+      "kind": "example",
+      "function": "fizzbuzz",
+      "inputs": [
+        3
+      ],
+      "expected": "Fizz",
+      "priority": "must"
+    },
+    {
+      "id": "AC-003",
+      "statement": "multiples of 5 only map to 'Buzz'",
+      "kind": "example",
+      "function": "fizzbuzz",
+      "inputs": [
+        5
+      ],
+      "expected": "Buzz",
+      "priority": "must"
+    },
+    {
+      "id": "AC-004",
+      "statement": "multiples of 15 map to 'FizzBuzz'",
+      "kind": "example",
+      "function": "fizzbuzz",
+      "inputs": [
+        15
+      ],
+      "expected": "FizzBuzz",
+      "priority": "must"
+    },
+    {
+      "id": "AC-005",
+      "statement": "the result for n is unchanged when n is shifted by 15",
+      "kind": "metamorphic",
+      "property": "forall n in 1..10^6: kind(fizzbuzz(n)) == kind(fizzbuzz(n + 15))",
+      "priority": "should"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "text-utils-api",
+      "version": "2.0.1",
+      "digest": "sha256:c08a6cdcaec1cc3d76419c8c3cd3e2306dc777f0b7d3005d5bcbb326c91f77d0"
+    }
+  ],
+  "clarity": {
+    "ambiguity": 0.0,
+    "max_ambiguity": 0.25,
+    "accepted": true,
+    "issues": []
+  },
+  "validity": {
+    "valid": false,
+    "checks": [
+      {
+        "check": "consistency",
+        "result": "fail",
+        "method": "no two criteria give different outputs for the same input"
+      },
+      {
+        "check": "completeness",
+        "result": "pass",
+        "method": "every function in the contract has at least one criterion; boundary classes 1, 3, 5, 15 covered"
+      },
+      {
+        "check": "conflict",
+        "result": "pass",
+        "method": "contract registry: no consumer relies on behaviour this spec changes"
+      },
+      {
+        "check": "grounding",
+        "result": "not-run",
+        "issues": [
+          "no operational telemetry for this function; recorded as residual doubt"
+        ]
+      }
+    ]
+  },
+  "status": "accepted",
+  "approvals": [
+    {
+      "by": {
+        "kind": "human",
+        "id": "principal-0193",
+        "role": "approver"
+      },
+      "at": "2026-12-01T10:02:11Z",
+      "mode": "human-signoff"
+    }
+  ],
+  "digest": "sha256:655f40357d3c5b6567c1ea1b42f8e882a9a9bf014c3e20def72b5be13e21eef1"
+}

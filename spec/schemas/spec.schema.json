@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/spec.schema.json",
+  "title": "Specification",
+  "description": "A versioned specification with acceptance criteria and two separate gate results: clarity (ambiguity) and validity (consistency, completeness, conflict, grounding). Clarity is not validity (GUIDANCE 2.6).",
+  "type": "object",
+  "properties": {
+    "spec_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "version": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/semver"
+    },
+    "intent_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "supersedes": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+    },
+    "domain": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/domainId"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string"
+    },
+    "author": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/criterionId"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/oracleFamily"
+          },
+          "function": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+          },
+          "inputs": {
+            "type": "array"
+          },
+          "expected": {},
+          "property": {
+            "type": "string",
+            "description": "For property, metamorphic and formal kinds: the property or relation, in the oracle language."
+          },
+          "risk_tags": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "auth",
+                "authz",
+                "crypto",
+                "secrets",
+                "payments",
+                "data-deletion",
+                "migration",
+                "pii",
+                "concurrency",
+                "performance",
+                "public-api"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "priority": {
+            "enum": [
+              "must",
+              "should",
+              "may"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "statement",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "example"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "function",
+                "inputs",
+                "expected"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "property",
+                    "metamorphic",
+                    "formal"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "property"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "clarity": {
+      "type": "object",
+      "properties": {
+        "ambiguity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_ambiguity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ambiguity",
+        "max_ambiguity",
+        "accepted",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check": {
+                "enum": [
+                  "consistency",
+                  "completeness",
+                  "conflict",
+                  "grounding"
+                ]
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "not-run"
+                ]
+              },
+              "method": {
+                "type": "string"
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "check",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4
+        }
+      },
+      "required": [
+        "valid",
+        "checks"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "assessed",
+        "rejected",
+        "accepted",
+        "approved",
+        "superseded"
+      ]
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+          },
+          "at": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+          },
+          "mode": {
+            "enum": [
+              "human-signoff",
+              "policy",
+              "exception-signoff"
+            ]
+          }
+        },
+        "required": [
+          "by",
+          "at",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ticket": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "digest": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+    }
+  },
+  "required": [
+    "spec_id",
+    "schema_version",
+    "version",
+    "intent_id",
+    "domain",
+    "title",
+    "criteria",
+    "status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "accepted",
+              "approved"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "clarity",
+          "validity"
+        ],
+        "properties": {
+          "clarity": {
+            "properties": {
+              "accepted": {
+                "const": true
+              }
+            }
+          },
+          "validity": {
+            "properties": {
+              "valid": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "approvals"
+        ],
+        "properties": {
+          "approvals": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -11,7 +11,8 @@ from dataclasses import dataclass
 
 from . import sandbox
 from .testlock import TestLock
-from .testsynth import SOLUTION_FILE, TEST_FILE
+from .spec import Spec
+from .testsynth import SOLUTION_FILE, TEST_FILE, provenance_of, test_names_of
 
 BANNED_IMPORTS = {"subprocess", "socket", "ssl", "http", "urllib", "requests", "ftplib",
                   "smtplib", "telnetlib", "asyncio", "ctypes", "multiprocessing"}
@@ -69,6 +70,19 @@ def lock_gate(lock: TestLock, files: dict[str, str]) -> GateResult:
     return GateResult("testlock", not bad, "; ".join(bad))
 
 
+def provenance_gate(spec: Spec, test_source: str) -> GateResult:
+    """Every acceptance criterion needs a test and every test a criterion."""
+    prov = provenance_of(test_source)
+    names = test_names_of(test_source)
+    expected = {spec.criterion_id(i) for i in range(len(spec.criteria))}
+    problems = [f"test {n!r} has no acceptance criterion" for n in names
+                if n not in prov or prov[n] not in expected]
+    covered = {prov[n] for n in names if n in prov}
+    problems += [f"criterion {cid} has no test" for cid in sorted(expected - covered)]
+    problems += [f"provenance entry {n!r} has no test" for n in sorted(set(prov) - set(names))]
+    return GateResult("provenance", not problems, "; ".join(problems))
+
+
 def unit_gate(files: dict[str, str], timeout: float = 10.0) -> GateResult:
     r = sandbox.run_tests(files, timeout=timeout)
     if r.timed_out:
@@ -77,15 +91,18 @@ def unit_gate(files: dict[str, str], timeout: float = 10.0) -> GateResult:
     return GateResult("unit", r.ok, "" if r.ok else tail.strip())
 
 
-def run_gates(files: dict[str, str], lock: TestLock, timeout: float = 10.0) -> list[GateResult]:
+def run_gates(files: dict[str, str], lock: TestLock, timeout: float = 10.0,
+              spec: Spec | None = None) -> list[GateResult]:
     """Run gates in order, stopping at the first failure."""
     source = files.get(SOLUTION_FILE, "")
     steps = [
         lambda: policy_gate(source),
         lambda: secret_gate(source),
         lambda: lock_gate(lock, files),
-        lambda: unit_gate(files, timeout),
     ]
+    if spec is not None:
+        steps.append(lambda: provenance_gate(spec, files.get(TEST_FILE, "")))
+    steps.append(lambda: unit_gate(files, timeout))
     results: list[GateResult] = []
     for step in steps:
         r = step()
@@ -95,5 +112,5 @@ def run_gates(files: dict[str, str], lock: TestLock, timeout: float = 10.0) -> l
     return results
 
 
-__all__ = ["GateResult", "run_gates", "policy_gate", "secret_gate", "lock_gate", "unit_gate",
+__all__ = ["GateResult", "run_gates", "policy_gate", "secret_gate", "lock_gate", "unit_gate", "provenance_gate",
            "SOLUTION_FILE", "TEST_FILE"]

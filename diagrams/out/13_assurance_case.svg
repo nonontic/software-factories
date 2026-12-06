@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1417 825" width="1417" height="825">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 884.03 32.8 L 929.03 32.8 L 929.03 28 L 966.83 28" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 974.03 28 L 965.03 31.6 L 965.03 24.4 Z" fill="#000000" />
+  <path d="M 884.03 52 L 929.03 52 L 929.03 70 L 966.83 70" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 974.03 70 L 965.03 73.6 L 965.03 66.4 Z" fill="#000000" />
+  <path d="M 884.03 71.2 L 929.03 71.2 L 929.03 112 L 966.83 112" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 974.03 112 L 965.03 115.6 L 965.03 108.4 Z" fill="#000000" />
+  <path d="M 704.03 84 L 704.03 122.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 704.03 130 L 700.43 121 L 707.63 121 Z" fill="#000000" />
+  <path d="M 704.03 184 L 704.03 217 L 264.03 217 L 264.03 242.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 264.03 250 L 260.43 241 L 267.63 241 Z" fill="#000000" />
+  <path d="M 704.03 184 L 704.03 217 L 440.03 217 L 440.03 242.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 440.03 250 L 436.43 241 L 443.63 241 Z" fill="#000000" />
+  <path d="M 704.03 184 L 704.03 217 L 616.03 217 L 616.03 242.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 616.03 250 L 612.43 241 L 619.63 241 Z" fill="#000000" />
+  <path d="M 704.03 184 L 704.03 217 L 792.03 217 L 792.03 242.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 792.03 250 L 788.43 241 L 795.63 241 Z" fill="#000000" />
+  <path d="M 704.03 184 L 704.03 217 L 968.03 217 L 968.03 242.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 968.03 250 L 964.43 241 L 971.63 241 Z" fill="#000000" />
+  <path d="M 704.03 184 L 704.03 217 L 1144.03 217 L 1144.03 242.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 1144.03 250 L 1140.43 241 L 1147.63 241 Z" fill="#000000" />
+  <path d="M 264.03 328 L 264.03 370.8" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,5" />
+  <path d="M 264.03 378 L 260.43 369 L 267.63 369 Z" fill="#000000" />
+  <path d="M 1144.03 328 L 1144.03 360.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 1144.03 368 L 1140.43 359 L 1147.63 359 Z" fill="#000000" />
+  <path d="M 792.03 328 L 792.03 402.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 792.03 410 L 788.43 401 L 795.63 401 Z" fill="#000000" />
+  <path d="M 792.03 464 L 792.03 492 L 412.03 492 L 412.03 512.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 412.03 520 L 408.43 511 L 415.63 511 Z" fill="#000000" />
+  <path d="M 792.03 464 L 792.03 492 L 602.03 492 L 602.03 512.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 602.03 520 L 598.43 511 L 605.63 511 Z" fill="#000000" />
+  <path d="M 792.03 464 L 792.03 512.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 792.03 520 L 788.43 511 L 795.63 511 Z" fill="#000000" />
+  <path d="M 792.03 464 L 792.03 492 L 982.03 492 L 982.03 512.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 982.03 520 L 978.43 511 L 985.63 511 Z" fill="#000000" />
+  <path d="M 792.03 464 L 792.03 492 L 1172.03 492 L 1172.03 512.8" fill="none" stroke="#000000" stroke-width="1.2" />
+  <path d="M 1172.03 520 L 1168.43 511 L 1175.63 511 Z" fill="#000000" />
+  <g id="shape_1">
+    <rect x="524.03" y="20" width="360" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="704.03" y="49.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">G0</text>
+    <text x="704.03" y="62.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Factory operates at Level N for domain D</text>
+  </g>
+  <g id="shape_2">
+    <rect x="974.03" y="12" width="210" height="32" rx="16" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1029.21" y="31.78" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" textLength="14.06" lengthAdjust="spacingAndGlyphs">C1</text>
+    <text x="1043.27" y="31.78" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" textLength="85.59" lengthAdjust="spacingAndGlyphs">  Charter (sealed)</text>
+  </g>
+  <g id="shape_3">
+    <rect x="974.03" y="54" width="210" height="32" rx="16" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1013.91" y="73.78" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" textLength="14.06" lengthAdjust="spacingAndGlyphs">C2</text>
+    <text x="1027.97" y="73.78" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" textLength="116.18" lengthAdjust="spacingAndGlyphs">  Policy and prohibitions</text>
+  </g>
+  <g id="shape_4">
+    <rect x="974.03" y="96" width="210" height="32" rx="16" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1015.44" y="115.78" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" textLength="14.06" lengthAdjust="spacingAndGlyphs">C3</text>
+    <text x="1029.5" y="115.78" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" textLength="113.12" lengthAdjust="spacingAndGlyphs">  Rubric and thresholds</text>
+  </g>
+  <g id="polygon_5">
+    <path d="M 552.03 130 L 874.03 130 L 856.03 184 L 534.03 184 Z" fill="#F4F4F4" stroke="#000000" stroke-width="1" stroke-linejoin="round" />
+    <text x="612" y="153.91" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" textLength="13.45" lengthAdjust="spacingAndGlyphs">S0</text>
+    <text x="625.46" y="153.91" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" textLength="170.6" lengthAdjust="spacingAndGlyphs">  argue over each mandatory stage</text>
+    <text x="704.03" y="167.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">(weakest-gate rule)</text>
+  </g>
+  <g id="shape_6">
+    <rect x="184.03" y="250" width="160" height="78" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="264.03" y="279.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">G1  Intent and spec</text>
+    <text x="264.03" y="292.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">specifications meet</text>
+    <text x="264.03" y="305.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">the level&#x27;s rule</text>
+  </g>
+  <g id="shape_7">
+    <rect x="360.03" y="250" width="160" height="78" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="440.03" y="286.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">G2  Planning</text>
+    <text x="440.03" y="299.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">plans meet the level&#x27;s rule</text>
+  </g>
+  <g id="shape_8">
+    <rect x="536.03" y="250" width="160" height="78" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="616.03" y="279.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">G3  Generation</text>
+    <text x="616.03" y="292.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">generation stays</text>
+    <text x="616.03" y="305.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">inside the envelope</text>
+  </g>
+  <g id="shape_9">
+    <rect x="712.03" y="250" width="160" height="78" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="792.03" y="279.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">G4  Verification</text>
+    <text x="792.03" y="292.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">gates discriminate</text>
+    <text x="792.03" y="305.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">good from bad</text>
+  </g>
+  <g id="shape_10">
+    <rect x="888.03" y="250" width="160" height="78" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="968.03" y="279.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">G5  Merge</text>
+    <text x="968.03" y="292.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">merge policy meets</text>
+    <text x="968.03" y="305.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">the level&#x27;s rule</text>
+  </g>
+  <g id="shape_11">
+    <rect x="1064.03" y="250" width="160" height="78" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1144.03" y="286.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">G6  Release</text>
+    <text x="1144.03" y="299.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">release meets the level&#x27;s rule</text>
+  </g>
+  <g id="shape_12">
+    <rect x="184.03" y="378" width="160" height="50" rx="22" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="224.29" y="400.18" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" textLength="14.06" lengthAdjust="spacingAndGlyphs">A1</text>
+    <text x="238.35" y="400.18" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" textLength="65.42" lengthAdjust="spacingAndGlyphs">  raters agree</text>
+    <text x="264.03" y="413.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">(pending adjudication)</text>
+  </g>
+  <g id="shape_13">
+    <path d="M 1144.03 368 L 1158.03 382 L 1144.03 396 L 1130.03 382 Z" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+  </g>
+  <g id="text_14">
+    <text x="1102.03" y="410.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-style="italic" text-anchor="start">undeveloped</text>
+  </g>
+  <g id="polygon_15">
+    <path d="M 640.03 410 L 962.03 410 L 944.03 464 L 622.03 464 Z" fill="#F4F4F4" stroke="#000000" stroke-width="1" stroke-linejoin="round" />
+    <text x="726" y="433.91" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" textLength="13.45" lengthAdjust="spacingAndGlyphs">S1</text>
+    <text x="739.45" y="433.91" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" textLength="118.61" lengthAdjust="spacingAndGlyphs">  argue integrity, validity,</text>
+    <text x="792.03" y="447.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">independence, false-pass bound</text>
+  </g>
+  <g id="shape_16">
+    <rect x="377.03" y="520" width="70" height="70" rx="35" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="412.03" y="558.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sn1</text>
+  </g>
+  <g id="text_17">
+    <text x="332.03" y="608.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start">Test-lock manifest</text>
+    <text x="332.03" y="622.41" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">hash of each locked</text>
+    <text x="332.03" y="636.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">test, set before</text>
+    <text x="332.03" y="649.91" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">generation</text>
+  </g>
+  <g id="shape_18">
+    <rect x="567.03" y="520" width="70" height="70" rx="35" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="602.03" y="558.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sn2</text>
+  </g>
+  <g id="text_19">
+    <text x="522.03" y="608.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start">Oracle provenance</text>
+    <text x="522.03" y="622.41" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">each test traced to a</text>
+    <text x="522.03" y="636.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">criterion</text>
+  </g>
+  <g id="shape_20">
+    <rect x="757.03" y="520" width="70" height="70" rx="35" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="792.03" y="558.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sn3</text>
+  </g>
+  <g id="text_21">
+    <text x="712.03" y="608.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start">Mutation score</text>
+    <text x="712.03" y="622.41" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">changed lines, non-</text>
+    <text x="712.03" y="636.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">equivalent mutants</text>
+  </g>
+  <g id="shape_22">
+    <rect x="947.03" y="520" width="70" height="70" rx="35" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="982.03" y="558.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sn4</text>
+  </g>
+  <g id="text_23">
+    <text x="902.03" y="608.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start">False-pass upper bound</text>
+    <text x="902.03" y="622.41" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">seeded defects, per</text>
+    <text x="902.03" y="636.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">category, with interval</text>
+  </g>
+  <g id="shape_24">
+    <rect x="1137.03" y="520" width="70" height="70" rx="35" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1172.03" y="558.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sn5</text>
+  </g>
+  <g id="text_25">
+    <text x="1092.03" y="608.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start">Independent review record</text>
+    <text x="1092.03" y="622.41" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">kind of independence,</text>
+    <text x="1092.03" y="636.16" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">joint miss rate</text>
+  </g>
+  <g id="text_26">
+    <text x="184.03" y="678.66" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="11" font-style="italic" textLength="360.75" lengthAdjust="spacingAndGlyphs">Each solution is a query over the factory ledger, re-evaluated every round.</text>
+  </g>
+  <g id="text_27">
+    <text x="184.03" y="736.63" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start">Legend</text>
+  </g>
+  <g id="shape_28">
+    <rect x="254.03" y="717" width="90" height="34" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="299.03" y="737.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Goal</text>
+  </g>
+  <g id="polygon_29">
+    <path d="M 382.03 717 L 474.03 717 L 456.03 751 L 364.03 751 Z" fill="#F4F4F4" stroke="#000000" stroke-width="1" stroke-linejoin="round" />
+    <text x="419.03" y="737.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">Strategy</text>
+  </g>
+  <g id="shape_30">
+    <rect x="504.03" y="714" width="40" height="40" rx="20" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="524.03" y="737.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Sn</text>
+  </g>
+  <g id="text_31">
+    <text x="550.03" y="737.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">Solution (evidence)</text>
+  </g>
+  <g id="shape_32">
+    <rect x="694.03" y="717" width="90" height="34" rx="16" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="739.03" y="737.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Context</text>
+  </g>
+  <g id="shape_33">
+    <rect x="804.03" y="717" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="854.03" y="737.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Assumption</text>
+  </g>
+  <g id="shape_34">
+    <path d="M 945.03 723 L 956.03 734 L 945.03 745 L 934.03 734 Z" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+  </g>
+  <g id="text_35">
+    <text x="964.03" y="737.66" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">Undeveloped</text>
+  </g>
+  <g id="caption_36">
+    <text x="60" y="796.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="82.51" lengthAdjust="spacingAndGlyphs">FIGURE 13:</text>
+    <text x="142.51" y="796.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="1213.53" lengthAdjust="spacingAndGlyphs"> ASSURANCE CASE FOR A LEVEL CLAIM IN GOAL STRUCTURING NOTATION; EVERY MANDATORY STAGE IS ARGUED, AND THE WEAKEST STAGE BOUNDS THE CLAIM</text>
+  </g>
+</svg>

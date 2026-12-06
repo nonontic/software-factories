@@ -19,6 +19,7 @@ class Criterion:
     function: str
     inputs: tuple
     expected: Any
+    id: str = ""  # optional stable id; defaults to AC-NNN by position (see Spec.criterion_id)
 
     def key(self) -> str:
         """Identity of the *question* being asked (function + inputs)."""
@@ -35,6 +36,10 @@ class Spec:
     def slug(self) -> str:
         return re.sub(r"[^a-z0-9]+", "-", self.title.lower()).strip("-") or "spec"
 
+    def criterion_id(self, index: int) -> str:
+        """Stable id of the criterion at `index`: its explicit id, else AC-001, AC-002..."""
+        return self.criteria[index].id or f"AC-{index + 1:03d}"
+
     def functions(self) -> list[str]:
         seen: list[str] = []
         for c in self.criteria:
@@ -45,7 +50,8 @@ class Spec:
     @classmethod
     def from_dict(cls, data: dict) -> "Spec":
         crits = tuple(
-            Criterion(c.get("function", ""), tuple(c.get("inputs", ())), c.get("expected"))
+            Criterion(c.get("function", ""), tuple(c.get("inputs", ())), c.get("expected"),
+                      c.get("id", ""))
             for c in data.get("criteria", [])
         )
         return cls(data.get("title", ""), crits, data.get("description", ""))
@@ -104,3 +110,51 @@ class SpecGate:
             score = min(1.0, score + 0.1)
         score = round(score, 3)
         return SpecVerdict(not issues and score <= self.max_ambiguity, score, tuple(issues))
+
+
+@dataclass(frozen=True)
+class ValidityVerdict:
+    """Spec *validity* (is the spec internally consistent?), distinct from clarity."""
+    valid: bool
+    issues: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class SpecAssessment:
+    clarity: SpecVerdict      # ambiguity / well-formedness
+    validity: ValidityVerdict  # internal consistency
+
+    @property
+    def accepted(self) -> bool:
+        return self.clarity.accepted and self.validity.valid
+
+
+def check_validity(spec: Spec) -> ValidityVerdict:
+    """Internal consistency: no contradictory criteria (same input, different expected
+    output) and no duplicate criterion ids. Clarity does not imply validity, nor vice versa."""
+    issues: list[str] = []
+    seen: dict[str, tuple[int, Any]] = {}
+    ids: dict[str, int] = {}
+    for i, c in enumerate(spec.criteria):
+        cid = spec.criterion_id(i)
+        if cid in ids:
+            issues.append(f"criterion {i}: duplicate id {cid!r} (also criterion {ids[cid]})")
+        ids[cid] = i
+        try:
+            k = c.key()
+            json.dumps(c.expected)
+        except (TypeError, ValueError):
+            continue
+        if k in seen and seen[k][1] != c.expected:
+            issues.append(f"criterion {i}: contradicts criterion {seen[k][0]} "
+                          f"(same input, different expected output)")
+        seen.setdefault(k, (i, c.expected))
+    return ValidityVerdict(not issues, tuple(issues))
+
+
+def _assess(self: SpecGate, spec: Spec) -> SpecAssessment:
+    """Clarity and validity as two separate recorded results."""
+    return SpecAssessment(self.check(spec), check_validity(spec))
+
+
+SpecGate.assess = _assess  # type: ignore[attr-defined]

@@ -22,6 +22,18 @@ Against a running Neo4j 5 (verified on Community edition):
 
 Loading is idempotent: running it again changes nothing. Expected counts: 53 nodes, 95 relationships.
 
+## Component nature
+
+Each `:Component` has a `nature` property (`service`, `module`, `artifact`, `policy` or `role`; see `model/README.md`). Count components by nature:
+
+    MATCH (c:Component)
+    RETURN c.nature AS nature, count(*) AS components, collect(c.id) AS ids
+    ORDER BY components DESC;
+
+List only the services, which is the deployable footprint of the reference architecture:
+
+    MATCH (c:Component {nature: 'service'}) RETURN c.id, c.name ORDER BY c.id;
+
 ## Queries
 
 Run one at a time in Browser or `cypher-shell`; each statement is standalone and ends with `;`. All ten execute on Neo4j 5.

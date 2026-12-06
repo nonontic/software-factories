@@ -1,0 +1,18 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX mid: <https://w3id.org/software-factory/mid#>
+PREFIX sf: <https://w3id.org/software-factory/sf#>
+PREFIX inst: <https://w3id.org/software-factory/id/>
+
+# CQ1b: which gate executions (occurrents) failed in March 2026?
+SELECT ?run ?gate ?start WHERE {
+  ?run a ?c .
+  ?c rdfs:subClassOf* bfo:0000003 .          # occurrent
+  ?run sf:executesGate ?gate ;
+       sf:startedAt ?start .
+  ?ev sf:producedByExecution ?run ;
+      sf:outcome "fail" .
+  FILTER (?start >= "2026-03-01T00:00:00Z"^^xsd:dateTime && ?start < "2026-04-01T00:00:00Z"^^xsd:dateTime)
+}

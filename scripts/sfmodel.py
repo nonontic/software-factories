@@ -2,6 +2,9 @@
 import json
 import os
 import re
+import sys
+
+CHECK_FAILED = []
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(ROOT, "model", "components.json")
@@ -34,6 +37,22 @@ def cy_str(s):
 
 def write(path, text):
     full = os.path.join(ROOT, path)
+    if "--check" in sys.argv:
+        try:
+            with open(full, encoding="utf-8", newline="") as fh:
+                same = fh.read() == text
+        except FileNotFoundError:
+            same = False
+        if not same:
+            print(f"OUT OF SYNC: {path} (run the generator without --check)")
+            CHECK_FAILED.append(path)
+        return
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
+
+
+def finish():
+    """Exit non-zero if --check found out-of-sync files."""
+    if CHECK_FAILED:
+        sys.exit(1)

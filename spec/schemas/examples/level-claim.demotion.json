@@ -1,0 +1,43 @@
+{
+  "record_id": "LVL-01JEXB1D",
+  "schema_version": "0.1.0",
+  "domain": "text-utils.fixes",
+  "kind": "demotion",
+  "from_level": "L4",
+  "to_level": "L3",
+  "from_stage": 2,
+  "to_stage": 1,
+  "basis": {
+    "round_ids": [
+      "ROUND-0007"
+    ],
+    "breached_spi": "factory share of error budget exhausted",
+    "spi_results": [
+      {
+        "spi": "factory share of error budget not exhausted",
+        "met": false,
+        "evidence_id": "EV-01JEXB0E"
+      }
+    ]
+  },
+  "automatic": true,
+  "configuration": {
+    "spec_version": "1.2.0",
+    "contract_versions": {
+      "text-utils-api": "2.0.1"
+    },
+    "lock_digest": "sha256:3de4ec6d5e4c94ccc7266cb1deb45d433f2c96000f63c395a301c1b75ab037fc",
+    "policy_version": "3.1.0",
+    "constitution_digest": "sha256:4220bfc821b6abfa39f9524c6a18a0b4daa657776c53750b35a9fdc712a2e819",
+    "gate_set_digest": "sha256:9233af55cb65ff306ab4656c5af1437e54e6bc583a9098f62696f65f9588bc78",
+    "ontology_version": "0.4.0",
+    "model_ids": [
+      "provider-a/large-2026-10-01",
+      "provider-b/medium-2026-09-15"
+    ],
+    "plan_id": "PLAN-01JEX5Q8Z3",
+    "commit": "4f2a9c1e7b3d"
+  },
+  "rationale": "Automatic demotion: merge returns to human approval until a human reviews the defeater.",
+  "effective_at": "2026-12-20T03:12:44Z"
+}

@@ -134,6 +134,42 @@ def build():
     t.append(prop("nextLevel", "next level", "Links a factory level to the next higher level.", "sf:FactoryLevel", "sf:FactoryLevel"))
     t.append(prop("humanRole", "human role", "Name of the role humans play at this factory level.", "sf:FactoryLevel", "xsd:string", "DatatypeProperty"))
     t.append(prop("levelNumber", "level number", "Ordinal 1 to 5 of a factory level.", "sf:FactoryLevel", "xsd:integer", "DatatypeProperty"))
+    t.append(prop("architecturalNature", "architectural nature",
+                  "Coarse architectural kind of a component: service, module, artifact, policy or role.",
+                  "sf:FactoryComponent", "xsd:string", "DatatypeProperty"))
+    # assurance-case vocabulary (supports ontology/competency/)
+    t.append(cls("AcceptanceCriterion", "Acceptance criterion",
+                 "A specification that states a condition a component must meet to be accepted; it prescribes and does not report.",
+                 "mid:Specification"))
+    t.append(cls("VerificationTest", "Verification test",
+                 "A specification of a check whose expected outcome is derived from an acceptance criterion (its oracle).",
+                 "mid:Specification"))
+    t.append(cls("GateExecution", "Gate execution",
+                 "A planned process in which a verification gate runs once against a component at a point in time.",
+                 "mid:PlannedProcess"))
+    t.append(cls("EvidenceRecord", "Evidence record",
+                 "A descriptive record of the outcome of one gate execution, about an acceptance criterion.",
+                 "mid:LogRecord"))
+    t.append(cls("AssuranceClaim", "Assurance claim",
+                 "A descriptive statement that a component conforms to a policy, to be supported by evidence records.",
+                 "mid:DescriptiveICE"))
+    for n, l, d, dom, rng in [
+        ("governs", "governs", "Relates a policy to a component whose behaviour it constrains.", "mid:Policy", "sf:FactoryComponent"),
+        ("hasOracleProvenance", "has oracle provenance", "Relates a verification test to the acceptance criterion from which its expected outcome derives.", "sf:VerificationTest", "sf:AcceptanceCriterion"),
+        ("executesGate", "executes gate", "Relates a gate execution to the gate component it runs.", "sf:GateExecution", "sf:FactoryComponent"),
+        ("executesTest", "executes test", "Relates a gate execution to the verification test it applies.", "sf:GateExecution", "sf:VerificationTest"),
+        ("verifiesComponent", "verifies component", "Relates a gate execution to the component under test.", "sf:GateExecution", "sf:FactoryComponent"),
+        ("producedByExecution", "produced by execution", "Relates an evidence record to the gate execution that generated it.", "sf:EvidenceRecord", "sf:GateExecution"),
+        ("evidenceAbout", "evidence about", "Relates an evidence record to the acceptance criterion it reports on.", "sf:EvidenceRecord", "sf:AcceptanceCriterion"),
+        ("claimsConformanceOf", "claims conformance of", "Relates an assurance claim to the component whose conformance it asserts.", "sf:AssuranceClaim", "sf:FactoryComponent"),
+        ("claimsConformanceTo", "claims conformance to", "Relates an assurance claim to the policy the component is claimed to meet.", "sf:AssuranceClaim", "mid:Policy"),
+        ("supportedBy", "supported by", "Relates an assurance claim to an evidence record offered in support.", "sf:AssuranceClaim", "sf:EvidenceRecord"),
+        ("derivedFromCriterion", "derived from criterion", "Relates an acceptance criterion to the policy it operationalizes.", "sf:AcceptanceCriterion", "mid:Policy"),
+    ]:
+        t.append(prop(n, l, d, dom, rng))
+    t.append(prop("outcome", "outcome", "Result recorded by an evidence record: pass or fail.", "sf:EvidenceRecord", "xsd:string", "DatatypeProperty"))
+    t.append(prop("expectedOutcome", "expected outcome", "Outcome a verification test is designed to produce; prescriptive, unlike sf:outcome which reports what happened.", "sf:VerificationTest", "xsd:string", "DatatypeProperty"))
+    t.append(prop("startedAt", "started at", "Start time of a gate execution.", "sf:GateExecution", "xsd:dateTime", "DatatypeProperty"))
     write("ontology/tier3_domain_software_factory.ttl", "".join(x for x in t if x))
 
     # ---------------- tier 4 ----------------
@@ -174,6 +210,7 @@ def build():
          "    skos:definition \"Every component has exactly one group, a label and a description.\" ;\n"
          "    sh:targetClass sf:FactoryComponent ;\n"
          "    sh:property [ sh:path sf:memberOfGroup ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sf:ComponentGroup ] ;\n"
+         "    sh:property [ sh:path sf:architecturalNature ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( \"service\" \"module\" \"artifact\" \"policy\" \"role\" ) ] ;\n"
          "    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ] ;\n"
          "    sh:property [ sh:path <http://purl.org/dc/terms/description> ; sh:minCount 1 ; sh:datatype xsd:string ] .\n\n",
          "sf:GroupShape a sh:NodeShape ;\n    rdfs:label \"Group shape\" ;\n"

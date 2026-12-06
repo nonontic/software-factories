@@ -1,0 +1,22 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX mid: <https://w3id.org/software-factory/mid#>
+PREFIX sf: <https://w3id.org/software-factory/sf#>
+PREFIX inst: <https://w3id.org/software-factory/id/>
+
+# CQ3b: claims with no complete evidence chain (claim -> evidence -> execution of that component -> criterion of that policy).
+SELECT ?claim WHERE {
+  ?claim a sf:AssuranceClaim ;
+         sf:claimsConformanceTo ?policy ;
+         sf:claimsConformanceOf ?component .
+  FILTER NOT EXISTS {
+    ?claim sf:supportedBy ?evidence .
+    ?policy sf:governs ?component .
+    ?evidence sf:producedByExecution ?run ;
+              sf:evidenceAbout ?criterion .
+    ?run sf:verifiesComponent ?component .
+    ?criterion sf:derivedFromCriterion ?policy .
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/ledger-event.schema.json",
+  "title": "Ledger event",
+  "description": "One append-only, hash-chained event in the Telemetry & Ledger (C-TELEMETRY). hash = sha256 over the canonical JSON (sorted keys, no insignificant whitespace) of the event without hash and signature. SF-LED-001, SF-LED-002.",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/ulid"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Strictly increasing per stream, no gaps."
+    },
+    "stream": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Ledger stream, normally one per domain."
+    },
+    "ts": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "type": {
+      "enum": [
+        "intent_received",
+        "spec_assessed",
+        "spec_approved",
+        "spec_rejected",
+        "plan_created",
+        "plan_checked",
+        "tests_synthesized",
+        "tests_locked",
+        "task_dispatched",
+        "task_lease_expired",
+        "attempt",
+        "budget_exhausted",
+        "gate_result",
+        "review_verdict",
+        "merge_decision",
+        "merged",
+        "merge_refused",
+        "release_packaged",
+        "deploy_started",
+        "canary_verdict",
+        "rollback",
+        "deploy_completed",
+        "escalation_opened",
+        "escalation_resolved",
+        "human_action",
+        "controlplane_action",
+        "drill",
+        "seal_check",
+        "defect_linked",
+        "canary_defect_injected",
+        "canary_defect_withdrawn",
+        "evolution_proposal",
+        "evolution_decision",
+        "evidence_recorded",
+        "assurance_evaluated",
+        "level_claim",
+        "checkpoint",
+        "run_start",
+        "run_end",
+        "config_change",
+        "seeded_result",
+        "ledger_write_rejected",
+        "quarantine"
+      ]
+    },
+    "actor": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+    },
+    "run_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "work_item_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "domain": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/domainId"
+    },
+    "refs": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/configuration"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "payload_digest": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+    },
+    "prev_hash": {
+      "anyOf": [
+        {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        },
+        {
+          "const": "sha256:genesis"
+        }
+      ]
+    },
+    "hash": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+    },
+    "signature": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "event_id",
+    "schema_version",
+    "seq",
+    "stream",
+    "ts",
+    "type",
+    "actor",
+    "domain",
+    "payload",
+    "prev_hash",
+    "hash",
+    "signature"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "gate_result",
+              "review_verdict",
+              "merge_decision",
+              "canary_verdict",
+              "seal_check"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "actor": {
+            "properties": {
+              "kind": {
+                "const": "component"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          }
+        }
+      },
+      "description": "Verdict events are written by components only, never by the generator (SF-LED-002)."
+    },
+    {
+      "if": {
+        "properties": {
+          "seq": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "prev_hash": {
+            "const": "sha256:genesis"
+          }
+        }
+      }
+    }
+  ]
+}

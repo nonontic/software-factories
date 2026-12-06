@@ -1,0 +1,302 @@
+{
+ "rater": "R1",
+ "method": "survey-notes",
+ "stages": [
+  {
+   "stage": "intent and specification",
+   "level": 3,
+   "evidence": [
+    {
+     "claim": "Specification gate scoring ambiguity and demanding acceptance criteria is built and tested; spec-phase workflow with ambiguity scoring used in routine supervised work",
+     "grade": "E2"
+    },
+    {
+     "claim": "Intake from issue trackers/briefs is manual or prototype; humans author intent",
+     "grade": "E1"
+    }
+   ],
+   "notes": "Human writes, machine checks ambiguity matches L3."
+  },
+  {
+   "stage": "planning",
+   "level": 3,
+   "evidence": [
+    {
+     "claim": "Planner builds task DAG with test binding (built, tested); planner and plan-checker agents used routinely, human approves plans",
+     "grade": "E2"
+    },
+    {
+     "claim": "Budget governor at token/time/call level built and tested",
+     "grade": "E1"
+    }
+   ],
+   "notes": "Machine plans, human approves."
+  },
+  {
+   "stage": "generation",
+   "level": 2,
+   "evidence": [
+    {
+     "claim": "Agent runtime and test-driven repair loop with whole-file patches exercised on real work in isolated workspace/branches",
+     "grade": "E2"
+    },
+    {
+     "claim": "Swarm orchestrator and candidate racing only mechanism-verified; model router not shown driving the main loop",
+     "grade": "E1"
+    }
+   ],
+   "notes": "Swarm routed by evidence not exercised; mixed evidence takes lower level."
+  },
+  {
+   "stage": "verification",
+   "level": 3,
+   "evidence": [
+    {
+     "claim": "Layered local verification gates, test-lock manifest, AST/secret scan, SBOM, static taint analysis built and used routinely; pre-tool hooks hard-block unsafe actions",
+     "grade": "E2"
+    },
+    {
+     "claim": "Independent review agents and trusted-ground-truth eval not enforced as a gate",
+     "grade": "E1"
+    }
+   ],
+   "notes": "Machine gates, human reads results."
+  },
+  {
+   "stage": "merge",
+   "level": 3,
+   "evidence": [
+    {
+     "claim": "Worktree merger integrates candidate branches; trunk merge requires interactive human approval after gates pass",
+     "grade": "E2"
+    }
+   ],
+   "notes": "Human approves; no risk-scored policy merge."
+  },
+  {
+   "stage": "release and deployment",
+   "level": 2,
+   "evidence": [
+    {
+     "claim": "Release packager and image/artifact builders exist and are used with a human running release",
+     "grade": "E2"
+    },
+    {
+     "claim": "Hosted CI disabled in favour of local CI; no canary, monitoring or automatic rollback of shipped software",
+     "grade": "E0"
+    }
+   ],
+   "notes": "Human performs release; deployment automation absent for produced software."
+  },
+  {
+   "stage": "learning and evolution",
+   "level": 2,
+   "evidence": [
+    {
+     "claim": "Humans edit prompts, skills and standards; learning-extraction skill used by humans",
+     "grade": "E2"
+    },
+    {
+     "claim": "Self-evolution engine behind sealed guards built but unattended effectiveness unproven",
+     "grade": "E1"
+    }
+   ],
+   "notes": "Not mandatory."
+  }
+ ],
+ "groups": [
+  {
+   "group": "G-INT",
+   "k": 2,
+   "f": 0.5,
+   "score": 2.5,
+   "evidence": [
+    {
+     "claim": "Intent intake prototypes plus built specification gate; contract registry partial.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "specification gate with ambiguity scoring",
+    "intent compiler"
+   ],
+   "next_level_missing": [
+    "automated intake from trackers",
+    "task-level contract registry"
+   ]
+  },
+  {
+   "group": "G-PLN",
+   "k": 2,
+   "f": 0.6,
+   "score": 2.6,
+   "evidence": [
+    {
+     "claim": "Planner and budget governor built; routing and swarm weak.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "task DAG planner",
+    "budget governor",
+    "orchestrator"
+   ],
+   "next_level_missing": [
+    "evidence-routed model selection in main loop",
+    "exercised swarm racing"
+   ]
+  },
+  {
+   "group": "G-GEN",
+   "k": 2,
+   "f": 0.5,
+   "score": 2.5,
+   "evidence": [
+    {
+     "claim": "Agent runtime, provider adapters with mock, deterministic generators used on real work; thin tool-using agent.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "provider adapters",
+    "deterministic generators",
+    "skill library"
+   ],
+   "next_level_missing": [
+    "agent swarm exercised under orchestrator",
+    "rich tool-using agent"
+   ]
+  },
+  {
+   "group": "G-VER",
+   "k": 3,
+   "f": 0.2,
+   "score": 3.2,
+   "evidence": [
+    {
+     "claim": "Machine gates, test lock, test synthesis and static analysis operated; review and eval weaker.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "test synthesizer",
+    "test lock manifest",
+    "layered gates",
+    "static and security analysis"
+   ],
+   "next_level_missing": [
+    "mandatory independent review gate",
+    "trusted ground-truth evaluation harness"
+   ]
+  },
+  {
+   "group": "G-SAF",
+   "k": 3,
+   "f": 0.5,
+   "score": 3.5,
+   "evidence": [
+    {
+     "claim": "Sandbox, kill switch, sealed self-modification guard and policy engine built and tested; not proven under unattended load.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "offline sandbox",
+    "cross-process kill switch",
+    "sealed gates",
+    "hook-based policy"
+   ],
+   "next_level_missing": [
+    "operation under real unattended load",
+    "escalation queue"
+   ]
+  },
+  {
+   "group": "G-REL",
+   "k": 2,
+   "f": 0.5,
+   "score": 2.5,
+   "evidence": [
+    {
+     "claim": "Merger, packager and doc sync built; CI local only; deployment and rollback absent.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "worktree merger",
+    "release packager",
+    "documentation sync"
+   ],
+   "next_level_missing": [
+    "hosted CI replay",
+    "policy merge with risk score",
+    "canary and automatic rollback"
+   ]
+  },
+  {
+   "group": "G-KNW",
+   "k": 3,
+   "f": 0.1,
+   "score": 3.1,
+   "evidence": [
+    {
+     "claim": "Ontology, knowledge graph, code index and session memory operated; agent consumption of graph partly unproven.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "ontology stack",
+    "knowledge graph",
+    "code index adopted in sessions",
+    "durable memory"
+   ],
+   "next_level_missing": [
+    "retrieval wired as gating step for all agents",
+    "telemetry-fed graph updates"
+   ]
+  },
+  {
+   "group": "G-GOV",
+   "k": 3,
+   "f": 0.0,
+   "score": 3.0,
+   "evidence": [
+    {
+     "claim": "Standards, capability registry and telemetry operated; claim drift and unproven evolution limit progress.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "numbered standards enforced by gates",
+    "capability registry",
+    "telemetry ledger",
+    "assimilation pipeline"
+   ],
+   "next_level_missing": [
+    "proposals from telemetry accepted by exception",
+    "capability proofs executed on verify"
+   ]
+  },
+  {
+   "group": "G-SUB",
+   "k": 2,
+   "f": 0.7,
+   "score": 2.7,
+   "evidence": [
+    {
+     "claim": "Workstation, remote build node, VM runners, model hosts present; local-centric and build offload not first class.",
+     "grade": "E2"
+    }
+   ],
+   "next_level_built": [
+    "VM runners",
+    "model hosts",
+    "remote build tooling"
+   ],
+   "next_level_missing": [
+    "first-class remote build offload in pipeline",
+    "unattended runner fleet"
+   ]
+  }
+ ]
+}

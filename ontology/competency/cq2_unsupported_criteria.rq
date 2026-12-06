@@ -1,0 +1,20 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX mid: <https://w3id.org/software-factory/mid#>
+PREFIX sf: <https://w3id.org/software-factory/sf#>
+PREFIX inst: <https://w3id.org/software-factory/id/>
+
+# CQ2: acceptance criteria (directive ICEs) with NO descriptive evidence record reporting a pass.
+# Directive material (tests with sf:expectedOutcome) never counts as support.
+SELECT ?criterion WHERE {
+  ?criterion a ?k . ?k rdfs:subClassOf* mid:DirectiveICE .
+  ?criterion a sf:AcceptanceCriterion .
+  FILTER NOT EXISTS {
+    ?ev a ?e . ?e rdfs:subClassOf* mid:DescriptiveICE .
+    ?ev sf:evidenceAbout ?criterion ;
+        sf:producedByExecution ?run ;
+        sf:outcome "pass" .
+  }
+}

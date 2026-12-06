@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate graph/model.cypher, graph/schema.cypher and graph/model.graphml from model/components.json."""
 from xml.sax.saxutils import escape, quoteattr
-from sfmodel import load, pascal, cy_str, write
+from sfmodel import finish, load, pascal, cy_str, write
 
 
 def main():
@@ -30,7 +30,8 @@ def main():
     c.append("\n// Components (label :Component plus the group label)\n")
     for k in m["components"]:
         c.append(f"MERGE (n:Component {{id: {cy_str(k['id'])}}}) SET n:{glabel[k['group']]}, n.name = {cy_str(k['name'])}, "
-                 f"n.description = {cy_str(k['description'])}, n.group = {cy_str(k['group'])};\n")
+                 f"n.description = {cy_str(k['description'])}, n.group = {cy_str(k['group'])}, "
+                 f"n.nature = {cy_str(k['nature'])};\n")
     c.append("\n// Membership\n")
     for k in m["components"]:
         c.append(f"MATCH (a:Component {{id: {cy_str(k['id'])}}}), (g:Group {{id: {cy_str(k['group'])}}}) MERGE (a)-[:MEMBER_OF]->(g);\n")
@@ -42,21 +43,22 @@ def main():
     x = ['<?xml version="1.0" encoding="UTF-8"?>\n',
          '<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n']
     keys = [("d0", "node", "labels"), ("d1", "node", "name"), ("d2", "node", "description"),
-            ("d3", "node", "group"), ("d4", "edge", "type")]
+            ("d3", "node", "group"), ("d4", "edge", "type"), ("d5", "node", "nature")]
     for kid, f, n in keys:
         x.append(f'  <key id="{kid}" for="{f}" attr.name="{n}" attr.type="string"/>\n')
     x.append('  <graph id="software-factory" edgedefault="directed">\n')
 
-    def node(i, labs, name, desc, grp):
+    def node(i, labs, name, desc, grp, nature=""):
         x.append(f'    <node id={quoteattr(i)}>\n      <data key="d0">{escape(labs)}</data>\n'
                  f'      <data key="d1">{escape(name)}</data>\n      <data key="d2">{escape(desc)}</data>\n'
-                 f'      <data key="d3">{escape(grp)}</data>\n    </node>\n')
+                 f'      <data key="d3">{escape(grp)}</data>\n'
+                 + (f'      <data key="d5">{escape(nature)}</data>\n' if nature else '') + '    </node>\n')
     for lv in m["levels"]:
         node(lv["id"], "Level", lv["name"], lv["summary"], "")
     for g in m["groups"]:
         node(g["id"], "Group", g["name"], g["purpose"], g["id"])
     for k in m["components"]:
-        node(k["id"], "Component:" + glabel[k["group"]], k["name"], k["description"], k["group"])
+        node(k["id"], "Component:" + glabel[k["group"]], k["name"], k["description"], k["group"], k["nature"])
     n = 0
 
     def edge(a, b, t):
@@ -75,3 +77,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    finish()

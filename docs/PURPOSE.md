@@ -6,7 +6,7 @@
 
 1. A position paper that defines the term and a five-level maturity scale.
 2. A canonical component model (9 groups, 39 components, 52 typed relationships) that the paper, figures, ontology and graph all derive from.
-3. An evidence-based assessment of one real estate against that model (overall 2.9).
+3. An evidence-based assessment of one real estate against that model: operational autonomy Level 2, the minimum over mandatory stages, reported separately from a component maturity profile (mean 2.93). Three blind raters produced it with a published rubric.
 4. A small, runnable reference implementation (`minifactory`) showing where gates and human approvals sit at each level.
 
 The principle running through all of it: a claim about a factory should be backed by a model you can query, a figure generated from that model, and a test you can run.

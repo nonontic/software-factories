@@ -1,0 +1,20 @@
+{
+  "cq1a_gates": [
+    {"gate": "https://w3id.org/software-factory/id/C-GATES"}
+  ],
+  "cq1b_failed_runs": [
+    {"run": "https://w3id.org/software-factory/example/run-2", "gate": "https://w3id.org/software-factory/id/C-GATES", "start": "2026-03-09T10:00:00+00:00"}
+  ],
+  "cq1c_disjoint_check": [],
+  "cq2_unsupported_criteria": [
+    {"criterion": "https://w3id.org/software-factory/example/ac-2"},
+    {"criterion": "https://w3id.org/software-factory/example/ac-3"}
+  ],
+  "cq3a_chain": [
+    {"policy": "https://w3id.org/software-factory/example/policy-ordered-work", "component": "https://w3id.org/software-factory/id/C-PLANNER", "run": "https://w3id.org/software-factory/example/run-1", "evidence": "https://w3id.org/software-factory/example/ev-1", "claim": "https://w3id.org/software-factory/example/claim-1", "outcome": "pass"},
+    {"policy": "https://w3id.org/software-factory/example/policy-ordered-work", "component": "https://w3id.org/software-factory/id/C-PLANNER", "run": "https://w3id.org/software-factory/example/run-2", "evidence": "https://w3id.org/software-factory/example/ev-2", "claim": "https://w3id.org/software-factory/example/claim-3", "outcome": "fail"}
+  ],
+  "cq3b_broken_claims": [
+    {"claim": "https://w3id.org/software-factory/example/claim-2"}
+  ]
+}

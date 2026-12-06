@@ -3,7 +3,7 @@ import { build } from "esbuild";
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 
 const out = "../docs/assets";
-rmSync(`${out}/js`, { recursive: true, force: true });
+rmSync(`${out}/js/chunks`, { recursive: true, force: true }); // keep hand-written js/site.js
 mkdirSync(`${out}/js`, { recursive: true });
 mkdirSync(`${out}/css`, { recursive: true });
 await build({

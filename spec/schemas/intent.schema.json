@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/intent.schema.json",
+  "title": "Intent record",
+  "description": "A normalized unit of intent produced by Intent Intake (C-INTAKE). SF-INT-001.",
+  "type": "object",
+  "properties": {
+    "intent_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "issue",
+            "brief",
+            "prompt",
+            "signal",
+            "charter-derived"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque reference to the originating item (tracker key, signal id)."
+        },
+        "digest": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "kind",
+        "ref",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "trust": {
+      "enum": [
+        "trusted",
+        "untrusted"
+      ],
+      "description": "untrusted: free text from outside the trust boundary; may only reach privileged agents through the quarantine parser (chapter 05)."
+    },
+    "submitted_by": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+    },
+    "received_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "domain": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/domainId"
+    },
+    "charter_ref": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "body": {
+      "type": "string",
+      "maxLength": 65536
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "priority": {
+      "enum": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "dedupe_key": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "status": {
+      "enum": [
+        "received",
+        "duplicate",
+        "out-of-envelope",
+        "queued",
+        "specified",
+        "withdrawn"
+      ]
+    },
+    "envelope_check": {
+      "type": "object",
+      "properties": {
+        "in_envelope": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "in_envelope"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "intent_id",
+    "schema_version",
+    "source",
+    "trust",
+    "received_at",
+    "domain",
+    "title",
+    "status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "kind": {
+                "const": "charter-derived"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "charter_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "out-of-envelope"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "envelope_check"
+        ],
+        "properties": {
+          "envelope_check": {
+            "properties": {
+              "in_envelope": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

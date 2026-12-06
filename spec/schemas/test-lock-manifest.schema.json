@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/test-lock-manifest.schema.json",
+  "title": "Test lock manifest",
+  "description": "Content hashes of the oracle tests with their provenance (C-TESTLOCK). A test without a criterion link is inadmissible (SF-VER-002); every entry must have killed at least one mutant at L4 (kill-before-lock).",
+  "type": "object",
+  "properties": {
+    "manifest_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "spec_ref": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+    },
+    "created_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "algorithm": {
+      "const": "sha256"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "digest": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+          },
+          "criterion_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/criterionId"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "oracle_family": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/oracleFamily"
+          },
+          "produced_by": {
+            "type": "object",
+            "properties": {
+              "component": {
+                "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/componentId"
+              },
+              "agent_id": {
+                "type": "string"
+              },
+              "model_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "component"
+            ],
+            "additionalProperties": false
+          },
+          "reference_pass": {
+            "enum": [
+              "pass",
+              "fail",
+              "not-applicable"
+            ]
+          },
+          "mutants_killed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mutants_considered": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "digest",
+          "criterion_ids",
+          "oracle_family",
+          "produced_by",
+          "reference_pass",
+          "mutants_killed"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "manifest_digest": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+    },
+    "kill_before_lock": {
+      "type": "boolean",
+      "description": "True when every entry was admitted under kill-before-lock (L4 and above)."
+    },
+    "signature": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/signature"
+    },
+    "supersedes": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    }
+  },
+  "required": [
+    "manifest_id",
+    "schema_version",
+    "spec_ref",
+    "created_at",
+    "algorithm",
+    "entries",
+    "manifest_digest",
+    "signature"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kill_before_lock": {
+            "const": true
+          }
+        },
+        "required": [
+          "kill_before_lock"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "mutants_killed": {
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

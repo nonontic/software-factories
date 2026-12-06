@@ -1,0 +1,32 @@
+{
+  "intent_id": "INT-01JEX5Q8Z3K4",
+  "schema_version": "0.1.0",
+  "source": {
+    "kind": "issue",
+    "ref": "tracker:TEXT-482",
+    "digest": "sha256:c2e77fbe1d73ef6e64a6bbcfd679d76c25578a185035b25a3dd082ecb0cd2d7e"
+  },
+  "trust": "untrusted",
+  "submitted_by": {
+    "kind": "external",
+    "id": "tracker-user-7f3a"
+  },
+  "received_at": "2026-12-01T09:14:03Z",
+  "domain": "text-utils.fixes",
+  "title": "slugify drops digits after an apostrophe",
+  "body": "slugify(\"rock'n'roll 2\") returns 'rocknroll' instead of 'rock-n-roll-2'. (Untrusted free text: reaches privileged agents only through the quarantine parser.)",
+  "constraints": [
+    "no new runtime dependencies",
+    "public API unchanged"
+  ],
+  "priority": "p2",
+  "dedupe_key": "sha256:961997cf3b5f5166c2f1764d72ed2b92bd1036d87429be14fd48e4cf5e77cc83",
+  "status": "queued",
+  "envelope_check": {
+    "in_envelope": true,
+    "reasons": [
+      "domain text-utils.fixes is in the charter envelope",
+      "change class: defect fix"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "event_id": "01JEX5Q8Z3K4M7N9P2R6T8V0WX",
+  "schema_version": "0.1.0",
+  "seq": 1,
+  "stream": "text-utils.fixes",
+  "ts": "2026-12-01T00:00:00Z",
+  "type": "checkpoint",
+  "actor": {
+    "kind": "component",
+    "id": "ledger-writer-1",
+    "component": "C-TELEMETRY"
+  },
+  "domain": "text-utils.fixes",
+  "payload": {
+    "note": "stream opened",
+    "anchor": "external transparency log entry 1"
+  },
+  "prev_hash": "sha256:genesis",
+  "hash": "sha256:fb378474af5953bec611fcb2602c5b61271c1f233b60c0adba76d5d6f47a50c4",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "ledger-writer-1",
+    "sig": "c2lnbmF0dXJlLW9mLWV2ZW50LTE="
+  }
+}

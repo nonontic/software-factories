@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/plan.schema.json",
+  "title": "Plan (task DAG)",
+  "description": "A task DAG produced by the Planner (C-PLANNER). Acyclicity and dependency closure are checked by the planner and by check tooling; JSON Schema checks shape only.",
+  "type": "object",
+  "properties": {
+    "plan_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "spec_ref": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+    },
+    "created_by": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+    },
+    "created_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9:_.-]{0,95}$"
+          },
+          "kind": {
+            "enum": [
+              "synthesize-tests",
+              "lock-tests",
+              "generate",
+              "verify",
+              "review",
+              "merge",
+              "package",
+              "deploy",
+              "docsync",
+              "other"
+            ]
+          },
+          "deps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "description": {
+            "type": "string"
+          },
+          "criteria_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/criterionId"
+            },
+            "uniqueItems": true
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+            }
+          },
+          "verify_command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "files_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Glob of files the task may write."
+            }
+          },
+          "budget": {
+            "type": "object",
+            "properties": {
+              "tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "attempts": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "tool_calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "money": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              }
+            },
+            "required": [
+              "tokens",
+              "seconds",
+              "attempts"
+            ],
+            "additionalProperties": false
+          },
+          "model_tier": {
+            "enum": [
+              "none",
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "estimated_horizon_minutes": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "deps"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "generate"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "criteria_ids",
+                "verify_command",
+                "files_scope",
+                "budget"
+              ],
+              "properties": {
+                "criteria_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Deterministic topological order (ties broken lexicographically)."
+    },
+    "run_budget": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "money": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "tokens",
+        "seconds"
+      ],
+      "additionalProperties": false
+    },
+    "checker": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "by": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "plan_id",
+    "schema_version",
+    "spec_ref",
+    "tasks",
+    "order"
+  ],
+  "additionalProperties": false
+}

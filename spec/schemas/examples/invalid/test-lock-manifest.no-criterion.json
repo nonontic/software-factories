@@ -1,0 +1,30 @@
+{
+  "manifest_id": "LOCK-BAD",
+  "schema_version": "0.1.0",
+  "spec_ref": {
+    "id": "SPEC-01JEX6A1B2",
+    "version": "1.2.0",
+    "digest": "sha256:655f40357d3c5b6567c1ea1b42f8e882a9a9bf014c3e20def72b5be13e21eef1"
+  },
+  "created_at": "2026-12-01T10:05:42Z",
+  "algorithm": "sha256",
+  "entries": [
+    {
+      "path": "tests/test_extra.py",
+      "digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "criterion_ids": [],
+      "oracle_family": "example",
+      "produced_by": {
+        "component": "C-TESTSYN"
+      },
+      "reference_pass": "pass",
+      "mutants_killed": 1
+    }
+  ],
+  "manifest_digest": "sha256:62c66a7a5dd70c3146618063c344e531e6d4b59e379808443ce962b3abd63c5a",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "k",
+    "sig": "c2lnbmF0dXJlLWJhZA=="
+  }
+}

@@ -5,6 +5,7 @@
   <key id="d2" for="node" attr.name="description" attr.type="string"/>
   <key id="d3" for="node" attr.name="group" attr.type="string"/>
   <key id="d4" for="edge" attr.name="type" attr.type="string"/>
+  <key id="d5" for="node" attr.name="nature" attr.type="string"/>
   <graph id="software-factory" edgedefault="directed">
     <node id="L1">
       <data key="d0">Level</data>
@@ -95,234 +96,273 @@
       <data key="d1">Intent Intake</data>
       <data key="d2">Accepts goals as issues, briefs or prompts and normalizes them.</data>
       <data key="d3">G-INT</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-SPECGATE">
       <data key="d0">Component:IntentSpecification</data>
       <data key="d1">Specification Gate</data>
       <data key="d2">Rejects ambiguous specs; scores ambiguity and demands acceptance criteria.</data>
       <data key="d3">G-INT</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-CONTRACT">
       <data key="d0">Component:IntentSpecification</data>
       <data key="d1">Contract &amp; Schema Registry</data>
       <data key="d2">Versioned interface contracts, schemas and API shapes that tasks produce and consume.</data>
       <data key="d3">G-INT</data>
+      <data key="d5">artifact</data>
     </node>
     <node id="C-PLANNER">
       <data key="d0">Component:PlanningOrchestration</data>
       <data key="d1">Planner</data>
       <data key="d2">Builds a task DAG with interfaces, failing tests and verify commands per task.</data>
       <data key="d3">G-PLN</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-ORCH">
       <data key="d0">Component:PlanningOrchestration</data>
       <data key="d1">Swarm Orchestrator</data>
       <data key="d2">Dispatches tasks to parallel agents, races candidates, collects winners.</data>
       <data key="d3">G-PLN</data>
+      <data key="d5">service</data>
     </node>
     <node id="C-ROUTER">
       <data key="d0">Component:PlanningOrchestration</data>
       <data key="d1">Model Router</data>
       <data key="d2">Chooses model tier and reasoning effort per task to balance cost and quality.</data>
       <data key="d3">G-PLN</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-BUDGET">
       <data key="d0">Component:PlanningOrchestration</data>
       <data key="d1">Budget Governor</data>
       <data key="d2">Enforces token, time, call and money budgets per task and run.</data>
       <data key="d3">G-PLN</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-AGENT">
       <data key="d0">Component:Generation</data>
       <data key="d1">Agent Runtime</data>
       <data key="d2">Tool-using LLM agent loop that edits files and runs commands.</data>
       <data key="d3">G-GEN</data>
+      <data key="d5">service</data>
     </node>
     <node id="C-LLM">
       <data key="d0">Component:Generation</data>
       <data key="d1">Model Provider Adapter</data>
       <data key="d2">Uniform interface over hosted and local model providers, with a deterministic mock.</data>
       <data key="d3">G-GEN</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-SKILLS">
       <data key="d0">Component:Generation</data>
       <data key="d1">Skill Library</data>
       <data key="d2">Packaged procedures (how to plan, test, release, review) loaded into agent context on demand.</data>
       <data key="d3">G-GEN</data>
+      <data key="d5">artifact</data>
     </node>
     <node id="C-CODEGEN">
       <data key="d0">Component:Generation</data>
       <data key="d1">Deterministic Generators</data>
       <data key="d2">Non-LLM emitters: scaffolders, diagram renderers, schema and doc generators.</data>
       <data key="d3">G-GEN</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-TESTSYN">
       <data key="d0">Component:VerificationAssurance</data>
       <data key="d1">Test Synthesizer</data>
       <data key="d2">Derives tests from acceptance criteria before implementation exists.</data>
       <data key="d3">G-VER</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-TESTLOCK">
       <data key="d0">Component:VerificationAssurance</data>
       <data key="d1">Test Lock Manifest</data>
       <data key="d2">Content hashes of the oracle tests so generators cannot weaken them.</data>
       <data key="d3">G-VER</data>
+      <data key="d5">artifact</data>
     </node>
     <node id="C-GATES">
       <data key="d0">Component:VerificationAssurance</data>
       <data key="d1">Layered Verification Gates</data>
       <data key="d2">Smoke, unit, integration, system, perf, security tiers behind one verify command.</data>
       <data key="d3">G-VER</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-STATIC">
       <data key="d0">Component:VerificationAssurance</data>
       <data key="d1">Static &amp; Security Analysis</data>
       <data key="d2">AST policy checks, secret scanning, dependency audit, SBOM, lint.</data>
       <data key="d3">G-VER</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-REVIEW">
       <data key="d0">Component:VerificationAssurance</data>
       <data key="d1">Independent Review Agents</data>
       <data key="d2">Fresh-context reviewers and multi-lens audits that do not share the author's assumptions.</data>
       <data key="d3">G-VER</data>
+      <data key="d5">role</data>
     </node>
     <node id="C-EVAL">
       <data key="d0">Component:VerificationAssurance</data>
       <data key="d1">Evaluation Harness</data>
       <data key="d2">Benchmarks and scored evals with trustworthy ground truth.</data>
       <data key="d3">G-VER</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-SANDBOX">
       <data key="d0">Component:IsolationSafety</data>
       <data key="d1">Execution Sandbox</data>
       <data key="d2">Offline-by-default containers or VMs for generated code.</data>
       <data key="d3">G-SAF</data>
+      <data key="d5">service</data>
     </node>
     <node id="C-KILL">
       <data key="d0">Component:IsolationSafety</data>
       <data key="d1">Kill Switch</data>
       <data key="d2">Cross-process sentinel that halts every agent and pipeline.</data>
       <data key="d3">G-SAF</data>
+      <data key="d5">policy</data>
     </node>
     <node id="C-SELFGUARD">
       <data key="d0">Component:IsolationSafety</data>
       <data key="d1">Self-Modification Guard</data>
       <data key="d2">Sealed gates the factory may not edit when it modifies itself.</data>
       <data key="d3">G-SAF</data>
+      <data key="d5">policy</data>
     </node>
     <node id="C-POLICY">
       <data key="d0">Component:IsolationSafety</data>
       <data key="d1">Permission &amp; Policy Engine</data>
       <data key="d2">Tool permissions, hooks, approval policies and trust boundaries.</data>
       <data key="d3">G-SAF</data>
+      <data key="d5">policy</data>
     </node>
     <node id="C-MERGER">
       <data key="d0">Component:IntegrationRelease</data>
       <data key="d1">Worktree Merger</data>
       <data key="d2">Integrates parallel candidate branches; resolves or rejects conflicts.</data>
       <data key="d3">G-REL</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-CI">
       <data key="d0">Component:IntegrationRelease</data>
       <data key="d1">CI Runners</data>
       <data key="d2">Hosted and self-hosted runners that replay the verify gates on every change.</data>
       <data key="d3">G-REL</data>
+      <data key="d5">service</data>
     </node>
     <node id="C-PACKAGER">
       <data key="d0">Component:IntegrationRelease</data>
       <data key="d1">Release Packager</data>
       <data key="d2">Builds versioned artifacts, binaries, changelogs and release notes.</data>
       <data key="d3">G-REL</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-DOCSYNC">
       <data key="d0">Component:IntegrationRelease</data>
       <data key="d1">Documentation Sync</data>
       <data key="d2">Regenerates facts, docs and diagrams from the code so they cannot drift.</data>
       <data key="d3">G-REL</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-DEPLOY">
       <data key="d0">Component:IntegrationRelease</data>
       <data key="d1">Deployment &amp; Operations</data>
       <data key="d2">Rollout, monitoring of running software, rollback.</data>
       <data key="d3">G-REL</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-ONTO">
       <data key="d0">Component:KnowledgeMemory</data>
       <data key="d1">Ontology Stack</data>
       <data key="d2">Four-tier ontology: upper (BFO), mid-level, domain, and graph/schema bindings.</data>
       <data key="d3">G-KNW</data>
+      <data key="d5">artifact</data>
     </node>
     <node id="C-KG">
       <data key="d0">Component:KnowledgeMemory</data>
       <data key="d1">Knowledge Graph</data>
       <data key="d2">Property graph of artifacts, components, requirements and their relations.</data>
       <data key="d3">G-KNW</data>
+      <data key="d5">service</data>
     </node>
     <node id="C-CODEIDX">
       <data key="d0">Component:KnowledgeMemory</data>
       <data key="d1">Code Graph Index</data>
       <data key="d2">Symbol and call graph of repositories for retrieval before reading files.</data>
       <data key="d3">G-KNW</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-MEMORY">
       <data key="d0">Component:KnowledgeMemory</data>
       <data key="d1">Session Memory &amp; Handoff</data>
       <data key="d2">Durable memory, journals and handoff records across sessions and agents.</data>
       <data key="d3">G-KNW</data>
+      <data key="d5">artifact</data>
     </node>
     <node id="C-STANDARDS">
       <data key="d0">Component:GovernanceEvolution</data>
       <data key="d1">Standards &amp; Tenets</data>
       <data key="d2">Numbered engineering standards and principles that gates enforce.</data>
       <data key="d3">G-GOV</data>
+      <data key="d5">policy</data>
     </node>
     <node id="C-CAPREG">
       <data key="d0">Component:GovernanceEvolution</data>
       <data key="d1">Capability Registry</data>
       <data key="d2">Machine-readable truth of what the factory can do, each claim with a proof command.</data>
       <data key="d3">G-GOV</data>
+      <data key="d5">artifact</data>
     </node>
     <node id="C-TELEMETRY">
       <data key="d0">Component:GovernanceEvolution</data>
       <data key="d1">Telemetry &amp; Ledger</data>
       <data key="d2">Run records, costs, outcomes, and audit trail.</data>
       <data key="d3">G-GOV</data>
+      <data key="d5">artifact</data>
     </node>
     <node id="C-EVOLVE">
       <data key="d0">Component:GovernanceEvolution</data>
       <data key="d1">Self-Evolution Engine</data>
       <data key="d2">Adapts prompts, standards, skills and ontology from telemetry within guards.</data>
       <data key="d3">G-GOV</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-ASSIM">
       <data key="d0">Component:GovernanceEvolution</data>
       <data key="d1">Assimilation Pipeline</data>
       <data key="d2">Scans, triages and absorbs external repositories and capabilities.</data>
       <data key="d3">G-GOV</data>
+      <data key="d5">module</data>
     </node>
     <node id="C-WORKSTN">
       <data key="d0">Component:ExecutionSubstrate</data>
       <data key="d1">Developer Workstation</data>
       <data key="d2">Interactive host for supervised sessions and local models.</data>
       <data key="d3">G-SUB</data>
+      <data key="d5">role</data>
     </node>
     <node id="C-BUILDNODE">
       <data key="d0">Component:ExecutionSubstrate</data>
       <data key="d1">Remote Build Node</data>
       <data key="d2">High-core Linux node to which builds, tests and renders are offloaded.</data>
       <data key="d3">G-SUB</data>
+      <data key="d5">service</data>
     </node>
     <node id="C-VMRUN">
       <data key="d0">Component:ExecutionSubstrate</data>
       <data key="d1">Ephemeral VM Runners</data>
       <data key="d2">Disposable VMs for CI and untrusted execution.</data>
       <data key="d3">G-SUB</data>
+      <data key="d5">service</data>
     </node>
     <node id="C-MODELHOST">
       <data key="d0">Component:ExecutionSubstrate</data>
       <data key="d1">Model Hosts</data>
       <data key="d2">Hosted APIs and local inference servers.</data>
       <data key="d3">G-SUB</data>
+      <data key="d5">service</data>
     </node>
     <edge id="e1" source="L1" target="L2"><data key="d4">NEXT_LEVEL</data></edge>
     <edge id="e2" source="L2" target="L3"><data key="d4">NEXT_LEVEL</data></edge>

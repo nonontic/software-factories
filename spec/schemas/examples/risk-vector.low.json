@@ -1,0 +1,20 @@
+{
+  "technical_complexity": 0.2,
+  "change_impact": 0.15,
+  "security_exposure": 0.05,
+  "business_criticality": 0.3,
+  "verification_confidence": 0.92,
+  "historical_reliability": 0.88,
+  "sources": {
+    "change_impact": {
+      "method": "graph blast radius, 4 hops",
+      "model_version": "1.0.0",
+      "inputs_digest": "sha256:d451a734595a75a2726a90e9fd911b41897f9a5cb9469c27a6be635c5c099881"
+    },
+    "historical_reliability": {
+      "method": "escape rate for similar changes, calibrated",
+      "model_version": "2.3.0",
+      "calibration_bin": "0.8-0.9"
+    }
+  }
+}

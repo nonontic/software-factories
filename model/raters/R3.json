@@ -1,0 +1,54 @@
+{
+ "rater":"R3","method":"run-records",
+ "stages":[
+  {"stage":"intent and specification","level":2,"evidence":[
+   {"claim":"Specs, briefs and plans are human-written and agent-assisted across ~dozens of milestones; planning docs and intent files exist with dated records","grade":"E3"},
+   {"claim":"Intent refinement, anchor sealing and ambiguity checking built with passing tests; no record of it gating a real run unattended","grade":"E1"}],
+   "notes":"No record of machine-drafted intent signed off by exception."},
+  {"stage":"planning","level":2,"evidence":[
+   {"claim":"Agent-drafted phase plans, task DAG and tracker plan files, each accepted by a human before execution (dated plan/checkpoint records)","grade":"E3"},
+   {"claim":"Task DAG planner and dispatcher exist with tests; no record of machine plans executing without human approval","grade":"E1"}]},
+  {"stage":"generation","level":2,"evidence":[
+   {"claim":"Roughly a quarter to a half of commits in agent-heavy repos carry an agent co-author trailer; agents edit in isolated worktrees on bounded tasks","grade":"E3"},
+   {"claim":"Tracker event logs show a coordinator dispatching parallel agents (implementers, hardeners, reviewers) on multi-step work, but dispatch is by an interactive session, not an unattended orchestrator","grade":"E2"},
+   {"claim":"Self-build loop ran twice on real work: one failed after anti-spin halt, one converged red-to-green; human wrote the failing tests and chose the target","grade":"E2"}],
+   "notes":"Not routed by evidence; swarm orchestration not unattended."},
+  {"stage":"verification","level":3,"evidence":[
+   {"claim":"Machine gates (large unit suite, lint/type ratchet, import contracts, coverage floor, security scans) run on every change locally and in hosted CI in several repos; hosted CI runs show ~94% pass of conclusive runs","grade":"E3"},
+   {"claim":"Gates and independent review agents rejected defective work: a review found a critical and several high defects that were fixed before approval; first self-build run halted on failure","grade":"E2"},
+   {"claim":"Humans still read results and decide; mandatory independent review is not enforced by policy","grade":"E2"}],
+   "notes":"Lowest-evidenced L3 claim; discriminating gate records exist but are sparse."},
+  {"stage":"merge","level":2,"evidence":[
+   {"claim":"Essentially all commits authored under the human identity; merges are local branch merges by the human; pull requests where present have no review decision recorded; no policy or risk-score merge","grade":"E3"},
+   {"claim":"Only two commits are attributed to an autonomous committer identity, both inside experiment runs","grade":"E2"}]},
+  {"stage":"release and deployment","level":2,"evidence":[
+   {"claim":"Dozens of version tags and changelogs exist, cut by the human; no hosted workflow in the main factory repo and no release or deployment run records","grade":"E2"},
+   {"claim":"Rollout, canary and rollback capabilities described or built, no operated deployment records","grade":"E1"}],
+   "notes":"Release step is human-driven; at best Level 2."},
+  {"stage":"learning and evolution","level":2,"evidence":[
+   {"claim":"Run journals from failed experiments were curated by a human into fixes that the next run exercised (human edits driven by telemetry)","grade":"E2"},
+   {"claim":"Self-evolution and assimilation engines built with tests; no record of telemetry-driven proposals accepted over time","grade":"E1"}],
+   "notes":"Not mandatory; human curates."}
+ ],
+ "groups":[
+  {"group":"G-INT","k":2,"f":0.4,"score":2.4,"evidence":[{"claim":"Intake via briefs, intent files and plans used repeatedly","grade":"E3"},{"claim":"Specification gate, anchor sealing and contract registry built with tests","grade":"E1"}],"next_level_built":["specification gate","contract registry"],"next_level_missing":["ambiguity gate in a real run record","machine-drafted spec"]},
+  {"group":"G-PLN","k":2,"f":0.5,"score":2.5,"evidence":[{"claim":"Agent-drafted plans accepted by human, repeated","grade":"E3"},{"claim":"Budget governor and halt exercised in real runs","grade":"E2"},{"claim":"DAG planner, orchestrator, router built with tests","grade":"E1"}],"next_level_built":["planner","budget governor"],"next_level_missing":["orchestrator under unattended runs","evidence-based router"]},
+  {"group":"G-GEN","k":3,"f":0.3,"score":3.3,"evidence":[{"claim":"Agent runtime, skills, deterministic generators and provider adapter used constantly","grade":"E3"},{"claim":"Parallel agent dispatch on multi-step work recorded in tracker logs","grade":"E2"},{"claim":"Outcome-routed generator selection not present","grade":"E1"}],"next_level_built":["swarm dispatch","model router"],"next_level_missing":["routing by evidence"]},
+  {"group":"G-VER","k":3,"f":0.4,"score":3.4,"evidence":[{"claim":"Layered gates and static/security analysis run per change, repeated","grade":"E3"},{"claim":"Independent review agents found real defects","grade":"E2"},{"claim":"Test lock manifest and test synthesizer built, no operating record","grade":"E1"}],"next_level_built":["test lock manifest","evaluation harness"],"next_level_missing":["mandatory independent review enforced","gate audit"]},
+  {"group":"G-SAF","k":2,"f":0.5,"score":2.5,"evidence":[{"claim":"Worktree/subprocess isolation and budget halts exercised in real runs","grade":"E2"},{"claim":"Permission hooks and approval policies used daily","grade":"E3"},{"claim":"Container sandbox, kill switch, self-modification guard built with tests","grade":"E1"}],"next_level_built":["kill switch","container sandbox"],"next_level_missing":["sealed gates exercised against a self-modifying run"]},
+  {"group":"G-REL","k":2,"f":0.3,"score":2.3,"evidence":[{"claim":"Hosted CI runs recorded in several repos; tags and changelogs repeated","grade":"E3"},{"claim":"Worktree merger and packager built, not run unattended; no deployment operations record","grade":"E1"}],"next_level_built":["worktree merger","release packager"],"next_level_missing":["policy-based merge","canary and rollback in operation"]},
+  {"group":"G-KNW","k":3,"f":0.2,"score":3.2,"evidence":[{"claim":"Session memory, journals and handoff records written and read every session","grade":"E3"},{"claim":"Code graph index and knowledge graph consulted in agent work","grade":"E2"},{"claim":"Ontology stack built with tests","grade":"E1"}],"next_level_built":["ontology bindings"],"next_level_missing":["knowledge feeding automatic decisions"]},
+  {"group":"G-GOV","k":2,"f":0.4,"score":2.4,"evidence":[{"claim":"Numbered standards enforced by gates, repeated","grade":"E3"},{"claim":"Journals and tracker events as run records, not a queryable ledger with costs and outcomes","grade":"E2"},{"claim":"Self-evolution and assimilation built with tests, no operating record","grade":"E1"}],"next_level_built":["capability registry","assimilation pipeline"],"next_level_missing":["telemetry ledger with rates","accepted evolution proposals"]},
+  {"group":"G-SUB","k":3,"f":0.2,"score":3.2,"evidence":[{"claim":"Workstation, hosted and local model hosts used continuously","grade":"E3"},{"claim":"Remote build node and VM runners used in some runs","grade":"E2"}],"next_level_built":["ephemeral VM runners"],"next_level_missing":["unattended runner fleet with records"]}
+ ],
+ "run_stats":{
+  "main_factory_repo_commits":{"value":314,"how":"git rev-list --count over full history; window about 11 weeks"},
+  "agent_coauthor_share_main":{"value":0.28,"how":"89 commit messages with an agent co-author trailer over 314; trailer use began mid-history so this understates"},
+  "agent_coauthor_share_other_repos":{"value":"0.11 to 0.98","how":"same count across agent-heavy repos (one tool repo 234/240)"},
+  "human_authored_share_main":{"value":0.994,"how":"312 of 314 commits under the human identity; 2 under an autonomous committer identity, both inside experiment runs"},
+  "unreviewed_merge_share":{"value":"not determinable for main repo; no review decisions recorded","how":"main repo has 6 local merge commits all by human and no accessible PR/review data; in one other repo 2 merged PRs, both with empty review decision"},
+  "ci_pass_rate":{"value":0.94,"how":"gh run list latest 30 per repo over 5 repos with workflows: 82 success, 5 failure of 87 conclusive; 4 cancelled and 2 action_required excluded; main factory repo has no hosted runs (local CI only)"},
+  "self_build_runs":{"value":"2 (1 failed, 1 converged)","how":"journal records of unattended boot runs; each with human-written red baseline"},
+  "release_tags":{"value":98,"how":"git tag count in main repo"}
+ }
+}

@@ -182,3 +182,23 @@ noscript p { padding: 1rem; border: 1px solid var(--rule); }
 .steps, .step, .cmd { min-width: 0; }
 .steps { grid-template-columns: minmax(0, 1fr); }
 #md-viewer, [id] { scroll-margin-top: 64px; }
+
+/* round 2 + assessment v2 + natures */
+.r2 { margin: 1rem 0 0; padding-left: 1.2rem; max-width: 80ch; }
+.r2 li { margin: .35rem 0; }
+button.inline { all: unset; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+button.inline:focus-visible { outline: 2px solid var(--accent); }
+.badge { display: inline-block; font: .7rem var(--mono); padding: 0 .45rem; margin-left: .4rem; border: 1px solid var(--ink); border-radius: 999px; vertical-align: 1px; }
+.badge.n-service { background: var(--ink); color: #fff; }
+.twonum { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; }
+.num-card { border: 1px solid var(--ink); background: #fff; padding: 1rem 1.1rem; }
+.num-card .big { font: 700 3rem/1 var(--serif); color: var(--accent); }
+.num-card .big.alt { color: var(--muted); }
+.num-card h3 { margin: .4rem 0 .2rem; }
+.num-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.facts { max-width: 80ch; padding-left: 1.2rem; margin: 0 0 1.5rem; }
+#assessment h3 { margin: 1.5rem 0 .6rem; font-size: 1rem; }
+.fill.lim { background: var(--ink); }
+.range { position: absolute; top: 5px; height: 4px; background: rgba(0,0,0,.45); }
+.legend i.r { width: 14px; height: 4px; background: rgba(0,0,0,.45); margin-left: .9rem; vertical-align: 3px; }
+.fig.wide { max-width: 900px; margin: 1.5rem 0 0; }

@@ -1,0 +1,90 @@
+{
+  "record_id": "LVL-01JEXA0P",
+  "schema_version": "0.1.0",
+  "domain": "text-utils.fixes",
+  "kind": "promotion",
+  "from_level": "L3",
+  "to_level": "L4",
+  "from_stage": 1,
+  "to_stage": 2,
+  "limiting_stages": [],
+  "basis": {
+    "assurance_claim_id": "ASR-L4-TEXTFIX-R5",
+    "round_ids": [
+      "ROUND-0004",
+      "ROUND-0005"
+    ],
+    "spi_results": [
+      {
+        "spi": "false-pass upper bound per category <= 0.10",
+        "met": true,
+        "evidence_id": "EV-01JEX7SEED"
+      },
+      {
+        "spi": "SPRT on shadow escapes accepts p0",
+        "met": true,
+        "evidence_id": "EV-01JEX9SPRT"
+      }
+    ]
+  },
+  "sprt": {
+    "p0": 0.01,
+    "p1": 0.05,
+    "alpha": 0.05,
+    "beta": 0.05,
+    "n": 112,
+    "failures": 1,
+    "llr": -2.9685,
+    "accept_boundary": -2.9444,
+    "reject_boundary": 2.9444,
+    "decision": "accept-h0"
+  },
+  "automatic": false,
+  "signed_by": [
+    {
+      "role": "accountable-owner",
+      "principal": "principal-0007",
+      "at": "2026-12-04T16:30:00Z",
+      "signature": {
+        "alg": "ed25519",
+        "key_id": "owner-key-0007",
+        "sig": "c2lnbmF0dXJlLXByb21vdGlvbg=="
+      }
+    },
+    {
+      "role": "assessor",
+      "principal": "principal-0311",
+      "at": "2026-12-04T15:10:00Z",
+      "signature": {
+        "alg": "ed25519",
+        "key_id": "assessor-key-0311",
+        "sig": "c2lnbmF0dXJlLWFzc2Vzc29y"
+      }
+    }
+  ],
+  "configuration": {
+    "spec_version": "1.2.0",
+    "contract_versions": {
+      "text-utils-api": "2.0.1"
+    },
+    "lock_digest": "sha256:3de4ec6d5e4c94ccc7266cb1deb45d433f2c96000f63c395a301c1b75ab037fc",
+    "policy_version": "3.1.0",
+    "constitution_digest": "sha256:4220bfc821b6abfa39f9524c6a18a0b4daa657776c53750b35a9fdc712a2e819",
+    "gate_set_digest": "sha256:9233af55cb65ff306ab4656c5af1437e54e6bc583a9098f62696f65f9588bc78",
+    "ontology_version": "0.4.0",
+    "model_ids": [
+      "provider-a/large-2026-10-01",
+      "provider-b/medium-2026-09-15"
+    ],
+    "plan_id": "PLAN-01JEX5Q8Z3",
+    "commit": "4f2a9c1e7b3d"
+  },
+  "rationale": "Stage 1 exit thresholds met for two rounds; rollback and halt drills passed; residual doubts accepted by owner.",
+  "effective_at": "2026-12-05T00:00:00Z",
+  "expires_on_change_of": [
+    "model_ids",
+    "policy_version",
+    "constitution_digest",
+    "gate_set_digest"
+  ]
+}

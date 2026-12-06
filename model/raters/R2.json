@@ -1,0 +1,78 @@
+{
+  "rater": "R2",
+  "method": "code-inspection",
+  "operational_level": 2,
+  "limiting_stages": ["intent and specification"],
+  "stages": [
+    {"stage": "intent and specification", "level": 2, "evidence": [
+      {"claim": "Intent is human-written as briefs and phase context documents across dozens of repositories; agents then execute bounded work from it", "grade": "E3"},
+      {"claim": "A specification gate with ambiguity scoring, an intent anchor and an intent refiner exist in the factory platform with passing unit suites, but no record shows them on the normal path for real work", "grade": "E1"},
+      {"claim": "Phase specification documents produced by the planning workflow carry no ambiguity score or gate verdict", "grade": "E2"}
+    ], "notes": "Machine ambiguity checking is built but not wired into normal operation; stage stays at Level 2 and caps the factory."},
+    {"stage": "planning", "level": 3, "evidence": [
+      {"claim": "Planner agents produce dependency-ordered phase plans (hundreds of plan records across about thirty repositories) checked by a plan-checker agent before a human accepts them", "grade": "E3"},
+      {"claim": "Platform planner builds a disjoint task DAG with wave validation and budget limits; exercised only in unit tests", "grade": "E1"}
+    ], "notes": "Not Level 4: no unattended planning under an enforced budget in normal operation."},
+    {"stage": "generation", "level": 3, "evidence": [
+      {"claim": "Orchestrator dispatches parallel executor and hardener agents in waves under supervised sessions, with per-task progress events and completion summaries", "grade": "E3"},
+      {"claim": "Platform repair loop ran a real self-build twice through a CLI agent provider: one halted by anti-spinning, one produced a passing patch on a factory branch", "grade": "E2"},
+      {"claim": "Model tier is chosen by static policy enforced by a hook, not by outcome evidence; an evidence-based router exists only with unit tests", "grade": "E1"}
+    ], "notes": "Level 4 needs evidence-based routing in operation."},
+    {"stage": "verification", "level": 3, "evidence": [
+      {"claim": "Verifier agents grade each phase against must-haves; several phases returned human-needed rather than passed", "grade": "E3"},
+      {"claim": "Fresh-context code review agents report findings by severity; most reviews found issues, many with critical findings, which shows the gates discriminate", "grade": "E3"},
+      {"claim": "Local CI script runs lint, type ratchet, import contracts, coverage floor and tests behind one command", "grade": "E2"},
+      {"claim": "Independent review is mandatory only in a minority of repository workflow configs", "grade": "E2"}
+    ], "notes": "Level 4 requires review to be mandatory everywhere; it is optional in most configs."},
+    {"stage": "merge", "level": 3, "evidence": [
+      {"claim": "Agent changes reach mainline only after machine verification and an interactive human approval in the session or a human-merged pull request", "grade": "E3"},
+      {"claim": "Platform approval command merged a factory branch after the self-modification guard refused an over-broad diff", "grade": "E2"}
+    ], "notes": "No risk-scored merge policy."},
+    {"stage": "release and deployment", "level": 3, "evidence": [
+      {"claim": "Release skills and packaging scripts run gates, version, tag and build artifacts on human request; many tagged releases across active repositories", "grade": "E3"},
+      {"claim": "Platform release packager and cluster operator exist with unit suites only; no canary or automatic rollback is operated", "grade": "E1"}
+    ], "notes": "Most outputs are tools and libraries with no running deployment to operate; deployment automation is not exercised."},
+    {"stage": "learning and evolution", "level": 2, "evidence": [
+      {"claim": "Humans edit skills, standards and agent instructions directly; one skill update folded review-derived bug classes back into the library", "grade": "E2"},
+      {"claim": "Telemetry miner, policy adapter, standards and ontology evolvers and gate lock exist with passing tests, but no run-telemetry log or adaptive policy file exists in operation", "grade": "E1"}
+    ], "notes": "Telemetry-driven curation is not operated."}
+  ],
+  "groups": [
+    {"group": "G-INT", "k": 2, "f": 0.7, "score": 2.7,
+     "evidence": [{"claim": "Human-written intent drives delegated agent work across many repositories", "grade": "E3"}, {"claim": "Specification gate, intent anchor and refiner with tests", "grade": "E1"}],
+     "next_level_built": ["ambiguity-scoring specification gate", "intent anchor and refiner", "schema registry"],
+     "next_level_missing": ["ambiguity gate wired into the normal path with rejection records"]},
+    {"group": "G-PLN", "k": 3, "f": 0.5, "score": 3.5,
+     "evidence": [{"claim": "Planner and plan-checker agents with wave orchestration in routine use", "grade": "E3"}, {"claim": "Budget governor halted real runs on iteration and call limits", "grade": "E2"}, {"claim": "Evidence-based model router with tests", "grade": "E1"}],
+     "next_level_built": ["budget governor", "task DAG planner", "evidence-based router"],
+     "next_level_missing": ["routing decisions driven by recorded outcomes", "unattended planning under budget in operation"]},
+    {"group": "G-GEN", "k": 3, "f": 0.5, "score": 3.5,
+     "evidence": [{"claim": "Parallel executor agents under an orchestrator, skill library loaded on demand, deterministic generators", "grade": "E3"}, {"claim": "Provider adapter with CLI agent provider and deterministic mock", "grade": "E2"}],
+     "next_level_built": ["provider adapter with mock", "outcome-aware router module"],
+     "next_level_missing": ["generator or model selection by measured outcome in operation"]},
+    {"group": "G-VER", "k": 3, "f": 0.7, "score": 3.7,
+     "evidence": [{"claim": "Verifier and fresh-context review agents reject or flag defective work", "grade": "E3"}, {"claim": "Red baseline and test lock enforced in a real self-build run", "grade": "E2"}, {"claim": "Local CI gate with lint, typing ratchet, coverage floor; security and SBOM tooling", "grade": "E2"}, {"claim": "Test synthesizer from spec", "grade": "E1"}],
+     "next_level_built": ["test lock manifest", "test synthesizer", "evaluation harness", "independent review agents"],
+     "next_level_missing": ["independent review mandatory on every change"]},
+    {"group": "G-SAF", "k": 2, "f": 0.9, "score": 2.9,
+     "evidence": [{"claim": "Permission and policy hooks run on every agent tool call", "grade": "E3"}, {"claim": "Self-modification guard refused a merge in a real run", "grade": "E2"}, {"claim": "Cross-process kill switch, copy-on-write and VM sandboxes with fail-closed defaults", "grade": "E1"}],
+     "next_level_built": ["kill switch", "execution sandbox", "self-modification guard", "policy engine"],
+     "next_level_missing": ["sandboxed execution on the normal path (real runs used host execution)"]},
+    {"group": "G-REL", "k": 2, "f": 0.8, "score": 2.8,
+     "evidence": [{"claim": "Worktree-based parallel integration and scripted release packaging in routine use", "grade": "E3"}, {"claim": "Local CI and documentation verification gates run before pushing", "grade": "E2"}, {"claim": "Hosted CI disabled; VM runner scripts and cluster operator exist", "grade": "E1"}],
+     "next_level_built": ["worktree merger", "release packager", "documentation sync", "VM runner CI scripts"],
+     "next_level_missing": ["CI replaying gates on every change", "deployment with human approval and rollback"]},
+    {"group": "G-KNW", "k": 3, "f": 0.4, "score": 3.4,
+     "evidence": [{"claim": "Code graph index consulted before file reads via instructions and hooks in indexed repositories", "grade": "E3"}, {"claim": "Durable session memory, checkpoints and handoff records", "grade": "E3"}, {"claim": "Knowledge graph outputs built for several repositories", "grade": "E2"}, {"claim": "Ontology stack with reasoner and query tooling", "grade": "E1"}],
+     "next_level_built": ["ontology stack", "knowledge graph builders"],
+     "next_level_missing": ["knowledge graph indexing contracts and capabilities consulted automatically by the pipeline"]},
+    {"group": "G-GOV", "k": 2, "f": 0.8, "score": 2.8,
+     "evidence": [{"claim": "Numbered standards enforced by a compliance script", "grade": "E2"}, {"claim": "Capability registry verified by proof commands", "grade": "E2"}, {"claim": "Agent progress event logs per task", "grade": "E2"}, {"claim": "Run telemetry ledger, telemetry exporters, self-evolution engine, assimilation pipeline", "grade": "E1"}],
+     "next_level_built": ["telemetry ledger", "self-evolution engine", "assimilation pipeline", "capability registry"],
+     "next_level_missing": ["run telemetry recorded in operation and used for human curation"]},
+    {"group": "G-SUB", "k": 3, "f": 0.4, "score": 3.4,
+     "evidence": [{"claim": "Builds and tests routinely offloaded to a remote high-core build node", "grade": "E3"}, {"claim": "Hosted model APIs used daily; local inference servers exercised", "grade": "E2"}, {"claim": "Disposable VM runner tooling", "grade": "E1"}],
+     "next_level_built": ["ephemeral VM runners"],
+     "next_level_missing": ["VM runners operated for CI and untrusted execution"]}
+  ]
+}

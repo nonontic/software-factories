@@ -1,0 +1,109 @@
+{
+  "plan_id": "PLAN-01JEX5Q8Z3",
+  "schema_version": "0.1.0",
+  "spec_ref": {
+    "id": "SPEC-01JEX6A1B2",
+    "version": "1.2.0",
+    "digest": "sha256:655f40357d3c5b6567c1ea1b42f8e882a9a9bf014c3e20def72b5be13e21eef1"
+  },
+  "created_by": {
+    "kind": "component",
+    "id": "planner-1",
+    "component": "C-PLANNER"
+  },
+  "created_at": "2026-12-01T10:03:00Z",
+  "tasks": [
+    {
+      "id": "synthesize_tests",
+      "kind": "synthesize-tests",
+      "deps": [],
+      "criteria_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005"
+      ]
+    },
+    {
+      "id": "lock_tests",
+      "kind": "lock-tests",
+      "deps": [
+        "synthesize_tests"
+      ]
+    },
+    {
+      "id": "generate:fizzbuzz",
+      "kind": "generate",
+      "deps": [
+        "lock_tests"
+      ],
+      "description": "implement fizzbuzz",
+      "criteria_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005"
+      ],
+      "verify_command": "make verify",
+      "files_scope": [
+        "src/fizzbuzz.py"
+      ],
+      "budget": {
+        "tokens": 60000,
+        "seconds": 900,
+        "attempts": 4,
+        "tool_calls": 80,
+        "money": 1.5,
+        "currency": "USD"
+      },
+      "model_tier": "medium",
+      "estimated_horizon_minutes": 12
+    },
+    {
+      "id": "verify",
+      "kind": "verify",
+      "deps": [
+        "generate:fizzbuzz"
+      ],
+      "verify_command": "make verify"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "deps": [
+        "verify"
+      ]
+    },
+    {
+      "id": "package",
+      "kind": "package",
+      "deps": [
+        "review"
+      ]
+    }
+  ],
+  "order": [
+    "synthesize_tests",
+    "lock_tests",
+    "generate:fizzbuzz",
+    "verify",
+    "review",
+    "package"
+  ],
+  "run_budget": {
+    "tokens": 150000,
+    "seconds": 3600,
+    "money": 5.0
+  },
+  "checker": {
+    "verdict": "pass",
+    "issues": [],
+    "by": {
+      "kind": "component",
+      "id": "plan-checker-1",
+      "component": "C-PLANNER"
+    }
+  }
+}

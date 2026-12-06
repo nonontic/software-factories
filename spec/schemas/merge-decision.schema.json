@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/merge-decision.schema.json",
+  "title": "Merge decision",
+  "description": "Decision of the merge policy for one change. Prohibitions are evaluated before any score (SF-GOV-001); each dimension is checked against its own threshold (SF-GOV-002).",
+  "type": "object",
+  "properties": {
+    "decision_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "change_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "domain": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/domainId"
+    },
+    "policy_version": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/semver"
+    },
+    "mode": {
+      "enum": [
+        "shadow",
+        "authority"
+      ],
+      "description": "shadow: computed but a human decides; authority: the decision is enacted."
+    },
+    "touched_paths_digest": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+    },
+    "prohibitions_hit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "rule",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "vector": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/risk-vector.schema.json"
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "max": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "min": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "required": [
+        "max",
+        "min"
+      ],
+      "additionalProperties": false
+    },
+    "failing_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "enum": [
+              "technical_complexity",
+              "change_impact",
+              "security_exposure",
+              "business_criticality",
+              "verification_confidence",
+              "historical_reliability"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "comparator": {
+            "enum": [
+              "<=",
+              ">="
+            ]
+          }
+        },
+        "required": [
+          "dimension",
+          "value",
+          "limit",
+          "comparator"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gates_passed": {
+      "type": "boolean"
+    },
+    "review_passed": {
+      "type": "boolean"
+    },
+    "reversibility_class": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/reversibilityClass"
+    },
+    "action": {
+      "enum": [
+        "auto-merge",
+        "escalate",
+        "reject"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_decision": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "enum": [
+            "merge",
+            "reject",
+            "rework"
+          ]
+        },
+        "by": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+        },
+        "at": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+        },
+        "agrees_with_policy": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "decision",
+        "by",
+        "at"
+      ],
+      "additionalProperties": false
+    },
+    "decided_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "decided_by": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+    }
+  },
+  "required": [
+    "decision_id",
+    "schema_version",
+    "change_id",
+    "domain",
+    "policy_version",
+    "mode",
+    "prohibitions_hit",
+    "vector",
+    "thresholds",
+    "failing_dimensions",
+    "gates_passed",
+    "reversibility_class",
+    "action",
+    "decided_at",
+    "decided_by"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "prohibitions_hit": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "enum": [
+              "escalate",
+              "reject"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "failing_dimensions": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "enum": [
+              "escalate",
+              "reject"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "gates_passed": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "const": "reject"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reversibility_class": {
+            "const": "R3"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "action": {
+            "enum": [
+              "escalate",
+              "reject"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "shadow"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "human_decision"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "decided_by": {
+          "properties": {
+            "kind": {
+              "const": "component"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

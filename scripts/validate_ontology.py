@@ -23,6 +23,7 @@ def load(name):
 
 def main():
     graphs = {n: load(n) for n in FILES}
+    graphs["competency/example_assurance_case"] = load("competency/example_assurance_case")
     for n, g in graphs.items():
         print(f"{n}.ttl: {len(g)} triples")
     print("total triples:", sum(len(g) for g in graphs.values()))
@@ -56,7 +57,7 @@ def main():
         ok = False
 
     # SHACL
-    data = graphs["instances"]
+    data = graphs["instances"] + graphs["competency/example_assurance_case"]
     conforms, _, report = validate(data, shacl_graph=graphs["shapes"], ont_graph=onto,
                                    inference="rdfs", abort_on_first=False)
     print("SHACL conforms:", conforms)
@@ -64,6 +65,7 @@ def main():
         print(report)
         ok = False
 
+    data = graphs["instances"]
     comps = set(data.subjects(RDF.type, SF.FactoryComponent)) | {
         s for s, _, o in data.triples((None, SF.memberOfGroup, None))}
     rels = sum(1 for s, p, o in data if str(p).startswith(str(SF)) and p not in (SF.memberOfGroup, SF.nextLevel, SF.humanRole, SF.levelNumber))

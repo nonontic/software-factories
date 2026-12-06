@@ -1,0 +1,53 @@
+{
+  "decision_id": "MD-BAD2",
+  "schema_version": "0.1.0",
+  "change_id": "CHG-01JEX6E9",
+  "domain": "text-utils.fixes",
+  "policy_version": "3.1.0",
+  "mode": "authority",
+  "touched_paths_digest": "sha256:d9055e77fa687609a43b708c856fabe9d838a7e64926b388ca2216c7e1d4a8ea",
+  "prohibitions_hit": [],
+  "vector": {
+    "technical_complexity": 0.2,
+    "change_impact": 0.15,
+    "security_exposure": 0.05,
+    "business_criticality": 0.3,
+    "verification_confidence": 0.92,
+    "historical_reliability": 0.88
+  },
+  "thresholds": {
+    "max": {
+      "technical_complexity": 0.6,
+      "change_impact": 0.5,
+      "security_exposure": 0.3,
+      "business_criticality": 0.5
+    },
+    "min": {
+      "verification_confidence": 0.8,
+      "historical_reliability": 0.7
+    }
+  },
+  "failing_dimensions": [
+    {
+      "dimension": "security_exposure",
+      "value": 0.7,
+      "limit": 0.3,
+      "comparator": "<="
+    }
+  ],
+  "gates_passed": true,
+  "review_passed": true,
+  "reversibility_class": "R1",
+  "action": "auto-merge",
+  "reasons": [
+    "no prohibition hit",
+    "all six dimensions within thresholds",
+    "R1: traffic-routed, rollback restores"
+  ],
+  "decided_at": "2026-12-01T10:20:44Z",
+  "decided_by": {
+    "kind": "component",
+    "id": "merge-policy-1",
+    "component": "C-POLICY"
+  }
+}

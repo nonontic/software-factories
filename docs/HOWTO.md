@@ -25,32 +25,19 @@ All commands run from the repository root. After any model change, finish with `
 
 ## Re-assess an estate
 
-Method, as used for the paper:
+Method, as used for the paper (full rules in [`model/RUBRIC.md`](../model/RUBRIC.md)):
 
 1. Survey: map every repository or system to the canonical components in `components.json`. Record evidence in generic terms; never name the surveyed projects.
-2. Score each group 1.0-5.0 against `docs/LEVELS.md`. Credit only running evidence (tests passing, logs, run history), not documentation.
-3. Set a `target` per group, list `evidence` and `gaps`.
-4. Set `overall_level` as a summary, capped by the weakest hard gate (for example mandatory human merge approval caps at L3).
-5. List `blockers_to_next_level` and `cross_cutting` observations.
+2. Have at least three raters score the subject blind to each other, preferably by different methods (survey notes, code inspection, run records). Each rater writes `model/raters/R<n>.json` in the rubric's format: an integer level per mandatory stage and a fractional score (k + f) per group, with every evidence item graded E0 to E3. E0 (claimed only) never counts.
+3. Keep the hand-maintained context (subject, targets, gaps, cross-cutting findings, blockers) in `model/assessment_context.json`.
+4. Generate the assessment; never hand-edit it:
 
-Schema of `model/assessment.json`:
+       python3 scripts/consolidate_assessment.py
 
-    {
-      "schema_version": "1.0.0",
-      "subject": "anonymized description of the estate",
-      "method": "how it was surveyed and what counts as evidence",
-      "overall_level": 2.9,
-      "overall_label": "Late Level 2 / early Level 3: ...",
-      "horizon_target": 5,
-      "per_group": [
-        {"group": "G-INT", "level": 2.6, "target": 4,
-         "evidence": ["generic strings"], "gaps": ["generic strings"]}
-      ],
-      "cross_cutting": ["..."],
-      "blockers_to_next_level": ["..."]
-    }
+   It computes stage and group medians, rater agreement (Krippendorff's alpha) and the **operational autonomy level**, which is the minimum over mandatory stages. It lists stage disagreements and group spreads above 1.0 as `adjudication: pending` until a person decides.
+5. Report two numbers, never one: the operational level (an integer) and the component maturity profile. The profile mean is a maturity statistic, not a level.
 
-`scripts/check_model.py` verifies each `group` exists and each `level` is within 1.0-5.0. Group ids must come from the model.
+`scripts/check_model.py` validates `model/assessment.json` (schema version 2). It rejects an `overall_level` key, and it checks that the operational level equals the minimum of the mandatory stage medians. `scripts/verify.sh` re-runs the consolidation with `--check`, so the file cannot drift from the rater files.
 
 ## Extend the ontology
 

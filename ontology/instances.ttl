@@ -74,196 +74,235 @@ inst:C-INTAKE a owl:NamedIndividual, sf:IntentIntake ;
     rdfs:label "Intent Intake" ;
     dct:identifier "C-INTAKE" ;
     dct:description "Accepts goals as issues, briefs or prompts and normalizes them." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-INT .
 inst:C-SPECGATE a owl:NamedIndividual, sf:SpecificationGate ;
     rdfs:label "Specification Gate" ;
     dct:identifier "C-SPECGATE" ;
     dct:description "Rejects ambiguous specs; scores ambiguity and demands acceptance criteria." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-INT .
 inst:C-CONTRACT a owl:NamedIndividual, sf:ContractSchemaRegistry ;
     rdfs:label "Contract & Schema Registry" ;
     dct:identifier "C-CONTRACT" ;
     dct:description "Versioned interface contracts, schemas and API shapes that tasks produce and consume." ;
+    sf:architecturalNature "artifact" ;
     sf:memberOfGroup inst:G-INT .
 inst:C-PLANNER a owl:NamedIndividual, sf:Planner ;
     rdfs:label "Planner" ;
     dct:identifier "C-PLANNER" ;
     dct:description "Builds a task DAG with interfaces, failing tests and verify commands per task." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-PLN .
 inst:C-ORCH a owl:NamedIndividual, sf:SwarmOrchestrator ;
     rdfs:label "Swarm Orchestrator" ;
     dct:identifier "C-ORCH" ;
     dct:description "Dispatches tasks to parallel agents, races candidates, collects winners." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-PLN .
 inst:C-ROUTER a owl:NamedIndividual, sf:ModelRouter ;
     rdfs:label "Model Router" ;
     dct:identifier "C-ROUTER" ;
     dct:description "Chooses model tier and reasoning effort per task to balance cost and quality." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-PLN .
 inst:C-BUDGET a owl:NamedIndividual, sf:BudgetGovernor ;
     rdfs:label "Budget Governor" ;
     dct:identifier "C-BUDGET" ;
     dct:description "Enforces token, time, call and money budgets per task and run." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-PLN .
 inst:C-AGENT a owl:NamedIndividual, sf:AgentRuntime ;
     rdfs:label "Agent Runtime" ;
     dct:identifier "C-AGENT" ;
     dct:description "Tool-using LLM agent loop that edits files and runs commands." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-GEN .
 inst:C-LLM a owl:NamedIndividual, sf:ModelProviderAdapter ;
     rdfs:label "Model Provider Adapter" ;
     dct:identifier "C-LLM" ;
     dct:description "Uniform interface over hosted and local model providers, with a deterministic mock." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-GEN .
 inst:C-SKILLS a owl:NamedIndividual, sf:SkillLibrary ;
     rdfs:label "Skill Library" ;
     dct:identifier "C-SKILLS" ;
     dct:description "Packaged procedures (how to plan, test, release, review) loaded into agent context on demand." ;
+    sf:architecturalNature "artifact" ;
     sf:memberOfGroup inst:G-GEN .
 inst:C-CODEGEN a owl:NamedIndividual, sf:DeterministicGenerators ;
     rdfs:label "Deterministic Generators" ;
     dct:identifier "C-CODEGEN" ;
     dct:description "Non-LLM emitters: scaffolders, diagram renderers, schema and doc generators." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-GEN .
 inst:C-TESTSYN a owl:NamedIndividual, sf:TestSynthesizer ;
     rdfs:label "Test Synthesizer" ;
     dct:identifier "C-TESTSYN" ;
     dct:description "Derives tests from acceptance criteria before implementation exists." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-VER .
 inst:C-TESTLOCK a owl:NamedIndividual, sf:TestLockManifest ;
     rdfs:label "Test Lock Manifest" ;
     dct:identifier "C-TESTLOCK" ;
     dct:description "Content hashes of the oracle tests so generators cannot weaken them." ;
+    sf:architecturalNature "artifact" ;
     sf:memberOfGroup inst:G-VER .
 inst:C-GATES a owl:NamedIndividual, sf:LayeredVerificationGates ;
     rdfs:label "Layered Verification Gates" ;
     dct:identifier "C-GATES" ;
     dct:description "Smoke, unit, integration, system, perf, security tiers behind one verify command." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-VER .
 inst:C-STATIC a owl:NamedIndividual, sf:StaticSecurityAnalysis ;
     rdfs:label "Static & Security Analysis" ;
     dct:identifier "C-STATIC" ;
     dct:description "AST policy checks, secret scanning, dependency audit, SBOM, lint." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-VER .
 inst:C-REVIEW a owl:NamedIndividual, sf:IndependentReviewAgents ;
     rdfs:label "Independent Review Agents" ;
     dct:identifier "C-REVIEW" ;
     dct:description "Fresh-context reviewers and multi-lens audits that do not share the author's assumptions." ;
+    sf:architecturalNature "role" ;
     sf:memberOfGroup inst:G-VER .
 inst:C-EVAL a owl:NamedIndividual, sf:EvaluationHarness ;
     rdfs:label "Evaluation Harness" ;
     dct:identifier "C-EVAL" ;
     dct:description "Benchmarks and scored evals with trustworthy ground truth." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-VER .
 inst:C-SANDBOX a owl:NamedIndividual, sf:ExecutionSandbox ;
     rdfs:label "Execution Sandbox" ;
     dct:identifier "C-SANDBOX" ;
     dct:description "Offline-by-default containers or VMs for generated code." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-SAF .
 inst:C-KILL a owl:NamedIndividual, sf:KillSwitch ;
     rdfs:label "Kill Switch" ;
     dct:identifier "C-KILL" ;
     dct:description "Cross-process sentinel that halts every agent and pipeline." ;
+    sf:architecturalNature "policy" ;
     sf:memberOfGroup inst:G-SAF .
 inst:C-SELFGUARD a owl:NamedIndividual, sf:SelfModificationGuard ;
     rdfs:label "Self-Modification Guard" ;
     dct:identifier "C-SELFGUARD" ;
     dct:description "Sealed gates the factory may not edit when it modifies itself." ;
+    sf:architecturalNature "policy" ;
     sf:memberOfGroup inst:G-SAF .
 inst:C-POLICY a owl:NamedIndividual, sf:PermissionPolicyEngine ;
     rdfs:label "Permission & Policy Engine" ;
     dct:identifier "C-POLICY" ;
     dct:description "Tool permissions, hooks, approval policies and trust boundaries." ;
+    sf:architecturalNature "policy" ;
     sf:memberOfGroup inst:G-SAF .
 inst:C-MERGER a owl:NamedIndividual, sf:WorktreeMerger ;
     rdfs:label "Worktree Merger" ;
     dct:identifier "C-MERGER" ;
     dct:description "Integrates parallel candidate branches; resolves or rejects conflicts." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-REL .
 inst:C-CI a owl:NamedIndividual, sf:CIRunners ;
     rdfs:label "CI Runners" ;
     dct:identifier "C-CI" ;
     dct:description "Hosted and self-hosted runners that replay the verify gates on every change." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-REL .
 inst:C-PACKAGER a owl:NamedIndividual, sf:ReleasePackager ;
     rdfs:label "Release Packager" ;
     dct:identifier "C-PACKAGER" ;
     dct:description "Builds versioned artifacts, binaries, changelogs and release notes." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-REL .
 inst:C-DOCSYNC a owl:NamedIndividual, sf:DocumentationSync ;
     rdfs:label "Documentation Sync" ;
     dct:identifier "C-DOCSYNC" ;
     dct:description "Regenerates facts, docs and diagrams from the code so they cannot drift." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-REL .
 inst:C-DEPLOY a owl:NamedIndividual, sf:DeploymentOperations ;
     rdfs:label "Deployment & Operations" ;
     dct:identifier "C-DEPLOY" ;
     dct:description "Rollout, monitoring of running software, rollback." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-REL .
 inst:C-ONTO a owl:NamedIndividual, sf:OntologyStack ;
     rdfs:label "Ontology Stack" ;
     dct:identifier "C-ONTO" ;
     dct:description "Four-tier ontology: upper (BFO), mid-level, domain, and graph/schema bindings." ;
+    sf:architecturalNature "artifact" ;
     sf:memberOfGroup inst:G-KNW .
 inst:C-KG a owl:NamedIndividual, sf:KnowledgeGraph ;
     rdfs:label "Knowledge Graph" ;
     dct:identifier "C-KG" ;
     dct:description "Property graph of artifacts, components, requirements and their relations." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-KNW .
 inst:C-CODEIDX a owl:NamedIndividual, sf:CodeGraphIndex ;
     rdfs:label "Code Graph Index" ;
     dct:identifier "C-CODEIDX" ;
     dct:description "Symbol and call graph of repositories for retrieval before reading files." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-KNW .
 inst:C-MEMORY a owl:NamedIndividual, sf:SessionMemoryHandoff ;
     rdfs:label "Session Memory & Handoff" ;
     dct:identifier "C-MEMORY" ;
     dct:description "Durable memory, journals and handoff records across sessions and agents." ;
+    sf:architecturalNature "artifact" ;
     sf:memberOfGroup inst:G-KNW .
 inst:C-STANDARDS a owl:NamedIndividual, sf:StandardsTenets ;
     rdfs:label "Standards & Tenets" ;
     dct:identifier "C-STANDARDS" ;
     dct:description "Numbered engineering standards and principles that gates enforce." ;
+    sf:architecturalNature "policy" ;
     sf:memberOfGroup inst:G-GOV .
 inst:C-CAPREG a owl:NamedIndividual, sf:CapabilityRegistry ;
     rdfs:label "Capability Registry" ;
     dct:identifier "C-CAPREG" ;
     dct:description "Machine-readable truth of what the factory can do, each claim with a proof command." ;
+    sf:architecturalNature "artifact" ;
     sf:memberOfGroup inst:G-GOV .
 inst:C-TELEMETRY a owl:NamedIndividual, sf:TelemetryLedger ;
     rdfs:label "Telemetry & Ledger" ;
     dct:identifier "C-TELEMETRY" ;
     dct:description "Run records, costs, outcomes, and audit trail." ;
+    sf:architecturalNature "artifact" ;
     sf:memberOfGroup inst:G-GOV .
 inst:C-EVOLVE a owl:NamedIndividual, sf:SelfEvolutionEngine ;
     rdfs:label "Self-Evolution Engine" ;
     dct:identifier "C-EVOLVE" ;
     dct:description "Adapts prompts, standards, skills and ontology from telemetry within guards." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-GOV .
 inst:C-ASSIM a owl:NamedIndividual, sf:AssimilationPipeline ;
     rdfs:label "Assimilation Pipeline" ;
     dct:identifier "C-ASSIM" ;
     dct:description "Scans, triages and absorbs external repositories and capabilities." ;
+    sf:architecturalNature "module" ;
     sf:memberOfGroup inst:G-GOV .
 inst:C-WORKSTN a owl:NamedIndividual, sf:DeveloperWorkstation ;
     rdfs:label "Developer Workstation" ;
     dct:identifier "C-WORKSTN" ;
     dct:description "Interactive host for supervised sessions and local models." ;
+    sf:architecturalNature "role" ;
     sf:memberOfGroup inst:G-SUB .
 inst:C-BUILDNODE a owl:NamedIndividual, sf:RemoteBuildNode ;
     rdfs:label "Remote Build Node" ;
     dct:identifier "C-BUILDNODE" ;
     dct:description "High-core Linux node to which builds, tests and renders are offloaded." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-SUB .
 inst:C-VMRUN a owl:NamedIndividual, sf:EphemeralVMRunners ;
     rdfs:label "Ephemeral VM Runners" ;
     dct:identifier "C-VMRUN" ;
     dct:description "Disposable VMs for CI and untrusted execution." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-SUB .
 inst:C-MODELHOST a owl:NamedIndividual, sf:ModelHosts ;
     rdfs:label "Model Hosts" ;
     dct:identifier "C-MODELHOST" ;
     dct:description "Hosted APIs and local inference servers." ;
+    sf:architecturalNature "service" ;
     sf:memberOfGroup inst:G-SUB .
 
 inst:C-INTAKE sf:feeds inst:C-SPECGATE .

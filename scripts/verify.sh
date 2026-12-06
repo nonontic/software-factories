@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One command that checks everything in this repository.
-# Usage: scripts/verify.sh [--only model|ontology|graph|sample|diagrams]
+# Usage: scripts/verify.sh [--only model|ontology|graph|sample|spec|diagrams]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ONLY="${2:-}"; [[ "${1:-}" == "--only" ]] || ONLY=""
@@ -10,6 +10,7 @@ step() { local name="$1"; shift; echo "== $name"; if "$@"; then echo "   PASS $n
 
 if run model; then
   step "model integrity" python3 scripts/check_model.py
+  step "assessment consolidated from raters" python3 scripts/consolidate_assessment.py --check
 fi
 if run graph; then
   step "cypher in sync with model" bash -c 'python3 scripts/gen_cypher.py --check'
@@ -17,9 +18,13 @@ if run graph; then
 fi
 if run ontology; then
   step "ontology parse + reasoning path + SHACL" uv run --quiet --with rdflib --with pyshacl python scripts/validate_ontology.py
+  step "ontology competency questions" uv run --quiet --with rdflib --with pyshacl python scripts/competency.py
 fi
 if run sample; then
   step "sample tests" bash -c 'cd sample && PYTHONPATH=src uv run --quiet --no-project --with pytest python -m pytest -q'
+fi
+if run spec; then
+  step "spec schemas and traceability" uv run --quiet --with jsonschema python scripts/check_spec.py
 fi
 if run diagrams; then
   if python3 -c 'import diagrams_as_code' 2>/dev/null; then

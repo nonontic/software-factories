@@ -131,6 +131,22 @@ Autonomy-level decision points (`AutonomyLevel.approval_stages`):
 
 Seams are injectable (generator, approver callback, clock, ledger, kill switch), so the whole loop is testable offline and deterministically.
 
+## Architectural nature of the components
+
+The 39 components are logical building blocks, not 39 services. Each carries a `nature` in `model/components.json`:
+
+| Nature | Count | Meaning | Components |
+|---|---|---|---|
+| service | 8 | An independently deployable runtime process or hosted system with its own lifecycle. | C-ORCH, C-AGENT, C-SANDBOX, C-CI, C-KG, C-BUILDNODE, C-VMRUN, C-MODELHOST |
+| module | 18 | Code that lives inside a service or library; not deployed on its own. | C-INTAKE, C-SPECGATE, C-PLANNER, C-ROUTER, C-BUDGET, C-LLM, C-CODEGEN, C-TESTSYN, C-GATES, C-STATIC, C-EVAL, C-MERGER, C-PACKAGER, C-DOCSYNC, C-DEPLOY, C-CODEIDX, C-EVOLVE, C-ASSIM |
+| artifact | 7 | A record or data object with an integrity mechanism, such as a lock manifest or ledger entries. | C-CONTRACT, C-SKILLS, C-TESTLOCK, C-ONTO, C-MEMORY, C-CAPREG, C-TELEMETRY |
+| policy | 4 | A declarative rule or governance mechanism enforced by other components. | C-KILL, C-SELFGUARD, C-POLICY, C-STANDARDS |
+| role | 2 | A logical responsibility that a human or an agent fills. | C-REVIEW, C-WORKSTN |
+
+Only 8 are services: Swarm Orchestrator (C-ORCH), Agent Runtime (C-AGENT), Execution Sandbox (C-SANDBOX), CI Runners (C-CI), Knowledge Graph (C-KG), Remote Build Node (C-BUILDNODE), Ephemeral VM Runners (C-VMRUN), Model Hosts (C-MODELHOST).
+
+A minimum viable factory needs only a handful of services: the Swarm Orchestrator (C-ORCH, or a single script in its place), the Agent Runtime (C-AGENT), an Execution Sandbox (C-SANDBOX), CI Runners (C-CI) and a model host (C-MODELHOST, usually a hosted API). Everything else in the reference architecture is a module inside those services, a data artifact, a policy or a role; the Knowledge Graph (C-KG) and the build and VM substrates (C-BUILDNODE, C-VMRUN) are optional additions. The `minifactory` reference implementation is a single process that contains every module it implements.
+
 ## Model structure
 
-`components.json` holds `levels` (L1-L5), `groups` (G-INT, G-PLN, G-GEN, G-VER, G-SAF, G-REL, G-KNW, G-GOV, G-SUB), `components` (C-*, each in one group) and `relationships` (`from`, `type`, `to`; 21 types such as FEEDS, INVOKES, RUNS_ON, UPDATES). IDs are never renamed; additions get new IDs. Group labels in Neo4j and class names in the ontology are derived from names by `sfmodel.pascal`, and relationship property names by `sfmodel.camel_rel`.
+`components.json` holds `levels` (L1-L5), `groups` (G-INT, G-PLN, G-GEN, G-VER, G-SAF, G-REL, G-KNW, G-GOV, G-SUB), `components` (C-*, each in one group and tagged with an architectural `nature`) and `relationships` (`from`, `type`, `to`; 21 types such as FEEDS, INVOKES, RUNS_ON, UPDATES). IDs are never renamed; additions get new IDs. Group labels in Neo4j and class names in the ontology are derived from names by `sfmodel.pascal`, and relationship property names by `sfmodel.camel_rel`.

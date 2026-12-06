@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/assurance-claim.schema.json",
+  "title": "Assurance case for a level claim",
+  "description": "A GSN-style argument (serializable to SACM) whose solution nodes are versioned ledger queries with thresholds (SF-ASR-001).",
+  "type": "object",
+  "properties": {
+    "claim_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "domain": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/domainId"
+    },
+    "level": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/level"
+    },
+    "round_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "top_goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(G|S|C|A|J|Sn|D)[0-9]+(\\.[0-9]+)*$"
+          },
+          "type": {
+            "enum": [
+              "goal",
+              "strategy",
+              "context",
+              "assumption",
+              "justification",
+              "solution",
+              "defeater"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent": {
+            "type": "string"
+          },
+          "solution": {
+            "type": "object",
+            "properties": {
+              "query_id": {
+                "type": "string",
+                "pattern": "^Q-[A-Z0-9-]+$"
+              },
+              "query_version": {
+                "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/semver"
+              },
+              "spi": {
+                "type": "string",
+                "minLength": 1
+              },
+              "indicator": {
+                "enum": [
+                  "leading",
+                  "lagging"
+                ]
+              },
+              "comparator": {
+                "enum": [
+                  "<=",
+                  ">=",
+                  "==",
+                  "<",
+                  ">"
+                ]
+              },
+              "threshold": {
+                "type": "number"
+              },
+              "bound_used": {
+                "enum": [
+                  "point",
+                  "upper",
+                  "lower"
+                ]
+              },
+              "observed": {
+                "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/proportion"
+              },
+              "value": {
+                "type": "number"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "query_id",
+              "query_version",
+              "spi",
+              "comparator",
+              "threshold",
+              "bound_used",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "unsupported",
+              "undermined",
+              "residual-doubt",
+              "not-evaluated"
+            ]
+          },
+          "confidence_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "statement",
+          "status"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "solution"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "solution",
+                "parent"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "defeater"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "parent"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 2
+    },
+    "configuration": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/configuration"
+    },
+    "evaluated_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "evaluated_by": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/actor"
+    },
+    "overall": {
+      "enum": [
+        "supported",
+        "not-supported"
+      ]
+    },
+    "residual_doubts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "claim_id",
+    "schema_version",
+    "domain",
+    "level",
+    "round_id",
+    "top_goal",
+    "nodes",
+    "configuration",
+    "evaluated_at",
+    "overall"
+  ],
+  "additionalProperties": false
+}

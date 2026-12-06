@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 573" width="1536" height="573">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 287 178 L 337.8 178" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 345 178 L 336 181.6 L 336 174.4 Z" fill="#000000" />
+  <path d="M 513 178 L 563.8 178" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 571 178 L 562 181.6 L 562 174.4 Z" fill="#000000" />
+  <path d="M 739 178 L 789.8 178" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 797 178 L 788 181.6 L 788 174.4 Z" fill="#000000" />
+  <path d="M 965 178 L 1015.8 178" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 1023 178 L 1014 181.6 L 1014 174.4 Z" fill="#000000" />
+  <path d="M 1191 178 L 1241.8 178" fill="none" stroke="#000000" stroke-width="1.3" />
+  <path d="M 1249 178 L 1240 181.6 L 1240 174.4 Z" fill="#000000" />
+  <path d="M 395.4 340 L 395.4 366 L 236.6 366 L 236.6 347.2" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" />
+  <path d="M 236.6 340 L 240.2 349 L 233 349 Z" fill="#000000" />
+  <path d="M 621.4 340 L 621.4 366 L 462.6 366 L 462.6 347.2" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" />
+  <path d="M 462.6 340 L 466.2 349 L 459 349 Z" fill="#000000" />
+  <path d="M 847.4 340 L 847.4 366 L 688.6 366 L 688.6 347.2" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" />
+  <path d="M 688.6 340 L 692.2 349 L 685 349 Z" fill="#000000" />
+  <path d="M 1073.4 340 L 1073.4 366 L 914.6 366 L 914.6 347.2" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" />
+  <path d="M 914.6 340 L 918.2 349 L 911 349 Z" fill="#000000" />
+  <path d="M 1299.4 340 L 1299.4 366 L 1140.6 366 L 1140.6 347.2" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" />
+  <path d="M 1140.6 340 L 1144.2 349 L 1137 349 Z" fill="#000000" />
+  <g class="badge">
+  <rect x="288.12" y="169" width="55.76" height="18" rx="9" fill="#FFFFFF" />
+  <text x="316" y="181.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">1+ round</text>
+</g>
+  <g class="badge">
+  <rect x="518.71" y="163.5" width="46.58" height="29" rx="9" fill="#FFFFFF" />
+  <text x="542" y="175.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="542" dy="0">2-3</tspan> <tspan x="542" dy="12.5">rounds</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="744.71" y="163.5" width="46.58" height="29" rx="9" fill="#FFFFFF" />
+  <text x="768" y="175.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="768" dy="0">1-2</tspan> <tspan x="768" dy="12.5">rounds</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="970.71" y="163.5" width="46.58" height="29" rx="9" fill="#FFFFFF" />
+  <text x="994" y="175.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="994" dy="0">2-3</tspan> <tspan x="994" dy="12.5">rounds</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="1191.01" y="169" width="57.96" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1220" y="181.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">3+ cycles</text>
+</g>
+  <g class="badge">
+  <rect x="743.32" y="357" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="768" y="369.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">demote</text>
+</g>
+  <g id="text_1">
+    <text x="179" y="30.6" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Level 3</text>
+  </g>
+  <g id="polyline_2">
+    <path d="M 119 46 L 287 46" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="text_3">
+    <text x="631" y="30.6" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Level 4</text>
+  </g>
+  <g id="polyline_4">
+    <path d="M 345 46 L 965 46" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="text_5">
+    <text x="1196" y="30.6" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">Level 5</text>
+  </g>
+  <g id="polyline_6">
+    <path d="M 1023 46 L 1417 46" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="shape_7">
+    <rect x="119" y="70" width="168" height="270" rx="0" fill="#F4F4F4" stroke="#000000" stroke-width="1" />
+    <text x="203" y="149.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Stage 0: Instrumented L3</text>
+    <text x="203" y="175.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Humans approve merges and</text>
+    <text x="203" y="188.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">releases; the factory</text>
+    <text x="203" y="202.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">records everything.</text>
+    <text x="203" y="228.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">Exit: complete ledger for</text>
+    <text x="203" y="241.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">one round; seeded-defect</text>
+    <text x="203" y="254.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">harness per category; human</text>
+    <text x="203" y="268.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">baseline measured.</text>
+  </g>
+  <g id="shape_8">
+    <rect x="345" y="70" width="168" height="270" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" stroke-dasharray="6,4" />
+    <text x="429" y="129.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Stage 1: Shadow L4</text>
+    <text x="429" y="142.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">SHADOW MODE</text>
+    <text x="429" y="182.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Merge policy decides</text>
+    <text x="429" y="195.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">every change; humans</text>
+    <text x="429" y="208.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">still decide.</text>
+    <text x="429" y="235.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">Exit: false-pass upper</text>
+    <text x="429" y="248.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">bound at most 10% per</text>
+    <text x="429" y="261.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">category; 300 shadow</text>
+    <text x="429" y="274.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">decisions; all seeded must-</text>
+    <text x="429" y="287.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">escalate items escalated.</text>
+  </g>
+  <g id="shape_9">
+    <rect x="571" y="70" width="168" height="270" rx="0" fill="#E9E9E9" stroke="#000000" stroke-width="1" />
+    <text x="655" y="142.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Stage 2: L4 in one domain</text>
+    <text x="655" y="169.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Policy merges below</text>
+    <text x="655" y="182.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">threshold; humans handle</text>
+    <text x="655" y="195.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">escalations.</text>
+    <text x="655" y="221.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">Entry: rollback and kill-</text>
+    <text x="655" y="235.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">switch drills passed.</text>
+    <text x="655" y="248.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">Operating: escape test</text>
+    <text x="655" y="261.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">accepts; intervention at</text>
+    <text x="655" y="274.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">most 20%.</text>
+  </g>
+  <g id="shape_10">
+    <rect x="797" y="70" width="168" height="270" rx="0" fill="#DEDEDE" stroke="#000000" stroke-width="1" />
+    <text x="881" y="149.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Stage 3: L4 widened</text>
+    <text x="881" y="175.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Repeat for further</text>
+    <text x="881" y="188.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">domains, lowest risk</text>
+    <text x="881" y="202.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">first.</text>
+    <text x="881" y="228.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">Exit: false-pass bound at</text>
+    <text x="881" y="241.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">most 2%; escape bound at</text>
+    <text x="881" y="254.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">most 1%; six rounds without</text>
+    <text x="881" y="268.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">demotion.</text>
+  </g>
+  <g id="shape_11">
+    <rect x="1023" y="70" width="168" height="270" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" stroke-dasharray="6,4" />
+    <text x="1107" y="122.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Stage 4: Shadow L5</text>
+    <text x="1107" y="136.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">SHADOW MODE</text>
+    <text x="1107" y="175.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Factory derives specs and</text>
+    <text x="1107" y="188.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">runs governed self-</text>
+    <text x="1107" y="202.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">evolution; humans sample</text>
+    <text x="1107" y="215.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">retrospectively.</text>
+    <text x="1107" y="241.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">Exit: spec agreement lower</text>
+    <text x="1107" y="254.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">bound at least 80%;</text>
+    <text x="1107" y="268.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">ambiguous specs all</text>
+    <text x="1107" y="281.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">escalated; three evolution</text>
+    <text x="1107" y="294.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">cycles.</text>
+  </g>
+  <g id="shape_12">
+    <rect x="1249" y="70" width="168" height="270" rx="0" fill="#D3D3D3" stroke="#000000" stroke-width="1" />
+    <text x="1333" y="149.38" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Stage 5: L5 operated</text>
+    <text x="1333" y="175.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Humans hold governance</text>
+    <text x="1333" y="188.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">only: charter, policy,</text>
+    <text x="1333" y="202.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">validation, halt right.</text>
+    <text x="1333" y="228.58" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">Operating: all earlier</text>
+    <text x="1333" y="241.78" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">indicators re-evaluated</text>
+    <text x="1333" y="254.98" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">every round, automatic</text>
+    <text x="1333" y="268.18" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" font-style="italic" text-anchor="middle">demotion.</text>
+  </g>
+  <g id="text_13">
+    <text x="119" y="450.66" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="11" font-style="italic" textLength="709.32" lengthAdjust="spacingAndGlyphs">Dashed arrows: automatic demotion by one stage when a threshold is breached; promotion needs a human-signed update to the assurance case.</text>
+  </g>
+  <g id="text_14">
+    <text x="119" y="498.66" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="11" font-style="italic" textLength="907.67" lengthAdjust="spacingAndGlyphs">Shadow mode (dashed outline): the factory performs the human function in parallel for at least one round and its decisions are compared with the human&#x27;s, before the function is removed.</text>
+  </g>
+  <g id="text_15">
+    <text x="119" y="474.66" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="11" font-style="italic" textLength="554.01" lengthAdjust="spacingAndGlyphs">All thresholds are proposed thresholds, set per domain before each round and recorded in the sealed constitution.</text>
+  </g>
+  <g id="caption_16">
+    <text x="60" y="544.28" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="82.51" lengthAdjust="spacingAndGlyphs">FIGURE 14:</text>
+    <text x="142.51" y="544.28" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="1333.48" lengthAdjust="spacingAndGlyphs"> STAGED PATH FROM LEVEL 3 TO LEVEL 5: FACTORY-RUN ROUNDS BETWEEN STAGES, SHADOW MODE BEFORE EACH HUMAN FUNCTION IS REMOVED, AND AUTOMATIC DEMOTION</text>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+# Worked assurance-case example (hand-written; not generated).
+# One policy governs two real components (individuals from instances.ttl); one
+# criterion is evidenced by a passing run, one by a failing run, one has no
+# evidence, and one claim has a broken evidence chain.
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix mid:  <https://w3id.org/software-factory/mid#> .
+@prefix sf:   <https://w3id.org/software-factory/sf#> .
+@prefix inst: <https://w3id.org/software-factory/id/> .
+@prefix ex:   <https://w3id.org/software-factory/example/> .
+
+# ---- directive ICEs (continuants): they prescribe ----
+ex:policy-ordered-work a owl:NamedIndividual, mid:Policy ;
+    rdfs:label "Policy: planned work is dependency-ordered and gated" ;
+    sf:governs inst:C-PLANNER, inst:C-GATES .
+
+ex:ac-1 a owl:NamedIndividual, sf:AcceptanceCriterion ;
+    rdfs:label "AC-1: planner emits a dependency-ordered task list" ;
+    sf:derivedFromCriterion ex:policy-ordered-work .
+ex:ac-2 a owl:NamedIndividual, sf:AcceptanceCriterion ;
+    rdfs:label "AC-2: gates halt the pipeline on first failure" ;
+    sf:derivedFromCriterion ex:policy-ordered-work .
+ex:ac-3 a owl:NamedIndividual, sf:AcceptanceCriterion ;
+    rdfs:label "AC-3: planner output stays within the token budget" ;
+    sf:derivedFromCriterion ex:policy-ordered-work .
+
+# tests are directive too; they carry oracle provenance and an EXPECTED outcome
+ex:test-1 a owl:NamedIndividual, sf:VerificationTest ;
+    rdfs:label "Test 1: topological-order check" ;
+    sf:hasOracleProvenance ex:ac-1 ;
+    sf:expectedOutcome "pass" .
+ex:test-2 a owl:NamedIndividual, sf:VerificationTest ;
+    rdfs:label "Test 2: halt-on-failure check (never run)" ;
+    sf:hasOracleProvenance ex:ac-2 ;
+    sf:expectedOutcome "pass" .
+ex:test-3 a owl:NamedIndividual, sf:VerificationTest ;
+    rdfs:label "Test 3: token-budget check" ;
+    sf:hasOracleProvenance ex:ac-3 ;
+    sf:expectedOutcome "pass" .
+
+# ---- occurrents: two executions of the verification gate ----
+ex:run-1 a owl:NamedIndividual, sf:GateExecution ;
+    rdfs:label "Gate run 1 (2026-03-02)" ;
+    sf:executesGate inst:C-GATES ;
+    sf:verifiesComponent inst:C-PLANNER ;
+    sf:executesTest ex:test-1 ;
+    sf:startedAt "2026-03-02T10:00:00Z"^^xsd:dateTime .
+ex:run-2 a owl:NamedIndividual, sf:GateExecution ;
+    rdfs:label "Gate run 2 (2026-03-09)" ;
+    sf:executesGate inst:C-GATES ;
+    sf:verifiesComponent inst:C-PLANNER ;
+    sf:executesTest ex:test-3 ;
+    sf:startedAt "2026-03-09T10:00:00Z"^^xsd:dateTime .
+
+# ---- descriptive ICEs (continuants): they report what happened ----
+ex:ev-1 a owl:NamedIndividual, sf:EvidenceRecord ;
+    rdfs:label "Evidence 1: run 1 passed AC-1" ;
+    sf:producedByExecution ex:run-1 ;
+    sf:evidenceAbout ex:ac-1 ;
+    sf:outcome "pass" .
+ex:ev-2 a owl:NamedIndividual, sf:EvidenceRecord ;
+    rdfs:label "Evidence 2: run 2 failed AC-3" ;
+    sf:producedByExecution ex:run-2 ;
+    sf:evidenceAbout ex:ac-3 ;
+    sf:outcome "fail" .
+# orphan: asserted evidence with no producing execution (broken chain)
+ex:ev-3 a owl:NamedIndividual, sf:EvidenceRecord ;
+    rdfs:label "Evidence 3: pasted screenshot, no recorded run" ;
+    sf:evidenceAbout ex:ac-1 ;
+    sf:outcome "pass" .
+
+# ---- assurance claims ----
+ex:claim-1 a owl:NamedIndividual, sf:AssuranceClaim ;
+    rdfs:label "Claim 1: Planner conforms to the policy (via AC-1)" ;
+    sf:claimsConformanceOf inst:C-PLANNER ;
+    sf:claimsConformanceTo ex:policy-ordered-work ;
+    sf:supportedBy ex:ev-1 .
+ex:claim-2 a owl:NamedIndividual, sf:AssuranceClaim ;
+    rdfs:label "Claim 2: Layered Verification Gates conform to the policy" ;
+    sf:claimsConformanceOf inst:C-GATES ;
+    sf:claimsConformanceTo ex:policy-ordered-work ;
+    sf:supportedBy ex:ev-3 .
+ex:claim-3 a owl:NamedIndividual, sf:AssuranceClaim ;
+    rdfs:label "Claim 3: Planner conforms to the policy (via AC-3)" ;
+    sf:claimsConformanceOf inst:C-PLANNER ;
+    sf:claimsConformanceTo ex:policy-ordered-work ;
+    sf:supportedBy ex:ev-2 .

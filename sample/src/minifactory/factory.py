@@ -15,11 +15,12 @@ from typing import Callable
 from .budget import Budget
 from .gates import GateResult, run_gates
 from .generators import Generator, GeneratorError
+from .controlplane import ControlPlane, Halted
 from .killswitch import KillSwitch
 from .ledger import Ledger
 from .planner import plan_for_spec
 from .release import package
-from .spec import Spec, SpecGate
+from .spec import Spec, SpecGate, check_validity
 from .testlock import TestLock
 from .testsynth import SOLUTION_FILE, TEST_FILE, synthesize
 
@@ -68,7 +69,8 @@ class RunResult:
 class Factory:
     def __init__(self, generator: Generator, approver: Approver | None = None,
                  out_dir: str | Path = "build", ledger: Ledger | None = None,
-                 killswitch: KillSwitch | None = None, clock: Callable[[], float] = time.time,
+                 killswitch: KillSwitch | None = None, controlplane: ControlPlane | None = None,
+                 clock: Callable[[], float] = time.time,
                  max_attempts: int = 5, max_seconds: float = 120.0, max_tokens: int = 100_000,
                  escalate_after: int = 3, max_escalations: int = 2, sandbox_timeout: float = 10.0,
                  version: str = "0.1.0"):
@@ -78,6 +80,7 @@ class Factory:
         self.clock = clock
         self.ledger = ledger or Ledger(clock=clock)
         self.kill = killswitch or KillSwitch(None)
+        self.cp = controlplane
         self.limits = dict(max_attempts=max_attempts, max_seconds=max_seconds, max_tokens=max_tokens)
         self.escalate_after, self.max_escalations = escalate_after, max_escalations
         self.sandbox_timeout, self.version = sandbox_timeout, version
@@ -106,6 +109,11 @@ class Factory:
         if not verdict.accepted:
             return finish("spec_rejected", "; ".join(verdict.issues))
 
+        validity = check_validity(spec)
+        log("spec_validity", valid=validity.valid, issues=list(validity.issues))
+        if not validity.valid:
+            return finish("spec_rejected", "; ".join(validity.issues))
+
         log("plan", order=plan_for_spec(spec).order())
         tests = {TEST_FILE: synthesize(spec)}
         lock = TestLock.lock(tests)
@@ -119,6 +127,9 @@ class Factory:
             if self.kill.engaged():
                 log("killswitch")
                 return finish("halted", "kill switch engaged")
+            if self.cp is not None and self.cp.halted:
+                log("controlplane_halt")
+                return finish("halted", "control plane halted")
 
             reason = budget.exhausted() or ""
             if not reason and level is AutonomyLevel.L4 and streak >= self.escalate_after:
@@ -151,7 +162,7 @@ class Factory:
                 return finish("rejected", "change denied")
 
             files = {**tests, SOLUTION_FILE: gen.source, **gen.extra_files}
-            results = run_gates(files, lock, self.sandbox_timeout)
+            results = run_gates(files, lock, self.sandbox_timeout, spec=spec)
             res.gate_results = results
             for g in results:
                 log("gate", n=attempt, gate=g.name, passed=g.passed)
@@ -162,10 +173,22 @@ class Factory:
             streak = streak + 1 if streak_gate == failed.name else 1
             streak_gate = failed.name
 
+        try:
+            if self.cp is not None:
+                self.cp.check_merge()
+        except Halted as exc:
+            log("merge_refused", reason=str(exc))
+            return finish("halted", str(exc))
         if not ask("merge", f"attempt {res.attempts} passed all gates"):
             return finish("rejected", "merge denied")
         if not ask("release", spec.title):
             return finish("rejected", "release denied")
+        try:
+            if self.cp is not None:
+                self.cp.check_deploy()
+        except Halted as exc:
+            log("release_refused", reason=str(exc))
+            return finish("halted", str(exc))
         if self.kill.engaged():  # honoured at every level, even L5, right up to release
             log("killswitch")
             return finish("halted", "kill switch engaged before release")

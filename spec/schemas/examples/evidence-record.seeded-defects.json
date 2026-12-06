@@ -1,0 +1,140 @@
+{
+  "evidence_id": "EV-01JEX7SEED",
+  "schema_version": "0.1.0",
+  "kind": "seeded-defect-run",
+  "grade": "E2",
+  "produced_by": {
+    "component": "C-EVAL",
+    "ledger_event_id": "01JEX7A1B2C3D4E5F6G7H8J9K0"
+  },
+  "about": {
+    "component_ids": [
+      "C-GATES",
+      "C-REVIEW",
+      "C-STATIC"
+    ],
+    "requirement_ids": [
+      "SF-VER-001"
+    ]
+  },
+  "domain": "text-utils.fixes",
+  "outcome": "fail",
+  "by_category": {
+    "syntax": {
+      "metric": "false-pass:syntax",
+      "k": 0,
+      "n": 60,
+      "point": 0.0,
+      "lower": 0.0,
+      "upper": 0.05,
+      "method": "rule-of-three",
+      "confidence": 0.95,
+      "sided": "upper",
+      "measured": true
+    },
+    "logic": {
+      "metric": "false-pass:logic",
+      "k": 2,
+      "n": 64,
+      "point": 0.0312,
+      "lower": 0.0086,
+      "upper": 0.107,
+      "method": "wilson",
+      "confidence": 0.95,
+      "sided": "two-sided",
+      "measured": true
+    },
+    "boundary": {
+      "metric": "false-pass:boundary",
+      "k": 1,
+      "n": 61,
+      "point": 0.0164,
+      "lower": 0.0029,
+      "upper": 0.0872,
+      "method": "wilson",
+      "confidence": 0.95,
+      "sided": "two-sided",
+      "measured": true
+    },
+    "concurrency": {
+      "metric": "false-pass:concurrency",
+      "k": 0,
+      "n": 0,
+      "point": null,
+      "lower": null,
+      "upper": null,
+      "method": "none",
+      "measured": false
+    },
+    "security": {
+      "metric": "false-pass:security",
+      "k": 0,
+      "n": 59,
+      "point": 0.0,
+      "lower": 0.0,
+      "upper": 0.0508,
+      "method": "rule-of-three",
+      "confidence": 0.95,
+      "sided": "upper",
+      "measured": true
+    },
+    "spec-misreading": {
+      "metric": "false-pass:spec-misreading",
+      "k": 5,
+      "n": 47,
+      "point": 0.1064,
+      "lower": 0.0463,
+      "upper": 0.2259,
+      "method": "wilson",
+      "confidence": 0.95,
+      "sided": "two-sided",
+      "measured": true
+    },
+    "architectural": {
+      "metric": "false-pass:architectural",
+      "k": 0,
+      "n": 0,
+      "point": null,
+      "lower": null,
+      "upper": null,
+      "method": "none",
+      "measured": false
+    }
+  },
+  "corpus": {
+    "manifest_digest": "sha256:c3115037a50925d4f9ebcfc504fa4aa404ba90883c6c46066498aa0d809ec208",
+    "composition": {
+      "mutation": 201,
+      "historical-replay": 58,
+      "adversarial": 32
+    },
+    "sources": [
+      "mutation",
+      "historical-replay",
+      "adversarial"
+    ]
+  },
+  "configuration": {
+    "spec_version": "1.2.0",
+    "contract_versions": {
+      "text-utils-api": "2.0.1"
+    },
+    "lock_digest": "sha256:3de4ec6d5e4c94ccc7266cb1deb45d433f2c96000f63c395a301c1b75ab037fc",
+    "policy_version": "3.1.0",
+    "constitution_digest": "sha256:4220bfc821b6abfa39f9524c6a18a0b4daa657776c53750b35a9fdc712a2e819",
+    "gate_set_digest": "sha256:9233af55cb65ff306ab4656c5af1437e54e6bc583a9098f62696f65f9588bc78",
+    "ontology_version": "0.4.0",
+    "model_ids": [
+      "provider-a/large-2026-10-01",
+      "provider-b/medium-2026-09-15"
+    ],
+    "plan_id": "PLAN-01JEX5Q8Z3",
+    "commit": "4f2a9c1e7b3d"
+  },
+  "created_at": "2026-12-02T18:00:00Z",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "eval-harness-1",
+    "sig": "c2lnbmF0dXJlLWV2aWRlbmNlLXNlZWQ="
+  }
+}

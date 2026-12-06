@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/gate-result.schema.json",
+  "title": "Gate result",
+  "description": "One execution of one verification gate (C-GATES). Written by the gate runner outside the generator sandbox.",
+  "type": "object",
+  "properties": {
+    "gate_result_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "tier": {
+      "enum": [
+        "policy",
+        "secrets",
+        "lock",
+        "provenance",
+        "unit",
+        "integration",
+        "system",
+        "performance",
+        "security",
+        "mutation",
+        "review",
+        "docsync",
+        "capability-proof"
+      ]
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "error",
+        "skipped"
+      ]
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "run_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,64}$"
+        },
+        "lock_digest": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        },
+        "spec_version": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/semver"
+        },
+        "gate_config_digest": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "commit",
+        "lock_digest",
+        "gate_config_digest"
+      ],
+      "additionalProperties": false
+    },
+    "executor": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/componentId"
+        },
+        "runner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_digest": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "component",
+        "runner_id",
+        "image_digest"
+      ],
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "confirmed_by_execution": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rule",
+          "severity",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "feedback": {
+      "type": "string",
+      "maxLength": 16384,
+      "description": "Text returned to the repair loop. Never contains locked test bodies or hidden mutants."
+    },
+    "started_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skip_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "gate_result_id",
+    "schema_version",
+    "gate",
+    "tier",
+    "verdict",
+    "blocking",
+    "run_id",
+    "attempt",
+    "inputs",
+    "executor",
+    "duration_ms"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "skipped"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "skip_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "error"
+          },
+          "blocking": {
+            "const": true
+          }
+        }
+      },
+      "description": "An erroring blocking gate counts as a failure (fail-safe default)."
+    }
+  ]
+}

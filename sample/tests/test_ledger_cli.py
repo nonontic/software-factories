@@ -87,3 +87,9 @@ def test_cli_module_smoke(tmp_path):
     assert p.returncode == 0 and "SHIPPED" in p.stdout
     p = subprocess.run([sys.executable, "-m", "minifactory", "levels"], env=env, capture_output=True, text=True)
     assert p.returncode == 0 and "L1" in p.stdout
+
+
+def test_cli_falsepass_prints_table(capsys):
+    assert cli.main(["falsepass"]) == 0
+    out = capsys.readouterr().out
+    assert "concurrency" in out and "not measured" in out and "syntax" in out

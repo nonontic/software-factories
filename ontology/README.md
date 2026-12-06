@@ -10,6 +10,7 @@ A four-tier ontology of the software-factory model, in Turtle, aligned to Basic 
 | 4. Graph binding | `tier4_graph_binding.ttl` | generated | `https://w3id.org/software-factory/graph` |
 | Constraints | `shapes.ttl` | generated | `https://w3id.org/software-factory/shapes` |
 | Instances | `instances.ttl` | generated | individuals in `https://w3id.org/software-factory/id/` |
+| Competency | `competency/` | hand-written | worked assurance case and SPARQL competency questions, see `competency/README.md` |
 
 ## What each tier does
 
@@ -26,12 +27,18 @@ Each tier imports the one below it. Instances (`inst:C-PLANNER` and so on) are s
 
 Expected output ends with:
 
-    total triples: 1659
-    tier-3 classes: 62; reaching BFO: 62
+    total triples: 1889
+    tier-3 classes: 67; reaching BFO: 67
     SHACL conforms: True
     component individuals: 39; relationship triples: 52
 
-Per-file triples: tier 1: 128, tier 2: 121, tier 3: 546, tier 4: 73, shapes: 431, instances: 360. The validator also fails if any class or property in tiers 1-4 lacks `rdfs:label` or `skos:definition`.
+Per-file triples: tier 1: 128, tier 2: 121, tier 3: 641, tier 4: 73, shapes: 446, instances: 399 (changes as instances are populated), example assurance case: 81. The validator also fails if any class or property in tiers 1-4 lacks `rdfs:label` or `skos:definition`.
+
+## Competency questions
+
+    uv run --quiet --with rdflib --with pyshacl python scripts/competency.py
+
+Runs the SPARQL questions in `competency/` (components versus executions, directive versus descriptive, claim traceability) against all tiers, the instances and a worked assurance case, and compares with `competency/expected.json`. `sf:architecturalNature` (service, module, artifact, policy, role) is an optional string on components, constrained by SHACL.
 
 ## Regenerate
 

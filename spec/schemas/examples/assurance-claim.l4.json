@@ -1,0 +1,131 @@
+{
+  "claim_id": "ASR-L4-TEXTFIX-R5",
+  "schema_version": "0.1.0",
+  "domain": "text-utils.fixes",
+  "level": "L4",
+  "round_id": "ROUND-0005",
+  "top_goal": "Domain text-utils.fixes may merge and deploy under policy with humans handling exceptions only",
+  "nodes": [
+    {
+      "id": "G0",
+      "type": "goal",
+      "statement": "Domain text-utils.fixes operates acceptably at L4 under configuration C",
+      "status": "supported"
+    },
+    {
+      "id": "C1",
+      "type": "context",
+      "parent": "G0",
+      "statement": "Sealed constitution digest and policy 3.1.0 as recorded in configuration",
+      "status": "supported"
+    },
+    {
+      "id": "S1",
+      "type": "strategy",
+      "parent": "G0",
+      "statement": "Argue over the six sub-goals G1-G6 (chapter 10 \u00a72)",
+      "status": "supported"
+    },
+    {
+      "id": "G1",
+      "type": "goal",
+      "parent": "S1",
+      "statement": "Verification discriminates in every in-scope defect category",
+      "status": "supported"
+    },
+    {
+      "id": "Sn1",
+      "type": "solution",
+      "parent": "G1",
+      "statement": "Per-category false-pass upper bound <= 0.10",
+      "solution": {
+        "query_id": "Q-FALSEPASS-BY-CATEGORY",
+        "query_version": "1.0.0",
+        "spi": "gate-stack false-pass upper bound, worst in-scope category",
+        "indicator": "leading",
+        "comparator": "<=",
+        "threshold": 0.1,
+        "bound_used": "upper",
+        "observed": {
+          "metric": "false-pass:logic",
+          "k": 1,
+          "n": 64,
+          "point": 0.0156,
+          "lower": 0.0028,
+          "upper": 0.0833,
+          "method": "wilson",
+          "confidence": 0.95,
+          "sided": "two-sided",
+          "measured": true
+        },
+        "evidence_ids": [
+          "EV-01JEX7SEED"
+        ]
+      },
+      "status": "supported"
+    },
+    {
+      "id": "D1",
+      "type": "defeater",
+      "parent": "Sn1",
+      "statement": "The seeded corpus may not represent real defects (spec-misreading under-sampled)",
+      "status": "residual-doubt",
+      "confidence_note": "Mitigated by historical replay share 20%; carried as residual doubt"
+    },
+    {
+      "id": "G2",
+      "type": "goal",
+      "parent": "S1",
+      "statement": "Escapes of policy-merged changes are bounded in operation",
+      "status": "supported"
+    },
+    {
+      "id": "Sn2",
+      "type": "solution",
+      "parent": "G2",
+      "statement": "SPRT on escapes accepts p0 = 1% against p1 = 5%",
+      "solution": {
+        "query_id": "Q-SPRT-ESCAPES",
+        "query_version": "1.1.0",
+        "spi": "SPRT decision on escapes after 30-day window",
+        "indicator": "lagging",
+        "comparator": "==",
+        "threshold": 1,
+        "bound_used": "point",
+        "value": 1,
+        "evidence_ids": [
+          "EV-01JEX9SPRT"
+        ]
+      },
+      "status": "supported"
+    }
+  ],
+  "configuration": {
+    "spec_version": "1.2.0",
+    "contract_versions": {
+      "text-utils-api": "2.0.1"
+    },
+    "lock_digest": "sha256:3de4ec6d5e4c94ccc7266cb1deb45d433f2c96000f63c395a301c1b75ab037fc",
+    "policy_version": "3.1.0",
+    "constitution_digest": "sha256:4220bfc821b6abfa39f9524c6a18a0b4daa657776c53750b35a9fdc712a2e819",
+    "gate_set_digest": "sha256:9233af55cb65ff306ab4656c5af1437e54e6bc583a9098f62696f65f9588bc78",
+    "ontology_version": "0.4.0",
+    "model_ids": [
+      "provider-a/large-2026-10-01",
+      "provider-b/medium-2026-09-15"
+    ],
+    "plan_id": "PLAN-01JEX5Q8Z3",
+    "commit": "4f2a9c1e7b3d"
+  },
+  "evaluated_at": "2026-12-04T08:00:00Z",
+  "evaluated_by": {
+    "kind": "component",
+    "id": "assurance-evaluator-1",
+    "component": "C-TELEMETRY"
+  },
+  "overall": "supported",
+  "residual_doubts": [
+    "seeded corpus representativeness (D1)",
+    "escape latency beyond 30 days not observed"
+  ]
+}

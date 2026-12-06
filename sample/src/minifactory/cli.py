@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="minifactory")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("levels", help="list autonomy levels and where humans approve")
+    sub.add_parser("falsepass", help="seeded-defect false-pass table for the demo corpus")
     r = sub.add_parser("run", help="run the factory loop on a spec")
     r.add_argument("spec")
     r.add_argument("--level", default="L4")
@@ -38,6 +39,11 @@ def main(argv: list[str] | None = None) -> int:
         for lv in AutonomyLevel:
             stages = ", ".join(sorted(lv.approval_stages)) or "none (kill switch only)"
             print(f"{lv.name}  {lv.label:<20} human approval: {stages}")
+        return 0
+
+    if a.cmd == "falsepass":
+        from . import falsepass
+        print(falsepass.demo_report().table())
         return 0
 
     try:

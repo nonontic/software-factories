@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/rater-assessment.schema.json",
+  "title": "Rater assessment",
+  "description": "One blind rater's scores under model/RUBRIC.md: integer stage levels and fractional group scores, each with graded evidence. Claims use generic component language only.",
+  "type": "object",
+  "properties": {
+    "rater": {
+      "type": "string",
+      "pattern": "^R[0-9]+$"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "method": {
+      "enum": [
+        "survey-notes",
+        "code-inspection",
+        "run-records"
+      ]
+    },
+    "model_family": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubric_version": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/semver"
+    },
+    "checklist_version": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/semver"
+    },
+    "blind": {
+      "const": true
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/stage"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "grade": {
+                  "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/grade"
+                },
+                "evidence_ref": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "claim",
+                "grade"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "checklist": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "level",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "pattern": "^G-[A-Z]+$"
+          },
+          "k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "f": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.9
+          },
+          "score": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5.9
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "grade": {
+                  "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/grade"
+                },
+                "evidence_ref": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "claim",
+                "grade"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next_level_built": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_level_missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "group",
+          "k",
+          "f",
+          "score",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "submitted_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "rater",
+    "method",
+    "stages",
+    "groups"
+  ],
+  "additionalProperties": false
+}

@@ -2,11 +2,24 @@
 
 A position paper on software factories, with the model, ontology, graph, diagrams and sample code that support it.
 
-**Site:** <https://nonontic.github.io/software-factories/> (paper reader, figure gallery, component explorer, quickstart).
+**Site:** <https://nonontic.github.io/software-factories/> (paper reader, fourteen figures, component explorer, two-number assessment, quickstart).
 
 **Thesis.** A software factory is a pipeline that turns intent into shipped software with machine gates between every stage, and its maturity is measured by where humans sit in that loop: authoring (L1), reviewing (L2), approving (L3), handling exceptions (L4), or nowhere (L5). Component strength is not enough: a level counts only when running evidence demonstrates it, and a single hard human gate caps the whole factory at that level. Everything here derives from one canonical model (`model/components.json`), so the paper, diagrams, ontology and graph cannot drift apart.
 
-**Headline result.** A surveyed engineering estate (anonymized, about 130 repositories) assesses at **2.9: late Level 2 / early Level 3**. Level 3 mechanisms exist and pass their tests, Level 3 operation is partial, and Level 4 is not demonstrated. See `model/assessment.json`.
+**Headline result.** Two numbers, never merged. The surveyed estate (anonymized, about 130 repositories) has an **operational autonomy level of 2** (the minimum over mandatory stages; limiting stages are intent and specification, generation, and release and deployment). Its **component maturity profile** has a mean of 2.93, which is a maturity statistic, not an autonomy level. Three blind raters scored it against `model/RUBRIC.md`; agreement is low (Krippendorff alpha 0.09 on stages, 0.25 on groups) and human adjudication is pending. See `model/assessment.json`.
+
+## What changed in round 2
+
+An external review led to a revision (lessons in [`docs/GUIDANCE.md`](docs/GUIDANCE.md)):
+
+- **Two numbers**: operational autonomy level reported apart from the maturity profile, with rater min-max ranges and evidence confidence (Figure 12).
+- **Rubric and three blind raters** with honest agreement statistics: [`model/RUBRIC.md`](model/RUBRIC.md).
+- **BFO competency questions and an assurance case** (Figure 13): [`ontology/competency/README.md`](ontology/competency/README.md).
+- **Risk vector with hard prohibitions**, and **false-pass rates by category with confidence intervals**.
+- **Control-plane kill switch** and a **threat model** for the factory itself.
+- **Research on reaching Level 4+** and the staged path L3 to L5 (Figure 14): [`research/LEVEL4-PLUS.md`](research/LEVEL4-PLUS.md), [`research/REFERENCES.md`](research/REFERENCES.md).
+- **Build specification**: [`spec/README.md`](spec/README.md) and its chapters.
+- **Component nature** (service, module, artifact, policy, role) in the model: a minimum viable factory is a handful of services.
 
 ![Reference architecture](diagrams/out/02_reference_architecture.svg)
 
@@ -17,13 +30,15 @@ A position paper on software factories, with the model, ontology, graph, diagram
 | Path | What it holds |
 |---|---|
 | `paper/` | The position paper (`software-factories.md`). |
-| `model/` | Source of truth: `components.json` (5 levels, 9 groups, 39 components, 52 typed relationships) and `assessment.json` (per-group scores). See `model/README.md`. |
+| `model/` | Source of truth: `components.json` (5 levels, 9 groups, 39 components with a `nature`, 52 typed relationships), `assessment.json` (schema v2: operational level plus maturity profile), `RUBRIC.md` and blind `raters/`. See `model/README.md`. |
 | `scripts/` | Model checker, three generators, ontology validator, and `verify.sh` (runs everything). |
 | `ontology/` | Four-tier ontology (BFO, mid-level, domain, graph binding) plus SHACL shapes and instances, in Turtle. See `ontology/README.md`. |
 | `graph/` | Neo4j schema, generated load script, GraphML export and ten example queries. See `graph/README.md`. |
 | `diagrams/` | Figure sources (`src/`) and rendered SVG/PNG/PDF (`out/`), built with diagrams-as-code. |
 | `sample/` | `minifactory`: a stdlib-only Python spec-to-ship loop with autonomy levels L1-L5 and a test suite. |
-| `docs/` | `PURPOSE.md`, `ARCHITECTURE.md`, `HOWTO.md`, `LEVELS.md`. |
+| `spec/` | Build specification: requirements chapters, schemas, traceability. See `spec/README.md`. |
+| `research/` | `LEVEL4-PLUS.md` (mechanisms, metrics, staged experiments above Level 4) and `REFERENCES.md`. |
+| `docs/` | `PURPOSE.md`, `ARCHITECTURE.md`, `HOWTO.md`, `LEVELS.md`, `GUIDANCE.md`. |
 
 ## Quick start
 

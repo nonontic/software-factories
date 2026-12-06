@@ -1,0 +1,13 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX mid: <https://w3id.org/software-factory/mid#>
+PREFIX sf: <https://w3id.org/software-factory/sf#>
+PREFIX inst: <https://w3id.org/software-factory/id/>
+
+# CQ1c: individuals typed (directly or by subclass) as both continuant and occurrent. Must be empty.
+SELECT ?x WHERE {
+  ?x a ?c1 . ?c1 rdfs:subClassOf* bfo:0000002 .
+  ?x a ?c2 . ?c2 rdfs:subClassOf* bfo:0000003 .
+}

@@ -28,7 +28,9 @@ A single figure: `python diagrams/src/03_spec_to_ship_pipeline.py [out_dir]`.
 | 9 | `09_execution_substrate.py` | Generic substrate roles (model hosts, workstation, build node, VM runners) and what runs on each. |
 | 10 | `10_graph_schema.py` | Property-graph schema: node labels, key properties, relationship types. |
 | 11 | `11_human_involvement.py` | Human involvement by stage and level (H, A, E, none). |
-| 12 | `12_assessment_bars.py` | Assessed level per group versus target, from `model/assessment.json` (example data: `model/assessment.example.json`, rendered as `12_assessment.example.*`). |
+| 12 | `12_assessment_bars.py` | Two panels: integer stage autonomy with the operational-level line, and group maturity with rater range and targets, from `model/assessment.json` (example data: `model/assessment.example.json`, rendered as `12_assessment.example.*`). |
+| 13 | `13_assurance_case.py` | GSN-style assurance case for a level claim: context, strategies, a sub-goal per mandatory stage, ledger-query evidence under verification, an undeveloped marker and a pending assumption. |
+| 14 | `14_staged_path.py` | Staged path from Level 3 to 4 to 5 (proposed thresholds), factory-run rounds between stages, shadow mode before each human function is removed, automatic demotion on breach. |
 
 Figure 12 fails with a clear message if `model/assessment.json` is missing.
 Figures 5, 10 and 11 contain illustrative content (tier-3 class names, graph

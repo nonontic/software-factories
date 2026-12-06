@@ -1,0 +1,8 @@
+{
+  "technical_complexity": 0.2,
+  "change_impact": 0.15,
+  "security_exposure": 1.4,
+  "business_criticality": 0.3,
+  "verification_confidence": 0.92,
+  "historical_reliability": 0.88
+}

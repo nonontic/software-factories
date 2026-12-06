@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/software-factory/spec/schemas/evidence-record.schema.json",
+  "title": "Evidence record",
+  "description": "Descriptive information that something was the case, produced by a recorded execution (ontology: sf:EvidenceRecord, a descriptive ICE). Distinct from the directive it reports on.",
+  "type": "object",
+  "properties": {
+    "evidence_id": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "kind": {
+      "enum": [
+        "test-run",
+        "gate-run",
+        "seeded-defect-run",
+        "canary-defect",
+        "mutation-analysis",
+        "review",
+        "holistic-audit",
+        "drill",
+        "red-team",
+        "calibration",
+        "query-result",
+        "rater-assessment",
+        "inspection"
+      ]
+    },
+    "grade": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/grade"
+    },
+    "produced_by": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/componentId"
+        },
+        "ledger_event_id": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/ulid"
+        },
+        "execution_id": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+        }
+      },
+      "required": [
+        "component",
+        "ledger_event_id"
+      ],
+      "additionalProperties": false
+    },
+    "about": {
+      "type": "object",
+      "properties": {
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/criterionId"
+          }
+        },
+        "component_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/componentId"
+          }
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/recordId"
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/requirementId"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "domain": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/domainId"
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive",
+        "not-measured"
+      ]
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/proportion"
+      }
+    },
+    "by_category": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/defectCategory"
+      },
+      "additionalProperties": {
+        "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/proportion"
+      }
+    },
+    "corpus": {
+      "type": "object",
+      "properties": {
+        "manifest_digest": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        },
+        "composition": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mutation",
+              "historical-replay",
+              "adversarial",
+              "canary"
+            ]
+          }
+        }
+      },
+      "required": [
+        "manifest_digest"
+      ],
+      "additionalProperties": false
+    },
+    "ledger_range": {
+      "type": "object",
+      "properties": {
+        "stream": {
+          "type": "string"
+        },
+        "from_seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "to_seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checkpoint_hash": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "stream",
+        "from_seq",
+        "to_seq",
+        "checkpoint_hash"
+      ],
+      "additionalProperties": false
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "pattern": "^Q-[A-Z0-9-]+$"
+        },
+        "version": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/semver"
+        },
+        "text_digest": {
+          "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "query_id",
+        "version",
+        "text_digest"
+      ],
+      "additionalProperties": false
+    },
+    "configuration": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/configuration"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "created_at": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "signature": {
+      "$ref": "https://w3id.org/software-factory/spec/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "schema_version",
+    "kind",
+    "grade",
+    "produced_by",
+    "about",
+    "outcome",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "grade": {
+            "const": "E3"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "measurements",
+          "ledger_range"
+        ],
+        "properties": {
+          "measurements": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "seeded-defect-run"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "by_category",
+          "corpus"
+        ]
+      }
+    }
+  ]
+}

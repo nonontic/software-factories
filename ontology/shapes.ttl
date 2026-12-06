@@ -20,6 +20,7 @@ sf:ComponentShape a sh:NodeShape ;
     skos:definition "Every component has exactly one group, a label and a description." ;
     sh:targetClass sf:FactoryComponent ;
     sh:property [ sh:path sf:memberOfGroup ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sf:ComponentGroup ] ;
+    sh:property [ sh:path sf:architecturalNature ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "service" "module" "artifact" "policy" "role" ) ] ;
     sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ] ;
     sh:property [ sh:path <http://purl.org/dc/terms/description> ; sh:minCount 1 ; sh:datatype xsd:string ] .
 

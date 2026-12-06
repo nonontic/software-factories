@@ -36,7 +36,8 @@ A level is credited to a component group only when all hold:
 3. **The weakest hard gate caps the whole.** If every merge needs interactive human approval, the factory cannot score above L3 whatever else it has.
 4. **L4 needs history.** Unattended operation requires measured success, escape and intervention rates over time. Passing tests alone is L3.
 5. **L5 needs self-governance.** Sealed self-modification gates, a working halt, and deployment with automated rollback, all shown under load.
-6. **Scores are fractional.** 2.9 means L2 operation with L3 mechanisms partly in place. Scores run 1.0 to 5.0 per group; the overall level summarizes them and is capped by the rules above.
+6. **Two numbers, never one.** The *operational autonomy level* is an integer: the minimum over the six mandatory stages (intent and specification, planning, generation, verification, merge, release and deployment), with the limiting stages named. The *component maturity profile* is one fractional score per group (for example 2.9 means L2 operation with L3 mechanisms partly in place), scored 1.0 to 5.0. The profile mean is a maturity statistic, not an autonomy level.
+7. **Scored against a rubric.** `model/RUBRIC.md` defines evidence grades (E0 to E3) and the scoring rules. Three blind raters using different methods score independently; the consolidated value is the median, with agreement statistics (Krippendorff's alpha, spread) reported. Items where raters disagree are listed as `adjudication: pending` until a person decides.
 
 ## Moving up
 
@@ -44,4 +45,4 @@ A level is credited to a component group only when all hold:
 - L3 to L4: policy-based auto-merge with risk scoring, an escalation queue, an unattended run history, mandatory independent review and a ground-truth evaluation harness.
 - L4 to L5: automated intake, deployment with canary and rollback, controlled self-improvement, and proven safety under long unattended load.
 
-The assessed estate's concrete blockers are in `model/assessment.json` (`blockers_to_next_level`).
+The assessed estate's concrete blockers, aimed at the limiting stages, are in `model/assessment.json` (`blockers_to_next_level`).

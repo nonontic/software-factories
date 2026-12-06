@@ -1,0 +1,49 @@
+{
+  "rater": "R2",
+  "schema_version": "0.1.0",
+  "method": "code-inspection",
+  "model_family": "family-b",
+  "subject": "A single-operator engineering estate (generic description)",
+  "rubric_version": "2.0.0",
+  "checklist_version": "1.0.0",
+  "blind": true,
+  "stages": [
+    {
+      "stage": "verification",
+      "level": 3,
+      "evidence": [
+        {
+          "claim": "Layered verification gates run on every change in hosted CI",
+          "grade": "E2"
+        }
+      ],
+      "checklist": {
+        "V3.1 gates block merge on failure": "yes",
+        "V3.2 lock verified before tests count": "yes",
+        "V4.1 independent review is a blocking gate": "no"
+      },
+      "notes": "Review exists but is not blocking"
+    }
+  ],
+  "groups": [
+    {
+      "group": "G-VER",
+      "k": 3,
+      "f": 0.4,
+      "score": 3.4,
+      "evidence": [
+        {
+          "claim": "Test lock manifest and gates exercised on real work",
+          "grade": "E2"
+        }
+      ],
+      "next_level_built": [
+        "seeded-defect harness"
+      ],
+      "next_level_missing": [
+        "false-pass measured per category on real work"
+      ]
+    }
+  ],
+  "submitted_at": "2026-11-20T12:00:00Z"
+}
