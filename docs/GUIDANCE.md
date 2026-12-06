@@ -31,7 +31,7 @@ These ideas were judged original and should survive every revision unchanged in 
 
 **Why.** Scores from survey agents are only as persuasive as the method that produced them. A reader must be able to repeat the scoring.
 
-**Now.** [`model/RUBRIC.md`](../model/RUBRIC.md) defines integer stage levels, fractional group scores and four evidence grades (E0 claim, E1 built and tested, E2 exercised in a real run, E3 exercised repeatedly with rates). Three raters scored the same subject blind to each other, using different methods. Their agreement statistics and open disagreements are recorded in the assessment. Human adjudication is marked pending where it has not happened; it is not implied.
+**Now.** [`model/RUBRIC.md`](../model/RUBRIC.md) defines integer stage levels, fractional group scores and four evidence grades (E0 claim, E1 built and tested, E2 exercised in a real run, E3 exercised repeatedly with rates). Three raters scored the same subject blind to each other, using different methods. Their agreement statistics and open disagreements are recorded in the assessment. Human adjudication is recorded per item in `model/adjudication.json`, with who decided and whether that person is independent of the subject. An item with no recorded decision stays pending; a decision is never implied. In this case the estate owner accepted the rater medians for all five disputed stages, and because the owner also built the estate, the record marks the adjudication as not independent.
 
 ### 2.3 Call the case study what it is
 

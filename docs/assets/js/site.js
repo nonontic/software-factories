@@ -78,7 +78,7 @@
     const facts = $("#facts");
     [`Evidence confidence: ${Object.entries(conf).map(([k, v]) => `${v} ${k}`).join(", ")} (stages and groups).`,
      `Rater agreement, ${assess.method.raters.length} blind raters: Krippendorff alpha ${ag.stages.krippendorff_alpha_interval.toFixed(2)} on stages (${(ag.stages.all_agree_share * 100).toFixed(0)}% unanimous), ${ag.groups.krippendorff_alpha_interval.toFixed(2)} on groups. Low agreement is reported, not hidden.`,
-     `Adjudication pending: ${pending} of ${assess.adjudication.length} flagged items; ${assess.method.human_adjudication}.`,
+     `Adjudication: ${assess.adjudication.length - pending} of ${assess.adjudication.length} flagged items decided, ${pending} pending; ${assess.method.human_adjudication}.`,
     ].forEach((t) => facts.append(el("li", { text: t })));
     const pct = (v) => ((v / 5) * 100).toFixed(1) + "%";
     const sb = $("#stage-bars");

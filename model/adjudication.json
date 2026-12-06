@@ -1,0 +1,12 @@
+{
+  "description": "Human adjudication of rater disagreements flagged by scripts/consolidate_assessment.py. Each decision names the item, what was decided and by whom. Items not listed here stay pending.",
+  "decisions": [
+    {"item": "intent-spec", "kind": "stage", "decision": "accept-median", "decided_by": "estate owner", "date": "2026-12-05"},
+    {"item": "planning", "kind": "stage", "decision": "accept-median", "decided_by": "estate owner", "date": "2026-12-05"},
+    {"item": "generation", "kind": "stage", "decision": "accept-median", "decided_by": "estate owner", "date": "2026-12-05"},
+    {"item": "merge", "kind": "stage", "decision": "accept-median", "decided_by": "estate owner", "date": "2026-12-05"},
+    {"item": "release-deploy", "kind": "stage", "decision": "accept-median", "decided_by": "estate owner", "date": "2026-12-05"}
+  ],
+  "rationale": "Accept the rater medians as the baseline for the first factory-run round, and re-score with per-stage checklists after the integration work. The owner also built the estate, so this adjudication is not independent; a second adjudicator is planned.",
+  "independent": false
+}

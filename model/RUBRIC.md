@@ -60,7 +60,7 @@ The **profile mean** may be reported as a maturity statistic. It is never an aut
 - Report:
   - for stages: the share of stages where all raters gave the same level, and the largest spread;
   - for groups: the mean absolute pairwise difference and Krippendorff's alpha (interval metric).
-- Any group where raters differ by more than 1.0, or any stage where they disagree, goes to a human for adjudication. Record it as `adjudication: pending` until a person decides; never mark it resolved by default.
+- Any group where raters differ by more than 1.0, or any stage where they disagree, goes to a human for adjudication. Record it as `adjudication: pending` until a person decides; never mark it resolved by default. Record each decision in `model/adjudication.json` with who made it and whether that person is independent of the subject.
 - The consolidated score per item is the median of the raters.
 
 ## Rater output format

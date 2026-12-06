@@ -104,6 +104,24 @@ def build(raters_dir, ctx_path):
         if p["spread"] > 1.0:
             adj.append({"item": p["group"], "kind": "group", "reason": "spread above 1.0",
                         "values": p["raters"], "status": "pending"})
+    decisions = {}
+    adj_path = Path(__file__).resolve().parent.parent / "model" / "adjudication.json"
+    adj_doc = json.loads(adj_path.read_text()) if adj_path.exists() else {"decisions": []}
+    for d in adj_doc["decisions"]:
+        decisions[(d["kind"], d["item"])] = d
+    for a in adj:
+        d = decisions.get((a["kind"], a["item"]))
+        if d:
+            a.update({"status": "adjudicated", "decision": d["decision"],
+                      "decided_by": d["decided_by"], "date": d["date"]})
+    n_pending = sum(a["status"] == "pending" for a in adj)
+    if not adj:
+        human = "none needed: no flagged disagreements"
+    elif n_pending:
+        human = f"pending: {n_pending} of {len(adj)} flagged items await a person; see adjudication"
+    else:
+        human = (f"all {len(adj)} flagged items adjudicated (model/adjudication.json)"
+                 + ("" if adj_doc.get("independent") else "; adjudicator is not independent of the subject"))
     mean = round(sum(p["score"] for p in profile) / len(profile), 2)
     return {
         "schema_version": 2,
@@ -120,7 +138,7 @@ def build(raters_dir, ctx_path):
                 "groups": {"mean_abs_pairwise_diff": r3(sum(pair_diffs) / len(pair_diffs)),
                            "max_spread": r3(max(p["spread"] for p in profile)),
                            "krippendorff_alpha_interval": alpha_interval(gr_units)}},
-            "human_adjudication": "pending: no disagreement has been resolved by a person; see adjudication"},
+            "human_adjudication": human},
         "operational_autonomy": {"level": op, "limiting_stages": limiting,
                                  "rule": "minimum over mandatory stages"},
         "stages": stages,
