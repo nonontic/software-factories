@@ -11,3 +11,8 @@ updates:
     groups:
       site:
         patterns: ["*"]
+    ignore:
+      # marked-katex-extension 5.1.x declares peer katex ">=0.16 <0.19";
+      # drop this once it supports 0.19.
+      - dependency-name: katex
+        versions: [">=0.19.0"]
