@@ -8,3 +8,4 @@ build/
 site-src/node_modules/
 .claude/
 .cursor/
+.coverage
