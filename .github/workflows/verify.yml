@@ -35,3 +35,22 @@ jobs:
         run: uvx ruff check scripts sample diagrams
       - name: scripts/verify.sh
         run: scripts/verify.sh
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site-src/package-lock.json
+      - name: Build the site (rebuilds the committed Markdown viewer bundle)
+        run: scripts/build_site.sh
+      - name: Committed docs/assets matches the bundle built from site-src
+        run: git diff --exit-code --stat -- docs/assets
+      - name: Every relative link in the built index.html resolves
+        run: python3 scripts/check_site_links.py build/_site
