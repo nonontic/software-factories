@@ -29,8 +29,8 @@ jobs:
         with:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - name: Install diagrams-as-code
-        run: python -m pip install "$DIAGRAMS_AS_CODE"
+      - name: Install diagrams-as-code and its PNG backend
+        run: python -m pip install "$DIAGRAMS_AS_CODE" "resvg-py==0.5.0"  # resvg-py: PNG backend, no system Inkscape on the runner
       - name: Lint (pyflakes rules)
         run: uvx ruff check scripts sample diagrams
       - name: scripts/verify.sh
