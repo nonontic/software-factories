@@ -185,7 +185,7 @@ def build():
         g4.append(f"sf:{n} a owl:AnnotationProperty ;\n    rdfs:label {ttl_str(l)} ;\n    skos:definition {ttl_str(d)} .\n\n")
     def bind(n, label, rel=False):
         k = "graphRelType" if rel else "graphLabel"
-        return f"sf:{n} sf:{k} {ttl_str(label)}" + ("" if rel else f" ;\n    sf:graphKeyProperty \"id\"") + " .\n\n"
+        return f"sf:{n} sf:{k} {ttl_str(label)}" + ("" if rel else " ;\n    sf:graphKeyProperty \"id\"") + " .\n\n"
     g4.append(bind("FactoryComponent", "Component"))
     g4.append(bind("ComponentGroup", "Group"))
     g4.append(bind("FactoryLevel", "Level"))

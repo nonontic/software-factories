@@ -85,7 +85,7 @@ New spec: a JSON file with `title`, `description`, and `criteria` of `{"function
 
 ## Render a figure
 
-    pip install git+https://github.com/bsommers/diagrams-as-code
+    pip install "git+https://github.com/bsommers/diagrams-as-code@v0.23.0"
     python3 diagrams/src/02_reference_architecture.py              # writes into diagrams/out/
     python3 diagrams/src/02_reference_architecture.py /some/dir    # writes elsewhere
 

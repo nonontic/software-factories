@@ -40,7 +40,7 @@ def main():
             for s in g.subjects(RDF.type, t):
                 if isinstance(s, URIRef):
                     from rdflib.namespace import SKOS
-                    if not (s, RDFS.label, None) in g or not (s, SKOS.definition, None) in g:
+                    if (s, RDFS.label, None) not in g or (s, SKOS.definition, None) not in g:
                         print("MISSING label/definition:", s)
                         ok = False
 

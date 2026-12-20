@@ -31,7 +31,7 @@ An external review led to a revision (lessons in [`docs/GUIDANCE.md`](docs/GUIDA
 |---|---|
 | `paper/` | The position paper (`software-factories.md`). |
 | `model/` | Source of truth: `components.json` (5 levels, 9 groups, 39 components with a `nature`, 52 typed relationships), `assessment.json` (schema v2: operational level plus maturity profile), `RUBRIC.md` and blind `raters/`. See `model/README.md`. |
-| `scripts/` | Model checker, three generators, ontology validator, and `verify.sh` (runs everything). |
+| `scripts/` | Model checker, three generators, ontology validator, the quoted-count checker `check_facts.py`, and `verify.sh` (runs everything; CI runs it on every push and pull request). |
 | `ontology/` | Four-tier ontology (BFO, mid-level, domain, graph binding) plus SHACL shapes and instances, in Turtle. See `ontology/README.md`. |
 | `graph/` | Neo4j schema, generated load script, GraphML export and ten example queries. See `graph/README.md`. |
 | `diagrams/` | Figure sources (`src/`) and rendered SVG/PNG/PDF (`out/`), built with diagrams-as-code. |
@@ -72,14 +72,14 @@ Expected: 1,889 triples across the seven files (six tiers plus the competency ex
 
 Figures use [diagrams-as-code](https://github.com/bsommers/diagrams-as-code) with the `paper` theme (white background, black text).
 
-    pip install git+https://github.com/bsommers/diagrams-as-code
+    pip install "git+https://github.com/bsommers/diagrams-as-code@v0.23.0"
     python3 diagrams/src/01_levels_ladder.py          # writes diagrams/out/01_levels_ladder.{svg,png,pdf}
 
 Each script in `diagrams/src/` renders one figure and reads `model/components.json`; pass an output directory as the first argument to write elsewhere.
 
 ## Privacy
 
-The assessed estate is anonymized. No repository, project, host or person names appear anywhere in this repository; findings use the generic component names from the model.
+The assessed estate is anonymized. No names of its repositories, projects, hosts or people appear anywhere in this repository; findings use the generic component names from the model. The only names present are public ones: the license holder and the public diagrams-as-code library this repository depends on.
 
 ## License
 

@@ -134,7 +134,7 @@ def fix_nature(natures_of: dict[str, str]) -> None:
             if m:
                 comps = [c.strip().strip("`") for c in re.split(r"[;,]", m.group("comp")) if c.strip()]
                 nat = ", ".join(sorted({natures_of.get(c, "?") for c in comps}))
-                line = re.sub(r"(\*Nature:\*\s*)[^·]+?(\s*·)", lambda mm: mm.group(1) + nat + mm.group(2), line, count=1)
+                line = re.sub(r"(\*Nature:\*\s*)[^·]+?(\s*·)", lambda mm, nat=nat: mm.group(1) + nat + mm.group(2), line, count=1)
             out.append(line)
         new = "".join(out)
         if new != text:

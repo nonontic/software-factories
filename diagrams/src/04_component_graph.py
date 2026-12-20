@@ -15,7 +15,6 @@ ORDER = ["G-INT", "G-PLN", "G-GEN", "G-KNW", "G-VER", "G-SAF", "G-GOV", "G-REL",
 
 def diagram() -> Diagram:
     m = model()
-    groups = {g["id"]: g for g in m["groups"]}
     comps: dict[str, list[dict]] = {}
     for c in m["components"]:
         comps.setdefault(c["group"], []).append(c)

@@ -37,8 +37,8 @@ def main() -> int:
             real = ROOT / "model" / "assessment.json"
             example = ROOT / "model" / "assessment.example.json"
             if real.exists():
-                jobs.append((lambda: mod.diagram(real), "12_assessment", ()))
-            jobs.append((lambda: mod.diagram(example), "12_assessment.example", ()))
+                jobs.append((lambda mod=mod, real=real: mod.diagram(real), "12_assessment", ()))
+            jobs.append((lambda mod=mod, example=example: mod.diagram(example), "12_assessment.example", ()))
         for build, stem, _ in jobs:
             try:
                 emit(build(), stem, out)

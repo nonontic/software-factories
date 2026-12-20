@@ -35,5 +35,5 @@ def emit(diag, stem: str, out_dir: Path | str = OUT) -> dict[str, Path]:
 
 def run(build, stem: str) -> None:
     dest = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    for fmt, path in emit(build(), stem, dest).items():
+    for _fmt, path in emit(build(), stem, dest).items():
         print(f"wrote {path.name}")
