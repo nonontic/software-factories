@@ -1,0 +1,4 @@
+- [ ] Edited the model or sources, not generated files (or regenerated them with `scripts/gen_*.py`)
+- [ ] `scripts/verify.sh` ends with `0 failed`
+- [ ] No private repository, project, host, person or path names
+- [ ] Assessment changes cite running evidence (docs/LEVELS.md)

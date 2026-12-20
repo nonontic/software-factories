@@ -66,9 +66,9 @@ def parse(paths: list[Path] | None = None) -> list[Requirement]:
         cur: Requirement | None = None
         body: list[str] = []
 
-        def close() -> None:
-            if cur is not None:
-                cur.statement = " ".join(x.strip() for x in body if x.strip())
+        def close() -> None:  # called inside the loop below, so late binding is intended
+            if cur is not None:  # noqa: B023
+                cur.statement = " ".join(x.strip() for x in body if x.strip())  # noqa: B023
 
         fence = False
         for i, line in enumerate(lines, 1):

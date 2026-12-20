@@ -11,7 +11,7 @@ from pathlib import Path
 
 from diagrams_as_code import Diagram, Style
 
-from _common import MODEL, OUT, ROOT, emit, model
+from _common import OUT, ROOT, emit, model
 
 OUTPUT_STEM = "12_assessment"
 DEFAULT = ROOT / "model" / "assessment.json"

@@ -13,13 +13,13 @@ def diagram() -> Diagram:
     comp = by_id(model()["components"])
     nm = lambda cid: comp[cid]["name"]  # noqa: E731
     with Diagram("Safety envelope", theme="paper") as diag:
-        kill = diag.shape(f"**{nm('C-KILL')}**: halts the orchestrator and every agent on demand",
+        diag.shape(f"**{nm('C-KILL')}**: halts the orchestrator and every agent on demand",
                           760, 44, style=Style(fill="#E9E9E9", font_size=12)).at(40, 30)
         policy = diag.shape("", 760, 440, style=Style(fill="#FFFFFF")).at(40, 130)
         budget = diag.shape("", 680, 330, style=Style(fill="#F9F9F9")).inside(policy, "bottom_center", 0, -20)
         sandbox = diag.shape("", 600, 215, style=Style(fill="#F1F1F1", dash="6,4")).inside(
             budget, "bottom_center", 0, -20)
-        agent = diag.shape(f"**{nm('C-AGENT')}**\ngenerates and edits code", 300, 64,
+        diag.shape(f"**{nm('C-AGENT')}**\ngenerates and edits code", 300, 64,
                            style=Style(fill="#E4E4E4", font_size=13)).inside(sandbox, "bottom_center", 0, -24)
         for panel, text, w in [
             (policy, f"**{nm('C-POLICY')}**  (outermost: what any actor may do)", 600),
@@ -28,7 +28,7 @@ def diagram() -> Diagram:
         ]:
             diag.shape(text, w, 24, style=Style(fill="none", stroke_width=0, font_size=12)).inside(
                 panel, "top_center", 0, 8)
-        guard = diag.shape(f"**{nm('C-SELFGUARD')}**: blocks edits to policy, gates, kill switch and itself",
+        diag.shape(f"**{nm('C-SELFGUARD')}**: blocks edits to policy, gates, kill switch and itself",
                            760, 44, style=Style(fill="#E9E9E9", font_size=12)).at(40, 630)
         for x in (200, 420, 640):
             diag.connect((x, 74), (x, 130), routing="direct", **LINE)

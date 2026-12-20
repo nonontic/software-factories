@@ -65,7 +65,7 @@ flowchart TB
   T4 -.maps to.-> N[(Neo4j labels and relationship types)]
 ```
 
-Every tier-3 class must reach a BFO class through `rdfs:subClassOf` (62 of 62 do), and every class and property in tiers 1-4 needs a label and a `skos:definition`; `scripts/validate_ontology.py` enforces both, then runs SHACL on the instances.
+Every tier-3 class must reach a BFO class through `rdfs:subClassOf` (67 of 67 do), and every class and property in tiers 1-4 needs a label and a `skos:definition`; `scripts/validate_ontology.py` enforces both, then runs SHACL on the instances.
 
 ## The minifactory run loop
 

@@ -7,7 +7,6 @@ from minifactory.factory import Factory
 from minifactory.generators import (CATALOGUE, AnthropicGenerator, DeterministicMockGenerator,
                                     Generation, GeneratorError)
 from minifactory.killswitch import KillSwitch
-from minifactory.ledger import Ledger
 from minifactory.spec import Spec
 from minifactory.testsynth import TEST_FILE
 

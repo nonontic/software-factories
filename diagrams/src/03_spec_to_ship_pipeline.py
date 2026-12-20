@@ -40,7 +40,7 @@ def diagram() -> Diagram:
         diag.shape(f"**{comp['C-SANDBOX']['name']}**", 170, 24,
                    style=Style(fill="none", stroke_width=0, font_size=12)).inside(
             sandbox, "top_center", 0, 6)
-        agents = diag.shape(nm("C-AGENT"), W, H, style=Style(fill="#F4F4F4", font_size=12),
+        diag.shape(nm("C-AGENT"), W, H, style=Style(fill="#F4F4F4", font_size=12),
                             id="C-AGENT").inside(sandbox, "bottom_center", 0, -14)
         gates = box("C-GATES", 3, 1, nm("C-GATES") + "\nsmoke to security", "#E9E9E9")
         gates.at(X0 + 3 * PX, Y0 + PY + 50)

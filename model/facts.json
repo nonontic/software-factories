@@ -1,0 +1,19 @@
+{
+  "components": 39,
+  "figures": 14,
+  "graph_nodes": 53,
+  "graph_relationships": 95,
+  "groups": 9,
+  "levels": 5,
+  "model_relationships": 52,
+  "ontology_triples": 1889,
+  "queries": 10,
+  "requirements": 304,
+  "requirements_by_level": {
+    "L3": 149,
+    "L4": 142,
+    "L5": 13
+  },
+  "sample_tests": 151,
+  "tier3_classes": 67
+}

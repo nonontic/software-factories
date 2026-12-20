@@ -7,3 +7,4 @@ build/
 .planning/
 site-src/node_modules/
 .claude/
+.cursor/

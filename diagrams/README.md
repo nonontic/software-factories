@@ -5,10 +5,12 @@ Figures for the white paper, drawn as code. Each script in `src/` exposes
 theme (black on white, hairlines). Data-driven figures read `model/components.json`.
 
 The figures are built with the pure-Python diagrams-as-code library, installed
-from <https://github.com/bsommers/diagrams-as-code>:
+from <https://github.com/bsommers/diagrams-as-code> at the version CI pins (v0.23.0).
+CI renders every figure to check it still builds; it does not compare bytes, because the
+committed renders predate v0.23.0 and differ in layout from what it produces:
 
 ```bash
-pip install git+https://github.com/bsommers/diagrams-as-code
+pip install "git+https://github.com/bsommers/diagrams-as-code@v0.23.0"
 python diagrams/render_all.py          # render everything to diagrams/out
 diagrams-as-code lint diagrams/src     # report overlaps, clipped text, crossings
 ```

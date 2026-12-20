@@ -5,7 +5,7 @@ Usage: consolidate_assessment.py [--raters DIR] [--check] [--out FILE]
 Inputs: model/raters/R*.json (rubric: model/RUBRIC.md) and model/assessment_context.json.
 --check regenerates in memory and exits 1 if the committed file differs.
 """
-import argparse, itertools, json, math, statistics, sys
+import argparse, itertools, json, statistics, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,7 +59,6 @@ def build(raters_dir, ctx_path):
     ctx = json.loads(Path(ctx_path).read_text())
     model = json.loads((ROOT / "model/components.json").read_text())
     raters = [json.loads(p.read_text()) for p in sorted(Path(raters_dir).glob("R*.json"))]
-    ids = [r["rater"] for r in raters]
     if len(raters) < 3:
         sys.exit("error: need at least three raters")
     stages, st_units = [], []
