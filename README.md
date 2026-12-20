@@ -66,7 +66,7 @@ Result: 53 nodes (5 levels, 9 groups, 39 components) and 95 relationships. Detai
 
     uv run --with rdflib --with pyshacl python scripts/validate_ontology.py
 
-Expected: 1,659 triples across the six files, 62 tier-3 classes all reaching BFO, `SHACL conforms: True`.
+Expected: 1,889 triples across the seven files (six tiers plus the competency example), 67 tier-3 classes all reaching BFO, `SHACL conforms: True`.
 
 ## Re-render the diagrams
 

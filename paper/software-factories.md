@@ -168,7 +168,7 @@ The stack has four tiers, shown in Figure 5, each answering a different question
 
 **Tier 2, mid-level.** The vocabulary domains share and BFO omits, in the style of the Common Core Ontologies [14]. Its centre is the information content entity, split into directive content, which prescribes (specifications, policies, acceptance criteria), and descriptive content, which reports (test results, telemetry, ledgers). A directive can be violated and a description can be false, and a factory must know which kind of claim it is checking.
 
-**Tier 3, domain.** The factory itself: a class per group and per component, the five levels, and properties such as feeds, produces, consumes and governed by. It is generated from the canonical model, and each of its 62 classes is checked to reach a BFO class through subclass edges.
+**Tier 3, domain.** The factory itself: a class per group and per component, the five levels, and properties such as feeds, produces, consumes and governed by. It is generated from the canonical model, and each of its 67 classes is checked to reach a BFO class through subclass edges.
 
 **Tier 4, graph binding.** Annotations naming the graph label each class takes, the relationship type each property becomes and the key that identifies instances, so that the class a reasoner sees is the label a query selects.
 

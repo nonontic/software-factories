@@ -14,7 +14,7 @@ All commands run from the repository root. After any model change, finish with `
        python3 scripts/gen_cypher.py
 
    The component name becomes an ontology class (`sf:NewThing`, PascalCase of the name) and a Neo4j `:Component` node.
-4. Run `python3 scripts/check_model.py` and `scripts/verify.sh`. Update the figures that list components (`diagrams/src/`) and any paper text that quotes counts (39 components, 52 relationships, 62 tier-3 classes).
+4. Run `python3 scripts/check_model.py` and `scripts/verify.sh`. Update the figures that list components (`diagrams/src/`) and any paper text that quotes counts (39 components, 52 relationships, 67 tier-3 classes).
 
 ## Add a relationship type
 
