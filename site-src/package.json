@@ -7,14 +7,14 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "dompurify": "^3.5.1",
+    "dompurify": "^3.5.2",
     "github-markdown-css": "^5.9.0",
     "highlight.js": "^11.13.0",
     "katex": "^0.18.10",
-    "marked": "^18.4.2",
+    "marked": "^18.4.5",
     "marked-alert": "^2.1.2",
     "marked-footnote": "^1.4.0",
     "marked-gfm-heading-id": "^4.1.5",
